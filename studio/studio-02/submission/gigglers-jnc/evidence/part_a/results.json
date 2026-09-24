@@ -1,0 +1,467 @@
+[
+  {
+    "bucket": "256k",
+    "id": 1,
+    "person": "Mary",
+    "target": "garden",
+    "question": "Where is Mary?",
+    "model": "openai-codex/gpt-5.6-luna",
+    "ok": true,
+    "error": null,
+    "raw_answer": "garden",
+    "correct": true,
+    "real_input_tokens": 244379,
+    "usage": {
+      "input": 245058,
+      "output": 114,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 107,
+      "totalTokens": 245172,
+      "cost": {
+        "input": 0.0490116,
+        "output": 0.0001368,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0.0491484
+      }
+    },
+    "cost_usd": 0.049148,
+    "wall_time_s": 9.61,
+    "answer_text": "garden"
+  },
+  {
+    "bucket": "256k",
+    "id": 2,
+    "person": "John",
+    "target": "bedroom",
+    "question": "Where is John?",
+    "model": "openai-codex/gpt-5.6-luna",
+    "ok": true,
+    "error": null,
+    "raw_answer": "kitchen",
+    "correct": false,
+    "real_input_tokens": 247077,
+    "usage": {
+      "input": 247756,
+      "output": 275,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 267,
+      "totalTokens": 248031,
+      "cost": {
+        "input": 0.049551200000000004,
+        "output": 0.00033,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0.0498812
+      }
+    },
+    "cost_usd": 0.049881,
+    "wall_time_s": 12.17,
+    "answer_text": "kitchen"
+  },
+  {
+    "bucket": "256k",
+    "id": 3,
+    "person": "Sandra",
+    "target": "kitchen",
+    "question": "Where is Sandra?",
+    "model": "openai-codex/gpt-5.6-luna",
+    "ok": true,
+    "error": null,
+    "raw_answer": "kitchen",
+    "correct": true,
+    "real_input_tokens": 229347,
+    "usage": {
+      "input": 230026,
+      "output": 40,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 32,
+      "totalTokens": 230066,
+      "cost": {
+        "input": 0.0460052,
+        "output": 4.8e-05,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0.0460532
+      }
+    },
+    "cost_usd": 0.046053,
+    "wall_time_s": 7.4,
+    "answer_text": "kitchen"
+  },
+  {
+    "bucket": "256k",
+    "id": 4,
+    "person": "Daniel",
+    "target": "hallway",
+    "question": "Where is Daniel?",
+    "model": "openai-codex/gpt-5.6-luna",
+    "ok": true,
+    "error": null,
+    "raw_answer": "New York",
+    "correct": false,
+    "real_input_tokens": 240131,
+    "usage": {
+      "input": 240810,
+      "output": 95,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 87,
+      "totalTokens": 240905,
+      "cost": {
+        "input": 0.048162,
+        "output": 0.00011399999999999999,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0.048276000000000006
+      }
+    },
+    "cost_usd": 0.048276,
+    "wall_time_s": 9.34,
+    "answer_text": "New York"
+  },
+  {
+    "bucket": "256k",
+    "id": 5,
+    "person": "Daniel",
+    "target": "bathroom",
+    "question": "Where is Daniel?",
+    "model": "openai-codex/gpt-5.6-luna",
+    "ok": true,
+    "error": null,
+    "raw_answer": "bathroom",
+    "correct": true,
+    "real_input_tokens": 246051,
+    "usage": {
+      "input": 246730,
+      "output": 6,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 246736,
+      "cost": {
+        "input": 0.049346,
+        "output": 7.2e-06,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0.0493532
+      }
+    },
+    "cost_usd": 0.049353,
+    "wall_time_s": 8.24,
+    "answer_text": "bathroom"
+  },
+  {
+    "bucket": "512k",
+    "id": 1,
+    "person": "Mary",
+    "target": "garden",
+    "question": "Where is Mary?",
+    "model": "openai-codex/gpt-5.6-luna",
+    "ok": true,
+    "error": null,
+    "raw_answer": "bedroom",
+    "correct": false,
+    "real_input_tokens": 486168,
+    "usage": {
+      "input": 486847,
+      "output": 6,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 486853,
+      "cost": {
+        "input": 0.19473880000000002,
+        "output": 1.0800000000000002e-05,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0.19474960000000002
+      }
+    },
+    "cost_usd": 0.19475,
+    "wall_time_s": 7.39,
+    "answer_text": "bedroom"
+  },
+  {
+    "bucket": "512k",
+    "id": 2,
+    "person": "John",
+    "target": "bedroom",
+    "question": "Where is John?",
+    "model": "openai-codex/gpt-5.6-luna",
+    "ok": true,
+    "error": null,
+    "raw_answer": "bedroom",
+    "correct": true,
+    "real_input_tokens": 489090,
+    "usage": {
+      "input": 489768,
+      "output": 172,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 164,
+      "totalTokens": 489940,
+      "cost": {
+        "input": 0.1959072,
+        "output": 0.00030960000000000004,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0.1962168
+      }
+    },
+    "cost_usd": 0.196217,
+    "wall_time_s": 10.88,
+    "answer_text": "bedroom"
+  },
+  {
+    "bucket": "512k",
+    "id": 3,
+    "person": "Sandra",
+    "target": "kitchen",
+    "question": "Where is Sandra?",
+    "model": "openai-codex/gpt-5.6-luna",
+    "ok": true,
+    "error": null,
+    "raw_answer": "kitchen",
+    "correct": true,
+    "real_input_tokens": 478527,
+    "usage": {
+      "input": 479206,
+      "output": 6,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 479212,
+      "cost": {
+        "input": 0.19168240000000003,
+        "output": 1.0800000000000002e-05,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0.19169320000000004
+      }
+    },
+    "cost_usd": 0.191693,
+    "wall_time_s": 7.3,
+    "answer_text": "kitchen"
+  },
+  {
+    "bucket": "512k",
+    "id": 4,
+    "person": "Daniel",
+    "target": "hallway",
+    "question": "Where is Daniel?",
+    "model": "openai-codex/gpt-5.6-luna",
+    "ok": true,
+    "error": null,
+    "raw_answer": "hallway",
+    "correct": true,
+    "real_input_tokens": 485595,
+    "usage": {
+      "input": 486274,
+      "output": 97,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 89,
+      "totalTokens": 486371,
+      "cost": {
+        "input": 0.1945096,
+        "output": 0.00017460000000000002,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0.1946842
+      }
+    },
+    "cost_usd": 0.194684,
+    "wall_time_s": 9.99,
+    "answer_text": "hallway"
+  },
+  {
+    "bucket": "512k",
+    "id": 5,
+    "person": "Daniel",
+    "target": "bathroom",
+    "question": "Where is Daniel?",
+    "model": "openai-codex/gpt-5.6-luna",
+    "ok": true,
+    "error": null,
+    "raw_answer": "bathroom",
+    "correct": true,
+    "real_input_tokens": 479932,
+    "usage": {
+      "input": 480611,
+      "output": 54,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 46,
+      "totalTokens": 480665,
+      "cost": {
+        "input": 0.1922444,
+        "output": 9.72e-05,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0.1923416
+      }
+    },
+    "cost_usd": 0.192342,
+    "wall_time_s": 9.28,
+    "answer_text": "bathroom"
+  },
+  {
+    "bucket": "768k",
+    "id": 1,
+    "person": "Sandra",
+    "target": "kitchen",
+    "question": "Where is Sandra?",
+    "model": "openai-codex/gpt-5.6-luna",
+    "ok": true,
+    "error": null,
+    "raw_answer": "kitchen",
+    "correct": true,
+    "real_input_tokens": 766147,
+    "usage": {
+      "input": 766825,
+      "output": 44,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 36,
+      "totalTokens": 766869,
+      "cost": {
+        "input": 0.30673,
+        "output": 7.92e-05,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0.3068092
+      }
+    },
+    "cost_usd": 0.306809,
+    "wall_time_s": 12.46,
+    "answer_text": "kitchen"
+  },
+  {
+    "bucket": "768k",
+    "id": 2,
+    "person": "Daniel",
+    "target": "garden",
+    "question": "Where is Daniel?",
+    "model": "openai-codex/gpt-5.6-luna",
+    "ok": true,
+    "error": null,
+    "raw_answer": "garden",
+    "correct": true,
+    "real_input_tokens": 765599,
+    "usage": {
+      "input": 766277,
+      "output": 89,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 82,
+      "totalTokens": 766366,
+      "cost": {
+        "input": 0.3065108,
+        "output": 0.00016020000000000002,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0.306671
+      }
+    },
+    "cost_usd": 0.306671,
+    "wall_time_s": 13.49,
+    "answer_text": "garden"
+  },
+  {
+    "bucket": "768k",
+    "id": 3,
+    "person": "Mary",
+    "target": "hallway",
+    "question": "Where is Mary?",
+    "model": "openai-codex/gpt-5.6-luna",
+    "ok": true,
+    "error": null,
+    "raw_answer": "London",
+    "correct": false,
+    "real_input_tokens": 765902,
+    "usage": {
+      "input": 766580,
+      "output": 179,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 172,
+      "totalTokens": 766759,
+      "cost": {
+        "input": 0.306632,
+        "output": 0.0003222,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0.3069542
+      }
+    },
+    "cost_usd": 0.306954,
+    "wall_time_s": 17.1,
+    "answer_text": "London"
+  },
+  {
+    "bucket": "768k",
+    "id": 4,
+    "person": "John",
+    "target": "bedroom",
+    "question": "Where is John?",
+    "model": "openai-codex/gpt-5.6-luna",
+    "ok": true,
+    "error": null,
+    "raw_answer": "hallway",
+    "correct": false,
+    "real_input_tokens": 766795,
+    "usage": {
+      "input": 767473,
+      "output": 139,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 131,
+      "totalTokens": 767612,
+      "cost": {
+        "input": 0.3069892,
+        "output": 0.0002502,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0.3072394
+      }
+    },
+    "cost_usd": 0.307239,
+    "wall_time_s": 15.31,
+    "answer_text": "hallway"
+  },
+  {
+    "bucket": "768k",
+    "id": 5,
+    "person": "Sandra",
+    "target": "bathroom",
+    "question": "Where is Sandra?",
+    "model": "openai-codex/gpt-5.6-luna",
+    "ok": true,
+    "error": null,
+    "raw_answer": "bathroom",
+    "correct": true,
+    "real_input_tokens": 765254,
+    "usage": {
+      "input": 765932,
+      "output": 54,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 46,
+      "totalTokens": 765986,
+      "cost": {
+        "input": 0.3063728,
+        "output": 9.72e-05,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0.30647
+      }
+    },
+    "cost_usd": 0.30647,
+    "wall_time_s": 12.19,
+    "answer_text": "bathroom"
+  }
+]
