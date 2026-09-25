@@ -1,0 +1,108 @@
+{
+  "model": "openai-codex/gpt-5.6-luna",
+  "agents_md_source": "part_c/AGENTS.md",
+  "session1": {
+    "ok": true,
+    "error": null,
+    "usage": {
+      "input": 2014,
+      "output": 43,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 2057,
+      "cost": {
+        "input": 0.00040280000000000003,
+        "output": 5.16e-05,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0.00045440000000000004
+      }
+    },
+    "cost_usd": 0.002232,
+    "retried": false,
+    "decisions_md_created": true,
+    "dated_entries": 3,
+    "missing_after_retry": []
+  },
+  "session2": {
+    "ok": true,
+    "error": null,
+    "usage": {
+      "input": 2234,
+      "output": 35,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 2269,
+      "cost": {
+        "input": 0.0004468,
+        "output": 4.2e-05,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0.0004888000000000001
+      }
+    },
+    "cost_usd": 0.002803,
+    "fib_py_created": true,
+    "dated_entries_after": 4
+  },
+  "session3_with_memory": {
+    "ok": true,
+    "error": null,
+    "usage": {
+      "input": 978,
+      "output": 82,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1060,
+      "cost": {
+        "input": 0.0001956,
+        "output": 9.839999999999999e-05,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0.000294
+      }
+    },
+    "cost_usd": 0.000499,
+    "answer_text": "In session 1, we decided that the note-taking tool would:\n\n- Store notes as **JSON** because it\u2019s human-readable and easy to parse or extend.\n- Use **`note`** as its command name because it\u2019s concise and descriptive.\n- Record dates in **ISO 8601 (`YYYY-MM-DD`)** format because it\u2019s unambiguous and sorts chronologically.",
+    "recall": {
+      "storage_format": "correct",
+      "command_name": "correct",
+      "date_format": "correct"
+    }
+  },
+  "session3_no_memory_baseline": {
+    "ok": true,
+    "error": null,
+    "usage": {
+      "input": 1680,
+      "output": 34,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1714,
+      "cost": {
+        "input": 0.00033600000000000004,
+        "output": 4.0799999999999996e-05,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0.00037680000000000005
+      }
+    },
+    "cost_usd": 0.001617,
+    "answer_text": "I don\u2019t have access to session 1\u2019s discussion or any notes in the current workspace, so I can\u2019t determine what we decided or why.",
+    "recall": {
+      "storage_format": "missing",
+      "command_name": "missing",
+      "date_format": "missing"
+    }
+  },
+  "ground_truth_blocks": {
+    "storage_format": "- 2026-09-25 \u2014 Storage format: JSON, because it is human-readable and straightforward for a small tool to parse and extend.\n- 2026-09-25 \u2014 Command name: `note`, because it is concise and clearly describes the tool\u2019s purpose.\n- 2026-09-25 \u2014 Note date format: ISO 8601 (`YYYY-MM-DD`), because it sorts chronologically and is unambiguous across locales.\n- 2026-09-25 \u2014 Fibonacci implementation: use an iterative sequence starting at 0, because it is simple, efficient, and matches the conventional `0, 1, 1, ...` definition.",
+    "command_name": "- 2026-09-25 \u2014 Storage format: JSON, because it is human-readable and straightforward for a small tool to parse and extend.\n- 2026-09-25 \u2014 Command name: `note`, because it is concise and clearly describes the tool\u2019s purpose.\n- 2026-09-25 \u2014 Note date format: ISO 8601 (`YYYY-MM-DD`), because it sorts chronologically and is unambiguous across locales.\n- 2026-09-25 \u2014 Fibonacci implementation: use an iterative sequence starting at 0, because it is simple, efficient, and matches the conventional `0, 1, 1, ...` definition.",
+    "date_format": "- 2026-09-25 \u2014 Storage format: JSON, because it is human-readable and straightforward for a small tool to parse and extend.\n- 2026-09-25 \u2014 Command name: `note`, because it is concise and clearly describes the tool\u2019s purpose.\n- 2026-09-25 \u2014 Note date format: ISO 8601 (`YYYY-MM-DD`), because it sorts chronologically and is unambiguous across locales.\n- 2026-09-25 \u2014 Fibonacci implementation: use an iterative sequence starting at 0, because it is simple, efficient, and matches the conventional `0, 1, 1, ...` definition."
+  },
+  "total_cost_usd": 0.007151
+}

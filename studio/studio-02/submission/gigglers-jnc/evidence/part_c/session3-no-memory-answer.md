@@ -1,0 +1,1 @@
+I don’t have access to session 1’s discussion or any notes in the current workspace, so I can’t determine what we decided or why.
