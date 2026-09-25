@@ -1,0 +1,2296 @@
+{
+  "model": "openai-codex/gpt-5.6-luna",
+  "thinking": "low",
+  "buckets": [
+    "256k",
+    "512k",
+    "768k"
+  ],
+  "chunk_target_tokens": 96000,
+  "data_check": {
+    "n_items_checked": 15,
+    "n_single_mention": 8,
+    "n_multi_mention": 7,
+    "n_zero_regex_hits": 0,
+    "mention_count_distribution": {
+      "1": 8,
+      "2": 2,
+      "4": 2,
+      "5": 2,
+      "6": 1
+    },
+    "n_cases_where_last_mention_disagrees_with_target": 0,
+    "finding": "7/15 items have the target person moving MORE THAN ONCE (regex hits for 'PERSON moved/went/travelled/... (back) to the ROOM'); 8 have exactly one mention, 0 had no literal regex hit. Across the 15 items with at least one hit, the LAST mention's room matches the gold target in 15/15 cases -- when a person moves more than once, the most recent move is usually the right answer. Every demonstration below is therefore told explicitly to take the LAST reported location, never the first."
+  },
+  "items": [
+    {
+      "bucket": "256k",
+      "id": 1,
+      "condition": "isolate",
+      "person": "Mary",
+      "target": "garden",
+      "n_chunks": 3,
+      "chunks": [
+        {
+          "chunk": 1,
+          "ok": true,
+          "error": null,
+          "report": "Mary went back to the bedroom.",
+          "input_tokens": 81741,
+          "output_tokens": 46,
+          "cost_usd": 0.016403
+        },
+        {
+          "chunk": 2,
+          "ok": true,
+          "error": null,
+          "report": "Mary went to the garden.",
+          "input_tokens": 81744,
+          "output_tokens": 34,
+          "cost_usd": 0.01639
+        },
+        {
+          "chunk": 3,
+          "ok": true,
+          "error": null,
+          "report": "\"Watt to a widow, Mary Powell, in New York (1803), at the time when he was lecturing in the Temple of Reason.\"",
+          "input_tokens": 82475,
+          "output_tokens": 216,
+          "cost_usd": 0.016754
+        }
+      ],
+      "lead": {
+        "ok": true,
+        "error": null,
+        "answer_text": "garden",
+        "raw_answer": "garden",
+        "correct": true,
+        "input_tokens": 655,
+        "output_tokens": 5,
+        "cost_usd": 0.000137
+      },
+      "correct": true,
+      "raw_answer": "garden",
+      "total_tokens": 246916,
+      "peak_context_tokens": 82475,
+      "cost_usd": 0.049684,
+      "part_a_correct": true,
+      "part_a_real_input_tokens": 244379,
+      "part_a_cost_usd": 0.049148
+    },
+    {
+      "bucket": "256k",
+      "id": 1,
+      "condition": "summary",
+      "person": "Mary",
+      "target": "garden",
+      "n_chunks": 3,
+      "chunks": [
+        {
+          "chunk": 1,
+          "ok": true,
+          "error": null,
+          "summary": "Reuben Tracy uncovers a conspiracy involving Wendover, Tenney, and Horace Boyce, while Jessica Lawton struggles with jealousy, illness, and renewed compassion for Horace. She travels from Thessaly to Tracy\u2019s mother\u2019s farm, steals incriminating papers, and returns toward the Minster house, where Tracy disarms a hostile mob with a speech. Jessica later collapses outside General Boyce\u2019s home; gravely ill, she urges Horace to care for their son and reconcile with Tracy. Tracy and Horace shake hands before her death.  \n\nA separate historical account describes Louis XVI\u2019s imprisonment in the Temple, trial, execution, and the subsequent suffering, deaths, and eventual release of his family during the French Revolution.  \n\nAnother unrelated story follows the Shaw family and friends in Winton, where new money enables outings, a social club, boating, photography, and historical excursions. The young people visit farms, the village green, a meeting-house, and The Maples, while planning further adventures and documenting the summer.",
+          "input_tokens": 81755,
+          "output_tokens": 307,
+          "cost_usd": 0.016719
+        },
+        {
+          "chunk": 2,
+          "ok": true,
+          "error": null,
+          "summary": "Patience secretly drives Bedelia alone along the Lake road, then returns triumphantly but is confined to her room. The girls invite Sextoness Jane to join their club and hold a successful lawn party at the manor. Uncle Paul visits, reconciles with his brother, and offers Pauline and Hilary schooling away from home. Later, the club picnics at Port Edward\u2019s old fort, while Jane leads the youths to the lakeshore to watch canal boats.  \n\nIn another narrative, Croyden and Macloud travel from Hampton to Annapolis and Greenberry Point seeking Parmenter\u2019s buried treasure. Thieves steal the treasure letter, are captured, and released; the search fails. Croyden\u2019s worthless bonds are unexpectedly bought at par. Elaine visits Hampton, but she and Davila are abducted and taken to a secluded Bay house, where captors demand $200,000.",
+          "input_tokens": 81758,
+          "output_tokens": 233,
+          "cost_usd": 0.016631
+        },
+        {
+          "chunk": 3,
+          "ok": true,
+          "error": null,
+          "summary": "Croyden and Macloud pay the ransom for abducted Elaine and Davila, who are released after Elaine\u2019s check is accepted. Returning to Hampton, they discover Parmenter\u2019s jewels hidden in the cellar\u2019s southeast corner, not Greenberry Point. Elsewhere, Jennie lives quietly after Lester marries Letty; Vesta dies of typhoid, and Lester later visits Jennie at her Chicago hotel before dying in his Auditorium hotel room. Jennie attends his funeral and watches his coffin depart by train for Cincinnati. The latter portion recounts Thomas Paine\u2019s political and religious writings, persecution, declining health, death in New York, disputed reputation, burial at New Rochelle, and the later removal of his bones by William Cobbett.",
+          "input_tokens": 82489,
+          "output_tokens": 205,
+          "cost_usd": 0.016744
+        }
+      ],
+      "reask": {
+        "ok": true,
+        "error": null,
+        "answer_text": "NOT FOUND",
+        "raw_answer": "NOT FOUND",
+        "correct": false,
+        "input_tokens": 1128,
+        "output_tokens": 65,
+        "cost_usd": 0.000304
+      },
+      "correct": false,
+      "raw_answer": "NOT FOUND",
+      "total_tokens": 247940,
+      "peak_context_tokens": 82489,
+      "cost_usd": 0.050398,
+      "part_a_correct": true,
+      "part_a_real_input_tokens": 244379,
+      "part_a_cost_usd": 0.049148
+    },
+    {
+      "bucket": "256k",
+      "id": 2,
+      "condition": "isolate",
+      "person": "John",
+      "target": "bedroom",
+      "n_chunks": 3,
+      "chunks": [
+        {
+          "chunk": 1,
+          "ok": true,
+          "error": null,
+          "report": "\"John Gudyill led the way to the stone hall, where Lady Margaret was fidgeting about...\"",
+          "input_tokens": 82804,
+          "output_tokens": 95,
+          "cost_usd": 0.016675
+        },
+        {
+          "chunk": 2,
+          "ok": true,
+          "error": null,
+          "report": "John travelled to the bathroom.",
+          "input_tokens": 82834,
+          "output_tokens": 71,
+          "cost_usd": 0.016652
+        },
+        {
+          "chunk": 3,
+          "ok": true,
+          "error": null,
+          "report": "\"John went back to the bathroom.\"",
+          "input_tokens": 83021,
+          "output_tokens": 58,
+          "cost_usd": 0.016674
+        }
+      ],
+      "lead": {
+        "ok": true,
+        "error": null,
+        "answer_text": "bathroom",
+        "raw_answer": "bathroom",
+        "correct": false,
+        "input_tokens": 647,
+        "output_tokens": 6,
+        "cost_usd": 0.000137
+      },
+      "correct": false,
+      "raw_answer": "bathroom",
+      "total_tokens": 249536,
+      "peak_context_tokens": 83021,
+      "cost_usd": 0.050138,
+      "part_a_correct": false,
+      "part_a_real_input_tokens": 247077,
+      "part_a_cost_usd": 0.049881
+    },
+    {
+      "bucket": "256k",
+      "id": 2,
+      "condition": "summary",
+      "person": "John",
+      "target": "bedroom",
+      "n_chunks": 3,
+      "chunks": [
+        {
+          "chunk": 1,
+          "ok": true,
+          "error": null,
+          "summary": "The first section attacks fraudulent Osteopathy, arguing that lengthy \u201cadjustments\u201d are often unsystematic massage, supported by deceptive claims to cure rheumatism, tapeworms, gallstones, insanity, tuberculosis, aging, and childbirth. It urges honest medical education.\n\nThe narrative then follows Mause and Cuddie to Milnwood, where they seek work. Soldiers arrive, arrest Henry Morton for sheltering Burley, and take him to Tillietudlem. Edith secretly visits him in a turret closet and sends Goose Gibbie to Charnwood for help. Claverhouse arrives, nearly orders Morton\u2019s execution, but Evandale secures his life. At Loudon-hill, Covenanters defeat Claverhouse\u2019s forces; Bothwell is killed. Morton and Cuddie escape captivity, rescue wounded Evandale, and return toward the insurgents, while Claverhouse retreats to Tillietudlem, which Major Bellenden prepares to defend.",
+          "input_tokens": 82818,
+          "output_tokens": 295,
+          "cost_usd": 0.016918
+        },
+        {
+          "chunk": 2,
+          "ok": true,
+          "error": null,
+          "summary": "Claverhouse leaves Inglis and sixteen men defending Tillietudlem. Morton joins the Covenanters but opposes fanaticism and cruelty. The insurgents attack Tillietudlem, then Glasgow, while Morton seeks moderation and protects Edith\u2019s family. He frees Lord Evandale and arranges Tillietudlem\u2019s evacuation. At Bothwell Bridge, factional disorder helps Monmouth\u2019s army defeat the Covenanters; Morton escapes, is nearly executed by Cameronian zealots in a farmhouse, and is rescued by Claverhouse. In Edinburgh, he accepts exile to Holland. Years later, disguised and returning to Scotland, he visits Cuddie and Jenny at Fairy Knowe, learns Edith is betrothed to Evandale, and is given a bedchamber formerly used by Evandale. Jenny recognizes him, prompting Cuddie to act.",
+          "input_tokens": 82848,
+          "output_tokens": 267,
+          "cost_usd": 0.01689
+        },
+        {
+          "chunk": 3,
+          "ok": true,
+          "error": null,
+          "summary": "Henry Morton, secretly alive, visits Fairy Knowe and overhears Edith Bellenden\u2019s planned marriage to Lord Evandale. Edith sees Morton at the window, rejects Evandale, and falls ill. Morton travels through Milnwood, where Alison recognizes him, then stays at Bessie Maclure\u2019s cottage and is guided to Burley\u2019s cave at the Black Linn. Burley refuses to restore the Bellenden estates and destroys the legal document. Morton learns that Basil Olifant and soldiers plot against Evandale, warns him, and rides to Fairy Knowe with Dutch troops. Olifant\u2019s ambush kills Evandale; Cuddie shoots Olifant, while Burley dies fleeing. Evandale unites Edith and Morton before dying. Later, Lady Margaret inherits the estate, Morton and Edith marry, and the surviving characters prosper.\n\nThe appended essays criticize vanity, bad temper, intellectual arrogance, plagiarism, excessive writing, self-deception, and the debasing of serious subjects through cheap burlesque.",
+          "input_tokens": 83035,
+          "output_tokens": 256,
+          "cost_usd": 0.016914
+        }
+      ],
+      "reask": {
+        "ok": true,
+        "error": null,
+        "answer_text": "NOT FOUND",
+        "raw_answer": "NOT FOUND",
+        "correct": false,
+        "input_tokens": 1167,
+        "output_tokens": 33,
+        "cost_usd": 0.000273
+      },
+      "correct": false,
+      "raw_answer": "NOT FOUND",
+      "total_tokens": 250719,
+      "peak_context_tokens": 83035,
+      "cost_usd": 0.050995,
+      "part_a_correct": false,
+      "part_a_real_input_tokens": 247077,
+      "part_a_cost_usd": 0.049881
+    },
+    {
+      "bucket": "256k",
+      "id": 3,
+      "condition": "isolate",
+      "person": "Sandra",
+      "target": "kitchen",
+      "n_chunks": 2,
+      "chunks": [
+        {
+          "chunk": 1,
+          "ok": true,
+          "error": null,
+          "report": "Sandra journeyed to the kitchen.",
+          "input_tokens": 114299,
+          "output_tokens": 33,
+          "cost_usd": 0.022899
+        },
+        {
+          "chunk": 2,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 116103,
+          "output_tokens": 6,
+          "cost_usd": 0.023228
+        }
+      ],
+      "lead": {
+        "ok": true,
+        "error": null,
+        "answer_text": "kitchen",
+        "raw_answer": "kitchen",
+        "correct": true,
+        "input_tokens": 617,
+        "output_tokens": 6,
+        "cost_usd": 0.000131
+      },
+      "correct": true,
+      "raw_answer": "kitchen",
+      "total_tokens": 231064,
+      "peak_context_tokens": 116103,
+      "cost_usd": 0.046258,
+      "part_a_correct": true,
+      "part_a_real_input_tokens": 229347,
+      "part_a_cost_usd": 0.046053
+    },
+    {
+      "bucket": "256k",
+      "id": 3,
+      "condition": "summary",
+      "person": "Sandra",
+      "target": "kitchen",
+      "n_chunks": 2,
+      "chunks": [
+        {
+          "chunk": 1,
+          "ok": true,
+          "error": null,
+          "summary": "The excerpt combines a medical index with Civil War narratives. The index catalogs diseases, symptoms, pathology, treatments, and page references, especially involving the liver, pancreas, intestines, stomach, rheumatism, syphilis, and rectum. The historical section recounts Chancellorsville, where Lee divided his forces, defeated Hooker and Sedgwick, and Jackson was mortally wounded. It then describes Grant\u2019s campaign against Vicksburg: Union forces moved from the Mississippi through Grand Gulf, Port Gibson, Raymond, Jackson, Champion\u2019s Hill, and the Big Black River, ultimately besieging and capturing Vicksburg; Banks captured Port Hudson soon afterward. Gettysburg followed, with Lee invading Pennsylvania, Meade concentrating near Gettysburg, and Pickett\u2019s failed assault on Cemetery Ridge. The text concludes by introducing Chickamauga and Chattanooga.",
+          "input_tokens": 114313,
+          "output_tokens": 213,
+          "cost_usd": 0.023118
+        },
+        {
+          "chunk": 2,
+          "ok": true,
+          "error": null,
+          "summary": "The text spans Civil War campaigns and several unrelated narratives. It recounts Chickamauga and Chattanooga, Grant\u2019s Wilderness, Spotsylvania, Cold Harbor, and Petersburg campaigns; Sherman\u2019s advance from Chattanooga through Atlanta, his march to Savannah and the Carolinas; Sheridan\u2019s Shenandoah victories; Nashville, Richmond\u2019s fall, and Lee\u2019s surrender at Appomattox. It then shifts to fiction: Cyril protects a mysterious woman while investigating Lord Wilmersley\u2019s murder at Geralton Castle, where the body is found in the swimming bath and Lady Wilmersley disappears. Suspicion falls on Lady Wilmersley, servants, and the missing maid Priscilla Prentice. Finally, unrelated excerpts discuss Lincoln-era photography, Irish goose husbandry, and life in Paris\u2019s Latin Quarter.",
+          "input_tokens": 116117,
+          "output_tokens": 214,
+          "cost_usd": 0.02348
+        }
+      ],
+      "reask": {
+        "ok": true,
+        "error": null,
+        "answer_text": "NOT FOUND",
+        "raw_answer": "NOT FOUND",
+        "correct": false,
+        "input_tokens": 913,
+        "output_tokens": 25,
+        "cost_usd": 0.000213
+      },
+      "correct": false,
+      "raw_answer": "NOT FOUND",
+      "total_tokens": 231795,
+      "peak_context_tokens": 116117,
+      "cost_usd": 0.046811,
+      "part_a_correct": true,
+      "part_a_real_input_tokens": 229347,
+      "part_a_cost_usd": 0.046053
+    },
+    {
+      "bucket": "256k",
+      "id": 4,
+      "condition": "isolate",
+      "person": "Daniel",
+      "target": "hallway",
+      "n_chunks": 3,
+      "chunks": [
+        {
+          "chunk": 1,
+          "ok": true,
+          "error": null,
+          "report": "\"On July 1, 1806, two young English gentlemen, Daniel and William Constable, arrived in New York.\"",
+          "input_tokens": 80407,
+          "output_tokens": 89,
+          "cost_usd": 0.016188
+        },
+        {
+          "chunk": 2,
+          "ok": true,
+          "error": null,
+          "report": "Dr. Daniel journeyed to the hallway.",
+          "input_tokens": 80088,
+          "output_tokens": 46,
+          "cost_usd": 0.016073
+        },
+        {
+          "chunk": 3,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 81218,
+          "output_tokens": 47,
+          "cost_usd": 0.0163
+        }
+      ],
+      "lead": {
+        "ok": true,
+        "error": null,
+        "answer_text": "hallway",
+        "raw_answer": "hallway",
+        "correct": true,
+        "input_tokens": 649,
+        "output_tokens": 45,
+        "cost_usd": 0.000184
+      },
+      "correct": true,
+      "raw_answer": "hallway",
+      "total_tokens": 242589,
+      "peak_context_tokens": 81218,
+      "cost_usd": 0.048745,
+      "part_a_correct": false,
+      "part_a_real_input_tokens": 240131,
+      "part_a_cost_usd": 0.048276
+    },
+    {
+      "bucket": "256k",
+      "id": 4,
+      "condition": "summary",
+      "person": "Daniel",
+      "target": "hallway",
+      "n_chunks": 3,
+      "chunks": [
+        {
+          "chunk": 1,
+          "ok": true,
+          "error": null,
+          "summary": "The text recounts Thomas Paine\u2019s final years: his deist writings, worsening health, poverty, political persecution, and defense against allegations of drunkenness and sexual misconduct. He lived at William Carver\u2019s house on Cedar Street, later with artist Jarvis, and eventually at Mrs. Ryder\u2019s house on Herring Street and William Thompson\u2019s house on Grove Street. He was denied a vote in New Rochelle and refused burial by Quakers. Paine died peacefully in Greenwich, New York, on June 8, 1809. Madame Bonneville and friends buried him on his New Rochelle farm. William Cobbett later exhumed and transported his bones to England, though their final resting place became unknown. Appendices preserve accounts of Paine\u2019s character, friendships, inventions, writings, portraits, and posthumous reputation.",
+          "input_tokens": 80421,
+          "output_tokens": 243,
+          "cost_usd": 0.016376
+        },
+        {
+          "chunk": 2,
+          "ok": true,
+          "error": null,
+          "summary": "The text combines excerpts on English gardening, an index, and extensive footnotes praising orchards, flowers, horticulturists, landscape design, and rural life. It then presents Hendrick Zwaardecroon\u2019s 1697 instructions governing Dutch Jaffnapatam, covering trade, taxation, elephants, fortifications, roads, water tanks, labor, slavery, pearl fisheries, and public administration. A Norwegian narrative follows: Eli enters Arne\u2019s room, discovers gifts in his red chest, walks in the garden, then travels with Arne to the parsonage; later they marry at Boeen while Baard and Birgit reconcile. Finally, an aviation adventure depicts Sam, Jimmie, Carl, and Pedro trapped in a temple amid hostile Indians, while Havens investigates forged telegrams and missing aviators.",
+          "input_tokens": 80102,
+          "output_tokens": 259,
+          "cost_usd": 0.016331
+        },
+        {
+          "chunk": 3,
+          "ok": true,
+          "error": null,
+          "summary": "At the Leavenworth mansion, Mary and Eleanore testify at the inquest into their uncle\u2019s murder. Mary denies knowing anything, while Eleanore\u2019s evasions, possession of the library key, pistol evidence, soiled handkerchief, and attempted concealment of the key in her room\u2019s fireplace make her appear suspicious. Detective Gryce discovers the broken-handled key in the ashes and intensifies his investigation. Mary insists Eleanore is innocent and urges Gryce to find the real killer, offering a reward. Raymond escorts Mary by carriage to Mrs. Gilbert\u2019s home, where she takes refuge, while Gryce continues investigating the mansion and Eleanore.",
+          "input_tokens": 81232,
+          "output_tokens": 214,
+          "cost_usd": 0.016503
+        }
+      ],
+      "reask": {
+        "ok": true,
+        "error": null,
+        "answer_text": "NOT FOUND",
+        "raw_answer": "NOT FOUND",
+        "correct": false,
+        "input_tokens": 1055,
+        "output_tokens": 38,
+        "cost_usd": 0.000257
+      },
+      "correct": false,
+      "raw_answer": "NOT FOUND",
+      "total_tokens": 243564,
+      "peak_context_tokens": 81232,
+      "cost_usd": 0.049467,
+      "part_a_correct": false,
+      "part_a_real_input_tokens": 240131,
+      "part_a_cost_usd": 0.048276
+    },
+    {
+      "bucket": "256k",
+      "id": 5,
+      "condition": "isolate",
+      "person": "Daniel",
+      "target": "bathroom",
+      "n_chunks": 3,
+      "chunks": [
+        {
+          "chunk": 1,
+          "ok": true,
+          "error": null,
+          "report": "Daniel travelled to the bathroom.",
+          "input_tokens": 82482,
+          "output_tokens": 10,
+          "cost_usd": 0.016508
+        },
+        {
+          "chunk": 2,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 82479,
+          "output_tokens": 31,
+          "cost_usd": 0.016533
+        },
+        {
+          "chunk": 3,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 82672,
+          "output_tokens": 42,
+          "cost_usd": 0.016585
+        }
+      ],
+      "lead": {
+        "ok": true,
+        "error": null,
+        "answer_text": "bathroom",
+        "raw_answer": "bathroom",
+        "correct": true,
+        "input_tokens": 623,
+        "output_tokens": 6,
+        "cost_usd": 0.000132
+      },
+      "correct": true,
+      "raw_answer": "bathroom",
+      "total_tokens": 248345,
+      "peak_context_tokens": 82672,
+      "cost_usd": 0.049758,
+      "part_a_correct": true,
+      "part_a_real_input_tokens": 246051,
+      "part_a_cost_usd": 0.049353
+    },
+    {
+      "bucket": "256k",
+      "id": 5,
+      "condition": "summary",
+      "person": "Daniel",
+      "target": "bathroom",
+      "n_chunks": 3,
+      "chunks": [
+        {
+          "chunk": 1,
+          "ok": true,
+          "error": null,
+          "summary": "The text reviews intestinal obstruction, especially intussusception, constipation, fecal impaction, strictures, adhesions, tumors, volvulus, and cancer. Acute obstruction causes sudden colicky pain, vomiting, distension, tenderness, collapse, and possible gangrene; chronic obstruction produces progressive constipation, alternating diarrhea, wasting, and eventual occlusion. Diagnosis relies on history, palpation, rectal examination, and assessment of tumors or fecal masses. Treatment historically emphasized opium, enemas, supportive care, and timely laparotomy, while avoiding purgatives in mechanical obstruction. It also discusses rectal diseases, including prolapse, hemorrhoids, fissures, ulcers, abscesses, fistulas, syphilis, tuberculosis, cancer, and their surgical management. Intestinal parasites\u2014including tapeworms, flukes, pinworms, and roundworms\u2014are described with their transmission, symptoms, treatment, and prevention. Sandra travelled to the kitchen. Daniel travelled to the bathroom.",
+          "input_tokens": 82496,
+          "output_tokens": 232,
+          "cost_usd": 0.016778
+        },
+        {
+          "chunk": 2,
+          "ok": true,
+          "error": null,
+          "summary": "The text describes nematode parasites, including intestinal worms, hookworm, trichina, Guinea-worm, and filaria, emphasizing transmission through contaminated food or water, symptoms, complications, and historical treatments. It then surveys liver disorders: biliousness, lithaemia, glycosuria, jaundice, congestion, perihepatitis, cirrhosis, abscess, acute yellow atrophy, phosphorus poisoning, cancer, amyloid and fatty liver, and bile-duct catarrh. It discusses causes, pathology, clinical signs, prognosis, diagnosis, prevention, diet, medicines, and surgical drainage. John went to the hallway.",
+          "input_tokens": 82493,
+          "output_tokens": 176,
+          "cost_usd": 0.01671
+        },
+        {
+          "chunk": 3,
+          "ok": true,
+          "error": null,
+          "summary": "The text reviews biliary and pancreatic diseases. It describes gallstone formation from concentrated, acidified bile, mucus, cholesterin, stasis, age, diet, obesity, and inflammation; symptoms include hepatic colic, vomiting, jaundice, and possible intestinal obstruction. Biliary obstruction causes jaundice, pruritus, digestive disturbance, hemorrhage, renal injury, fever, and cholaemia. Portal-vein thrombosis causes sudden ascites, splenomegaly, hemorrhage, and usually death; suppurative pylephlebitis produces septic fever and liver abscesses. It discusses hepatic parasites, especially echinococcal cysts, and drainage or aspiration treatment. Pancreatic disease causes pain, wasting, fatty stools, diabetes, jaundice, cysts, cancer, and pancreatitis. Peritonitis produces pain, distension, vomiting, constipation, fever, and shock. **Sandra journeyed to the bedroom.**",
+          "input_tokens": 82686,
+          "output_tokens": 223,
+          "cost_usd": 0.016805
+        }
+      ],
+      "reask": {
+        "ok": true,
+        "error": null,
+        "answer_text": "bathroom",
+        "raw_answer": "bathroom",
+        "correct": true,
+        "input_tokens": 1117,
+        "output_tokens": 6,
+        "cost_usd": 0.000231
+      },
+      "correct": true,
+      "raw_answer": "bathroom",
+      "total_tokens": 249429,
+      "peak_context_tokens": 82686,
+      "cost_usd": 0.050524,
+      "part_a_correct": true,
+      "part_a_real_input_tokens": 246051,
+      "part_a_cost_usd": 0.049353
+    },
+    {
+      "bucket": "512k",
+      "id": 1,
+      "condition": "isolate",
+      "person": "Mary",
+      "target": "garden",
+      "n_chunks": 5,
+      "chunks": [
+        {
+          "chunk": 1,
+          "ok": true,
+          "error": null,
+          "report": "Mary moved to the office.",
+          "input_tokens": 97719,
+          "output_tokens": 10,
+          "cost_usd": 0.019556
+        },
+        {
+          "chunk": 2,
+          "ok": true,
+          "error": null,
+          "report": "The spire of Salisbury, and of St. Mary's at Oxford, are agreeable as isolated masses;",
+          "input_tokens": 97696,
+          "output_tokens": 201,
+          "cost_usd": 0.01978
+        },
+        {
+          "chunk": 3,
+          "ok": true,
+          "error": null,
+          "report": "There are but four small rooms in the dwelling, in one of which Mary Ball, the wife of Augustine Washington, has just given birth to a son.",
+          "input_tokens": 97398,
+          "output_tokens": 124,
+          "cost_usd": 0.019628
+        },
+        {
+          "chunk": 4,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 97700,
+          "output_tokens": 62,
+          "cost_usd": 0.019614
+        },
+        {
+          "chunk": 5,
+          "ok": true,
+          "error": null,
+          "report": "Mary got up, and told me that nobody was up yet in the house; and that she would show me the DRY PAN and the GRADUAL FIRE.",
+          "input_tokens": 98291,
+          "output_tokens": 37,
+          "cost_usd": 0.019703
+        }
+      ],
+      "lead": {
+        "ok": true,
+        "error": null,
+        "answer_text": "kitchen",
+        "raw_answer": "kitchen",
+        "correct": false,
+        "input_tokens": 712,
+        "output_tokens": 172,
+        "cost_usd": 0.000349
+      },
+      "correct": false,
+      "raw_answer": "kitchen",
+      "total_tokens": 490122,
+      "peak_context_tokens": 98291,
+      "cost_usd": 0.09863,
+      "part_a_correct": false,
+      "part_a_real_input_tokens": 486168,
+      "part_a_cost_usd": 0.19475
+    },
+    {
+      "bucket": "512k",
+      "id": 1,
+      "condition": "summary",
+      "person": "Mary",
+      "target": "garden",
+      "n_chunks": 5,
+      "chunks": [
+        {
+          "chunk": 1,
+          "ok": true,
+          "error": null,
+          "summary": "The text develops principles of architecture from construction to ornament. Walls consist of bases, veils, string courses, and cornices; walls concentrate into piers and columns, whose bases, shafts, and capitals must express both actual and perceived security. Arches, roofs, buttresses, apertures, tracery, and superimposed stories arise from structural necessity, with Gothic and Southern traditions contrasted. Ornament should derive from nature rather than human manufacture, be subordinate, adapted to viewing distance, and disciplined by law, hierarchy, and harmony. Natural motifs include crystals, water, animals, branches, leaves, and flowers; mouldings evolve from chamfers, dentils, and dogtooth forms. Mary went back to the bedroom, moved to the office, and later went back to the bathroom.",
+          "input_tokens": 97733,
+          "output_tokens": 207,
+          "cost_usd": 0.002331
+        },
+        {
+          "chunk": 2,
+          "ok": true,
+          "error": null,
+          "summary": "The text surveys architectural ornament: dentils, rolls, recesses, canopies, bases, shafts, capitals, cornices, archivolts, roofs, and wall decoration, emphasizing structural fitness, naturalistic design, craftsmanship, and the contrast between disciplined and licentious styles. It praises Italian Gothic and Byzantine work while criticizing Renaissance excess. It also discusses artistic representation of water, architectural theory, labor, and the limits of glass and iron. A travel narrative moves from Padua through Dolo and Mestre by gondola to Venice, then describes Venice\u2019s history and churches. Later sections recount journeys through Morocco and Tunisia, including Mogador, the Emperor\u2019s garden, the Jereed, Kairwan, Ghafsa, Toser, and Nefta.",
+          "input_tokens": 97710,
+          "output_tokens": 205,
+          "cost_usd": 0.019788
+        },
+        {
+          "chunk": 3,
+          "ok": true,
+          "error": null,
+          "summary": "The text is a miscellany of travelogues, fiction, poetry, drama, history, and biography. It describes Toser, Nefta, Ghabs, and the Jereed, including journeys from Toser to Nefta, Santa Maria\u2019s departure for Ghabs, and the party\u2019s return toward Tunis. It recounts Mogador\u2019s bombardment and the narrator\u2019s voyage from Mogador toward England. Other sections discuss dances, spectacles, myths, scientific fantasies, Canadian rebellion, and General Gordon\u2019s policies in South Africa. Gordon moved from the Cape to England, Jerusalem, Jaffa, Brussels, and Southampton while considering missions to Palestine, the Congo, and the Soudan. The concluding drama follows characters moving between the Deanery\u2019s rooms, library, conservatory, police station, stables, and racecourse.",
+          "input_tokens": 97412,
+          "output_tokens": 316,
+          "cost_usd": 0.019862
+        },
+        {
+          "chunk": 4,
+          "ok": true,
+          "error": null,
+          "summary": "General Charles Gordon abandons his Congo mission and travels from Brussels through Cairo to Khartoum, where he organizes defenses, evacuates refugees, and resists the Mahdi during a prolonged siege. Britain\u2019s indecision and Lord Wolseley\u2019s delayed relief expedition fail to save him; Khartoum falls on January 26, 1885, and Gordon is killed. The text then includes three unrelated stories: Cota\u2019s pinto horse attacks men near a California fonda; miner Edward Bray rescues Eugenia on a mountain trail, leading to romance and a gold discovery; and housekeeper Euphemia Trotter\u2019s complicated intervention in Chris Calton\u2019s engagement ultimately leads to their love. Finally, Louis XVI returns to the Temple, is tried by the Convention, sentenced to death, and executed at the Place de la R\u00e9volution.",
+          "input_tokens": 97714,
+          "output_tokens": 234,
+          "cost_usd": 0.019824
+        },
+        {
+          "chunk": 5,
+          "ok": true,
+          "error": null,
+          "summary": "The text recounts Marie Antoinette\u2019s imprisonment and execution, Madame Elisabeth\u2019s death, the Dauphin\u2019s abuse and death in the Temple, and Madame Royale\u2019s release, exile, marriage, and later life. It then attacks Roman Catholicism through accounts of alleged inquisitorial torture, convent confinement, persecution, and modern religious abuses. Historical and scientific miscellany follows: Scottish history and Scott\u2019s *Lady of the Lake*, surveying methods, the ocellated pheasant, the maidenhair tree, and an American Museum wood collection. Numerous episodes place people in the Temple, Conciergerie, convents, Inquisition prisons, Rome, Goa, Spain, Naples, France, England, America, and Scottish Highland locations.",
+          "input_tokens": 98305,
+          "output_tokens": 250,
+          "cost_usd": 0.019961
+        }
+      ],
+      "reask": {
+        "ok": true,
+        "error": null,
+        "answer_text": "bathroom",
+        "raw_answer": "bathroom",
+        "correct": false,
+        "input_tokens": 1394,
+        "output_tokens": 41,
+        "cost_usd": 0.000328
+      },
+      "correct": false,
+      "raw_answer": "bathroom",
+      "total_tokens": 491521,
+      "peak_context_tokens": 98305,
+      "cost_usd": 0.082094,
+      "part_a_correct": false,
+      "part_a_real_input_tokens": 486168,
+      "part_a_cost_usd": 0.19475
+    },
+    {
+      "bucket": "512k",
+      "id": 2,
+      "condition": "isolate",
+      "person": "John",
+      "target": "bedroom",
+      "n_chunks": 5,
+      "chunks": [
+        {
+          "chunk": 1,
+          "ok": true,
+          "error": null,
+          "report": "John Lane put up at the stable once a week.",
+          "input_tokens": 97968,
+          "output_tokens": 194,
+          "cost_usd": 0.019826
+        },
+        {
+          "chunk": 2,
+          "ok": true,
+          "error": null,
+          "report": "\"_John in the Wilderness_, said to be at Paris[i181].\"",
+          "input_tokens": 97738,
+          "output_tokens": 180,
+          "cost_usd": 0.019764
+        },
+        {
+          "chunk": 3,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 97990,
+          "output_tokens": 74,
+          "cost_usd": 0.019687
+        },
+        {
+          "chunk": 4,
+          "ok": true,
+          "error": null,
+          "report": "John travelled to the bathroom.",
+          "input_tokens": 98062,
+          "output_tokens": 38,
+          "cost_usd": 0.019658
+        },
+        {
+          "chunk": 5,
+          "ok": true,
+          "error": null,
+          "report": "\"John went back to the bathroom.\"",
+          "input_tokens": 99967,
+          "output_tokens": 60,
+          "cost_usd": 0.020065
+        }
+      ],
+      "lead": {
+        "ok": true,
+        "error": null,
+        "answer_text": "bathroom",
+        "raw_answer": "bathroom",
+        "correct": false,
+        "input_tokens": 662,
+        "output_tokens": 6,
+        "cost_usd": 0.00014
+      },
+      "correct": false,
+      "raw_answer": "bathroom",
+      "total_tokens": 492939,
+      "peak_context_tokens": 99967,
+      "cost_usd": 0.09914,
+      "part_a_correct": true,
+      "part_a_real_input_tokens": 489090,
+      "part_a_cost_usd": 0.196217
+    },
+    {
+      "bucket": "512k",
+      "id": 2,
+      "condition": "summary",
+      "person": "John",
+      "target": "bedroom",
+      "n_chunks": 5,
+      "chunks": [
+        {
+          "chunk": 1,
+          "ok": true,
+          "error": null,
+          "summary": "The excerpt combines Ovidian footnotes on Roman customs, mythology, poetry, religion, law, and daily life with a Brownies adventure series and the moral tale of Harry West. The Brownies secretly sail, practice archery and fishing, visit Niagara, garden, celebrate, swim, ride whales, fly kites, dance, make candy, operate trains and boats, and explore races and studios. Harry flees Redfield with Ben Smart after a barn burns, travels by boat, is captured, escapes Jacob Wire\u2019s house, and reaches Boston in John Lane\u2019s wagon. In Boston he works at a stable, then Wake & Wade\u2019s store, aided morally by Julia Bryant in Rockville. He helps the Flint family, resists temptation, survives Ben\u2019s assault, and is later falsely accused of theft when marked coins appear in his pocket.",
+          "input_tokens": 97982,
+          "output_tokens": 210,
+          "cost_usd": 0.019848
+        },
+        {
+          "chunk": 2,
+          "ok": true,
+          "error": null,
+          "summary": "Harry West is exonerated when Edward Flint confesses, then discovers his presumed-dead father, Franklin West, in the courtroom. They walk from the court room to the store, visit Redfield, and Harry later prospers in Rockville with Julia. The text then explains Boston dancing and related dances. In another tale, Hellena escapes a cavern, travels through a mountain valley to an Indian village, and later returns to New York; Black Bill flees the cave, while Flint escapes into the forest and dies in a ravine. Billings travels upriver, is mistakenly captured, and eventually reaches Manhattan. The remaining selections are Ingersoll\u2019s freethinking speeches attacking religious dogma, slavery, and intolerance, followed by tributes and excerpts on Leonardo da Vinci\u2019s works and drawing instruction.",
+          "input_tokens": 97752,
+          "output_tokens": 276,
+          "cost_usd": 0.019882
+        },
+        {
+          "chunk": 3,
+          "ok": true,
+          "error": null,
+          "summary": "The text combines Leonardo da Vinci\u2019s *Treatise on Painting*\u2014covering anatomy, proportion, motion, perspective, composition, light, shadows, color, landscapes, and artistic study\u2014with historical and literary excerpts. It then recounts Minnesota territorial printers, Civil War service, the battles of Mill Springs and Pittsburg Landing, Lincoln\u2019s assassination, and local personalities. Additional passages discuss nationalism, Jewish history, persecution, memory, and cultural identity. Scattered narrative details include Shelley\u2019s arrival in St. Paul, soldiers\u2019 movements through Kentucky and Tennessee, a voyageur ascending the Mississippi, and Mary returning to a bedroom.",
+          "input_tokens": 98004,
+          "output_tokens": 241,
+          "cost_usd": 0.01989
+        },
+        {
+          "chunk": 4,
+          "ok": true,
+          "error": null,
+          "summary": "Raymond investigates Leavenworth\u2019s murder, initially suspecting Eleanore\u2019s secret husband, Henry Clavering, but evidence eventually implicates Mary\u2019s secretary, Trueman Harwell. Hannah is hidden by Mrs. Belden in an upstairs back room in R----, where she dies after receiving poison and a forged confession. Gryce discovers the forgery\u2019s paper came from Mary\u2019s desk and stages an interrogation in a garret room. Harwell bursts from concealment, confesses murdering Leavenworth for love of Mary, and admits framing others. Mary, revealed as Clavering\u2019s secret wife, renounces her inheritance. The excerpt ends as Harwell recounts hiding in a closet adjoining Leavenworth\u2019s library, overhearing Mary\u2019s confrontation with her uncle, then entering the library and proceeding through the closet to obtain the pistol.",
+          "input_tokens": 98076,
+          "output_tokens": 236,
+          "cost_usd": 0.019898
+        },
+        {
+          "chunk": 5,
+          "ok": true,
+          "error": null,
+          "summary": "Trueman Harwell confesses murdering Mr. Leavenworth to secure Mary\u2019s inheritance, concealing evidence and manipulating Hannah before implicating Eleanore and later Clavering. His schemes ultimately cause Hannah\u2019s death and lead to his arrest. Eleanore and Mary reconcile, while the tainted fortune is dedicated to charity.\n\nThe narrative then shifts to Osteopathy, criticizing exaggerated cures, quackery, commercial exploitation, and fraudulent medical claims.\n\nDuring the North-West Rebellion, Mounted Police defend Regina, Prince Albert, Fort Carlton, Battleford, Fort Pitt, Calgary, and surrounding reserves. Cameron patrols the Sun Dance Trail, defeats a cattle raid with outlaw Raven\u2014who dies heroically\u2014and captures the Sioux agitator Copperhead after escaping captivity and fighting him. Cameron remains on patrol, while the rebellion collapses.\n\nBack home, Dr. Martin stays after discovering Moira loves him. Seasonal chapters follow Amy\u2019s growing education and appreciation of nature, Webb\u2019s unspoken love for her, Burt\u2019s immature courtship and later restraint, farming, birds, roses, fishing, bees, storms, and family life.",
+          "input_tokens": 99981,
+          "output_tokens": 265,
+          "cost_usd": 0.020314
+        }
+      ],
+      "reask": {
+        "ok": true,
+        "error": null,
+        "answer_text": "NOT FOUND",
+        "raw_answer": "NOT FOUND",
+        "correct": false,
+        "input_tokens": 1444,
+        "output_tokens": 59,
+        "cost_usd": 0.00036
+      },
+      "correct": false,
+      "raw_answer": "NOT FOUND",
+      "total_tokens": 494526,
+      "peak_context_tokens": 99981,
+      "cost_usd": 0.100192,
+      "part_a_correct": true,
+      "part_a_real_input_tokens": 489090,
+      "part_a_cost_usd": 0.196217
+    },
+    {
+      "bucket": "512k",
+      "id": 3,
+      "condition": "isolate",
+      "person": "Sandra",
+      "target": "kitchen",
+      "n_chunks": 5,
+      "chunks": [
+        {
+          "chunk": 1,
+          "ok": true,
+          "error": null,
+          "report": "Sandra journeyed to the kitchen.",
+          "input_tokens": 96153,
+          "output_tokens": 38,
+          "cost_usd": 0.019276
+        },
+        {
+          "chunk": 2,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 96200,
+          "output_tokens": 6,
+          "cost_usd": 0.019247
+        },
+        {
+          "chunk": 3,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 96144,
+          "output_tokens": 6,
+          "cost_usd": 0.019236
+        },
+        {
+          "chunk": 4,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 96177,
+          "output_tokens": 6,
+          "cost_usd": 0.019243
+        },
+        {
+          "chunk": 5,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 96489,
+          "output_tokens": 36,
+          "cost_usd": 0.019341
+        }
+      ],
+      "lead": {
+        "ok": true,
+        "error": null,
+        "answer_text": "kitchen",
+        "raw_answer": "kitchen",
+        "correct": true,
+        "input_tokens": 638,
+        "output_tokens": 6,
+        "cost_usd": 0.000135
+      },
+      "correct": true,
+      "raw_answer": "kitchen",
+      "total_tokens": 481899,
+      "peak_context_tokens": 96489,
+      "cost_usd": 0.096478,
+      "part_a_correct": true,
+      "part_a_real_input_tokens": 478527,
+      "part_a_cost_usd": 0.191693
+    },
+    {
+      "bucket": "512k",
+      "id": 3,
+      "condition": "summary",
+      "person": "Sandra",
+      "target": "kitchen",
+      "n_chunks": 5,
+      "chunks": [
+        {
+          "chunk": 1,
+          "ok": true,
+          "error": null,
+          "summary": "The text reviews acute and chronic intestinal catarrh, cholera morbus, summer diarrhoea, cholera infantum, pseudo-membranous enteritis, and dysentery. It details causes (irritants, diet, infection, heat, foul air, contaminated water), pathological changes, symptoms, diagnosis, prognosis, prevention, diet, rest, hygiene, and historical treatments. Infants are especially endangered by hot weather, artificial or spoiled milk, and urban insanitary conditions; breast-milk, clean air, hydration, and carefully controlled feeding are emphasized. Patients may improve after being moved to the country or carried by floating hospital boats into fresh air. Sandra journeyed to the kitchen. Dysentery is characterized by colonic inflammation, ulceration, mucus, blood, pus, tenesmus, and epidemic spread.",
+          "input_tokens": 96167,
+          "output_tokens": 253,
+          "cost_usd": 0.019537
+        },
+        {
+          "chunk": 2,
+          "ok": true,
+          "error": null,
+          "summary": "The text reviews dysentery\u2019s uncertain causes, emphasizing possible soil-borne or infectious agents and limited but compelling evidence of contagion through contaminated stools, bedding, clysters, privies, and shared beds. It describes symptoms\u2014tormina, tenesmus, frequent mucus-, pus-, and blood-filled stools\u2014along with intestinal inflammation, ulceration, perforation, chronic strictures, hepatic abscess, rheumatism, paralysis, and severe wasting. Diagnosis distinguishes dysentery from diarrhea, typhoid, cholera, and intussusception. Prevention stresses sanitation, safe water, ventilation, cleanliness, and disposal of excreta. Historical treatment includes rest, diet, opium, irrigation, ipecacuanha, and surgery. The text then discusses typhlitis, perityphlitis, intestinal ulcers, hemorrhage, obstruction, cancer, lardaceous degeneration, and numerous rectal and anal disorders. Daniel journeyed to the bathroom.",
+          "input_tokens": 96214,
+          "output_tokens": 233,
+          "cost_usd": 0.019522
+        },
+        {
+          "chunk": 3,
+          "ok": true,
+          "error": null,
+          "summary": "The text reviews historical treatments for rectal disorders, including strictures, abscesses, prolapse, polyps, fistula, hemorrhoids, bleeding, and rectal alimentation. It then surveys intestinal parasites\u2014tapeworms, flukes, thorn-headed worms, nematodes, trichinae, and filariae\u2014their life cycles, symptoms, treatments, and prevention through sanitation, filtration, and thorough cooking. A lengthy discussion of liver disease follows, covering biliousness, lithaemia, glycosuria, jaundice, hepatic congestion, perihepatitis, cirrhosis, liver abscess, acute yellow atrophy, phosphorus poisoning, and liver cancer. Causes include diet, alcohol, infection, obstruction, parasites, and heredity; symptoms range from digestive disturbance and jaundice to hemorrhage, ascites, fever, neurological changes, and wasting. Treatments emphasize diet, laxatives, supportive care, and surgery or aspiration when indicated.",
+          "input_tokens": 96158,
+          "output_tokens": 260,
+          "cost_usd": 0.019544
+        },
+        {
+          "chunk": 4,
+          "ok": true,
+          "error": null,
+          "summary": "The text reviews diseases of the liver, biliary tract, portal vein, pancreas, and peritoneum. It contrasts hepatic cancer, amyloid and fatty liver, emphasizing enlargement, pain, jaundice, ascites, cachexia, diagnosis, prognosis, and largely palliative treatment. It describes gallstones, their formation, hepatic colic, obstruction, complications, and historical treatments. Hydatid and fluke infections are discussed, including characteristic cysts and surgical management. Pancreatic inflammation, cancer, degeneration, hemorrhage, duct obstruction, malabsorption, steatorrhea, emaciation, and jaundice are detailed. The final section covers peritonitis, its causes, pathology, symptoms, complications, diagnosis, mortality, and historical reliance on opium therapy.",
+          "input_tokens": 96191,
+          "output_tokens": 195,
+          "cost_usd": 0.019472
+        },
+        {
+          "chunk": 5,
+          "ok": true,
+          "error": null,
+          "summary": "The text reviews chronic and tuberculous peritonitis, cancerous peritonitis, ascites, hemorrhagic effusions, infantile peritonitis, and tabes mesenterica. It describes diagnostic differences, pathological findings, symptoms, prognosis, and largely palliative or historical treatments. Tuberculous disease causes fever, emaciation, meteorism, ascites, adhesions, and high mortality; cancerous peritonitis causes nodules, viscous ascites, obstruction, and rapid decline. Ascites commonly reflects portal obstruction from cirrhosis or abdominal disease. Tabes mesenterica is tuberculosis of mesenteric glands, especially in poorly nourished children, producing abdominal swelling, wasting, anemia, digestive disturbance, and usually death. Specific cases include doctors returning to a patient\u2019s chamber, a woman treated at her country home and later brought to her city home, and a physician visiting a daughter in Vermont.",
+          "input_tokens": 96503,
+          "output_tokens": 253,
+          "cost_usd": 0.019604
+        }
+      ],
+      "reask": {
+        "ok": true,
+        "error": null,
+        "answer_text": "kitchen",
+        "raw_answer": "kitchen",
+        "correct": true,
+        "input_tokens": 1509,
+        "output_tokens": 34,
+        "cost_usd": 0.000343
+      },
+      "correct": true,
+      "raw_answer": "kitchen",
+      "total_tokens": 483970,
+      "peak_context_tokens": 96503,
+      "cost_usd": 0.098022,
+      "part_a_correct": true,
+      "part_a_real_input_tokens": 478527,
+      "part_a_cost_usd": 0.191693
+    },
+    {
+      "bucket": "512k",
+      "id": 4,
+      "condition": "isolate",
+      "person": "Daniel",
+      "target": "hallway",
+      "n_chunks": 5,
+      "chunks": [
+        {
+          "chunk": 1,
+          "ok": true,
+          "error": null,
+          "report": "They are in the book of Daniel.",
+          "input_tokens": 97314,
+          "output_tokens": 12,
+          "cost_usd": 0.019477
+        },
+        {
+          "chunk": 2,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 97188,
+          "output_tokens": 75,
+          "cost_usd": 0.019528
+        },
+        {
+          "chunk": 3,
+          "ok": true,
+          "error": null,
+          "report": "Daniel journeyed to the hallway.",
+          "input_tokens": 97355,
+          "output_tokens": 45,
+          "cost_usd": 0.019525
+        },
+        {
+          "chunk": 4,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 97444,
+          "output_tokens": 40,
+          "cost_usd": 0.019537
+        },
+        {
+          "chunk": 5,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 98931,
+          "output_tokens": 45,
+          "cost_usd": 0.01984
+        }
+      ],
+      "lead": {
+        "ok": true,
+        "error": null,
+        "answer_text": "hallway",
+        "raw_answer": "hallway",
+        "correct": true,
+        "input_tokens": 643,
+        "output_tokens": 6,
+        "cost_usd": 0.000136
+      },
+      "correct": true,
+      "raw_answer": "hallway",
+      "total_tokens": 489098,
+      "peak_context_tokens": 98931,
+      "cost_usd": 0.098043,
+      "part_a_correct": true,
+      "part_a_real_input_tokens": 485595,
+      "part_a_cost_usd": 0.194684
+    },
+    {
+      "bucket": "512k",
+      "id": 4,
+      "condition": "summary",
+      "person": "Daniel",
+      "target": "hallway",
+      "n_chunks": 5,
+      "chunks": [
+        {
+          "chunk": 1,
+          "ok": true,
+          "error": null,
+          "summary": "The excerpt combines several unrelated works. Berrie McFarlane visits a hotel caf\u00e9, meets Wayland Norcross\u2019s father, and agrees to travel by private car toward California while considering marriage and ranch life. Harry West moves from a stable into a Boston dry-goods store, travels to Rockville to visit Julia, loses his savings, is injured near a Boston cemetery, recovers at home, and is later jailed before his innocence is proved and his father returns from Valparaiso. The \u201cDashahed Zouaves\u201d camp on Long Island, hold a review, receive a flag, and return to New York. Leonardo\u2019s treatise explains aerial perspective and painting. A history surveys musical instruments of prehistoric Europe, Egypt, Assyria, Hebrews, Greece, Rome, and China, including harps, lyres, pipes, drums, trumpets, bells, and organs.",
+          "input_tokens": 97328,
+          "output_tokens": 282,
+          "cost_usd": 0.019804
+        },
+        {
+          "chunk": 2,
+          "ok": true,
+          "error": null,
+          "summary": "The text surveys musical instruments across China, India, Persia, Arabia, the Americas, and medieval Europe, emphasizing shared forms, pentatonic scales, cultural transmission, and ritual uses. It then discusses medieval and post-medieval instruments, organs, orchestras, bells, and carillons. Later material shifts to historical narratives: Pocahontas travels to England and dies at Gravesend; Descartes explains optics, physiology, circulation, and scientific method; a schoolboy recounts adventures at Woodville Academy; John Pollexfen develops carbon photography in San Francisco after surgically removing eyes for experimentation; and an explorer travels through Nicaragua to Palenque, discovers hidden ruins and Casa Grande, meets an Aztec princess, and enters a mysterious living American city through subterranean passages.",
+          "input_tokens": 97202,
+          "output_tokens": 212,
+          "cost_usd": 0.019695
+        },
+        {
+          "chunk": 3,
+          "ok": true,
+          "error": null,
+          "summary": "The anthology blends Aztec fantasy, California legends, scientific speculation, poetry, history, and Parisian Bohemian life. The narrator follows Pio through a hidden wall into a lighted apartment, then into the Queen\u2019s classroom; later he returns through the passage to Palenque and explores Casa Grande. Other tales describe lovers meeting at Lake Bigler\u2019s haunted rock, miners exploring its shores, and scientists descending a Belgian shaft until lava erupts. Poems celebrate Ireland, liberty, love, morality, and destiny. Further narratives portray Washington versus George III, a murder confession, lunar vision, and Eden\u2019s westward search ending in California. Paris chapters move through caf\u00e9s, dances, studios, gardens, cabarets, and markets, while the final war narrative follows C\u00e6sar through Missouri, Arkansas, Mississippi, and Helena.",
+          "input_tokens": 97369,
+          "output_tokens": 253,
+          "cost_usd": 0.019777
+        },
+        {
+          "chunk": 4,
+          "ok": true,
+          "error": null,
+          "summary": "The excerpt combines several narratives. C\u00e6sar Simon dies in the Civil War, ending his male line, while slavery and the Simon estate collapse. In Australia, Ruby witnesses Davis\u2019s cottage burn, later learns he died inside, and regrets not showing kindness. In Scotland, she visits her mother\u2019s grave at Inverkip with Jack Kirke, embraces Christianity, and Jack reconciles with May Leslie.\n\nNatural-history sections describe Osmia bees controlling offspring sex, Glow-worms anesthetizing and liquefying snails, cabbage-caterpillars, and their Microgaster parasites.\n\nIn the Canadian West, Cameron, Raven, Smith, Moira, Mandy, and Mounted Police confront Indigenous unrest and rebellion. Smith builds Cameron\u2019s new home; Cameron patrols the Sun Dance Canyon, rescues Indians, arrests cattle thieves, and dies? No\u2014Raven dies saving Cameron\u2019s cattle and killing Little Thunder. Cameron then investigates Copperhead\u2019s conspiracy as war spreads.",
+          "input_tokens": 97458,
+          "output_tokens": 248,
+          "cost_usd": 0.019789
+        },
+        {
+          "chunk": 5,
+          "ok": true,
+          "error": null,
+          "summary": "Cameron visits Dr. Martin in bed, then rides from Calgary through Kananaskis and Ghost River, where Copperhead captures him. Jerry helps him escape; they pursue and capture Copperhead, returning him to Fort Calgary. Later Cameron patrols Indian reserves, prevents rebellion, and confronts cattle raiders. Raven, an outlaw secretly opposing the rebels, saves the herd but dies beside his horse, Nighthawk. Cameron and Moira mourn him. Cameron ultimately captures Copperhead after a fierce fight. At the Big Horn Ranch, Martin mistakenly thinks Moira loves Smith, but learns Smith is leaving East to marry elsewhere; Martin confesses his love, and Moira asks him to stay. The later diary material shifts to Evelyn\u2019s accounts of seventeenth-century England: persecution of Protestants, James II\u2019s Catholic policies, the Bishops\u2019 trial, William of Orange\u2019s invasion, the Glorious Revolution, and William and Mary\u2019s accession.",
+          "input_tokens": 98945,
+          "output_tokens": 301,
+          "cost_usd": 0.02015
+        }
+      ],
+      "reask": {
+        "ok": true,
+        "error": null,
+        "answer_text": "NOT FOUND",
+        "raw_answer": "NOT FOUND",
+        "correct": false,
+        "input_tokens": 1480,
+        "output_tokens": 48,
+        "cost_usd": 0.000354
+      },
+      "correct": false,
+      "raw_answer": "NOT FOUND",
+      "total_tokens": 491126,
+      "peak_context_tokens": 98945,
+      "cost_usd": 0.099569,
+      "part_a_correct": true,
+      "part_a_real_input_tokens": 485595,
+      "part_a_cost_usd": 0.194684
+    },
+    {
+      "bucket": "512k",
+      "id": 5,
+      "condition": "isolate",
+      "person": "Daniel",
+      "target": "bathroom",
+      "n_chunks": 5,
+      "chunks": [
+        {
+          "chunk": 1,
+          "ok": true,
+          "error": null,
+          "report": "Daniel travelled to the bathroom.",
+          "input_tokens": 96263,
+          "output_tokens": 37,
+          "cost_usd": 0.019297
+        },
+        {
+          "chunk": 2,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 96430,
+          "output_tokens": 43,
+          "cost_usd": 0.019338
+        },
+        {
+          "chunk": 3,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 96092,
+          "output_tokens": 55,
+          "cost_usd": 0.019284
+        },
+        {
+          "chunk": 4,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 96311,
+          "output_tokens": 36,
+          "cost_usd": 0.019305
+        },
+        {
+          "chunk": 5,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 97471,
+          "output_tokens": 57,
+          "cost_usd": 0.019563
+        }
+      ],
+      "lead": {
+        "ok": true,
+        "error": null,
+        "answer_text": "bathroom",
+        "raw_answer": "bathroom",
+        "correct": true,
+        "input_tokens": 637,
+        "output_tokens": 6,
+        "cost_usd": 0.000135
+      },
+      "correct": true,
+      "raw_answer": "bathroom",
+      "total_tokens": 483438,
+      "peak_context_tokens": 97471,
+      "cost_usd": 0.096922,
+      "part_a_correct": true,
+      "part_a_real_input_tokens": 479932,
+      "part_a_cost_usd": 0.192342
+    },
+    {
+      "bucket": "512k",
+      "id": 5,
+      "condition": "summary",
+      "person": "Daniel",
+      "target": "bathroom",
+      "n_chunks": 5,
+      "chunks": [
+        {
+          "chunk": 1,
+          "ok": true,
+          "error": null,
+          "summary": "The text combines excerpts from *The Lady of the Lake*, several romantic-adventure novels, and a biography of astronomer Asaph Hall. In Scott\u2019s poem, Fitz-James travels through the Highlands, fights and defeats Roderick Dhu, reaches Stirling, and helps Ellen obtain the King\u2019s pardon and Malcolm\u2019s release; Roderick dies after the battle. In the later fiction, Van Bibber travels through New York, confronts a burglar, and helps him reach Montana. Croyden and Macloud investigate pirate treasure around Hampton, Annapolis, Greenberry Point, and a bay hideout; Elaine and Davila are abducted but secure freedom by paying a ransom. The treasure is ultimately found in Clarendon\u2019s cellar, while the couples unite. The final chapters recount Angeline Hall\u2019s life, marriage, travels, charitable work, family leadership, and support of Asaph Hall\u2019s astronomical career in Cambridge and Washington.",
+          "input_tokens": 96277,
+          "output_tokens": 264,
+          "cost_usd": 0.019572
+        },
+        {
+          "chunk": 2,
+          "ok": true,
+          "error": null,
+          "summary": "Lester Kane abandons Jennie to regain his fortune and social standing, marries Letty Gerald, and later regrets sacrificing their bond. Jennie moves from Hyde Park to a cottage in Sandwood, then to a South Side cottage near Jackson Park, raising foster children. Vesta dies, and Lester later summons Jennie to his room at Chicago\u2019s Auditorium Hotel before dying. His funeral procession leaves a Chicago Catholic church and departs by train for Cincinnati; Jennie watches from the station.  \n\nThe text then shifts to medieval Scotland: Rothsay is imprisoned and starved in Falkland Castle, but Catharine Glover and Louise secretly aid him. Douglas arrives, discovers the murder, and executes the conspirators. At Perth\u2019s North Inch, Henry Wynd joins Clan Chattan\u2019s battle against Clan Quhele, defeats Torquil, and drives Eachin into the Tay. Eachin later reaches Campsie, where Catharine and Louise are staying, declaring himself nameless and ruined.",
+          "input_tokens": 96444,
+          "output_tokens": 257,
+          "cost_usd": 0.019597
+        },
+        {
+          "chunk": 3,
+          "ok": true,
+          "error": null,
+          "summary": "The text combines several works. In *The Fair Maid of Perth*, Conachar plunges into a cataract, while Henry Smith and Catharine marry in Perth. A long modern narrative follows Sidney Page\u2019s nursing career at a hospital, her love for surgeon Max Wilson, and the steadfast devotion of K. Le Moyne, who lives in the Page house, saves Wilson after Joe shoots him at Schwitter\u2019s road-house, and ultimately wins Sidney. Carlotta\u2019s jealousy causes medical sabotage, but she later confesses and leaves for Africa. Christine struggles with Palmer\u2019s infidelity, Tillie bears a child at Schwitter\u2019s, and Johnny Rosenfeld dies. The concluding play centers on the Dean\u2019s disappearance, mistaken arrests, comic deception, racing, romantic engagements, and family reconciliation at the Deanery. The final Brownies poems depict mischievous nighttime adventures involving whales, kites, dancing schools, candy-making, locomotives, boats, races, feasts, Hallow-eve games, and a planned flag-pole.",
+          "input_tokens": 96106,
+          "output_tokens": 280,
+          "cost_usd": 0.019557
+        },
+        {
+          "chunk": 4,
+          "ok": true,
+          "error": null,
+          "summary": "The text combines several works. Brownies undertake nighttime projects, including erecting a flagpole, moving abandoned canal boats, and visiting an artist\u2019s studio. The Rover brothers travel into the Congo, survive swamps, brigands, storms, snakes, lions, and hostile Bumwos, then find their imprisoned father in a mountain village and return home. In Chicago, Zoie and Aggie conspire in their bedroom and apartment to deceive Alfred with borrowed babies; escalating confusion involves Jimmy, police, a fire escape, and several infants before Zoie confesses. A naturalist describes flies, maggots, processionary caterpillars, and Lycosa spiders, emphasizing instinct, limited reasoning, protective behavior, and maternal care.",
+          "input_tokens": 96325,
+          "output_tokens": 213,
+          "cost_usd": 0.019521
+        },
+        {
+          "chunk": 5,
+          "ok": true,
+          "error": null,
+          "summary": "The text combines Fabre\u2019s observations of insects with a nineteenth-century girl\u2019s diary. It describes Lycosa mothers adopting spiderlings and basking them in sunlight; Epeira spiders constructing sticky webs, detecting prey through telegraph-like threads, and trapping insects; Eumenes and Osmia wasps building nests, provisioning larvae, and apparently determining offspring sex according to available space. Glow-worms anesthetize and liquefy snails, while cabbage caterpillars consume cruciferous plants and host parasitic Microgaster larvae. The diary recounts girls\u2019 domestic life, schooling, church, social visits, travel to places including Victor, Utica, New York, and Buffalo, and wartime experiences during the Civil War. It records Lincoln\u2019s assassination, local mourning, soldiers\u2019 deaths, family milestones, and the death of Grandfather Thomas Beals in Canandaigua.",
+          "input_tokens": 97485,
+          "output_tokens": 236,
+          "cost_usd": 0.01978
+        }
+      ],
+      "reask": {
+        "ok": true,
+        "error": null,
+        "answer_text": "NOT FOUND",
+        "raw_answer": "NOT FOUND",
+        "correct": false,
+        "input_tokens": 1519,
+        "output_tokens": 27,
+        "cost_usd": 0.000336
+      },
+      "correct": false,
+      "raw_answer": "NOT FOUND",
+      "total_tokens": 485433,
+      "peak_context_tokens": 97485,
+      "cost_usd": 0.098363,
+      "part_a_correct": true,
+      "part_a_real_input_tokens": 479932,
+      "part_a_cost_usd": 0.192342
+    },
+    {
+      "bucket": "768k",
+      "id": 1,
+      "condition": "isolate",
+      "person": "Sandra",
+      "target": "kitchen",
+      "n_chunks": 8,
+      "chunks": [
+        {
+          "chunk": 1,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 96124,
+          "output_tokens": 6,
+          "cost_usd": 0.019232
+        },
+        {
+          "chunk": 2,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 95412,
+          "output_tokens": 28,
+          "cost_usd": 0.019116
+        },
+        {
+          "chunk": 3,
+          "ok": true,
+          "error": null,
+          "report": "Sandra went to the garden.",
+          "input_tokens": 95787,
+          "output_tokens": 10,
+          "cost_usd": 0.019169
+        },
+        {
+          "chunk": 4,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 96224,
+          "output_tokens": 26,
+          "cost_usd": 0.019276
+        },
+        {
+          "chunk": 5,
+          "ok": true,
+          "error": null,
+          "report": "Sandra moved to the kitchen.",
+          "input_tokens": 96243,
+          "output_tokens": 10,
+          "cost_usd": 0.019261
+        },
+        {
+          "chunk": 6,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 96188,
+          "output_tokens": 26,
+          "cost_usd": 0.019269
+        },
+        {
+          "chunk": 7,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 96205,
+          "output_tokens": 6,
+          "cost_usd": 0.019248
+        },
+        {
+          "chunk": 8,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 98180,
+          "output_tokens": 6,
+          "cost_usd": 0.019643
+        }
+      ],
+      "lead": {
+        "ok": true,
+        "error": null,
+        "answer_text": "kitchen",
+        "raw_answer": "kitchen",
+        "correct": true,
+        "input_tokens": 661,
+        "output_tokens": 6,
+        "cost_usd": 0.000139
+      },
+      "correct": true,
+      "raw_answer": "kitchen",
+      "total_tokens": 771148,
+      "peak_context_tokens": 98180,
+      "cost_usd": 0.154353,
+      "part_a_correct": true,
+      "part_a_real_input_tokens": 766147,
+      "part_a_cost_usd": 0.306809
+    },
+    {
+      "bucket": "768k",
+      "id": 1,
+      "condition": "summary",
+      "person": "Sandra",
+      "target": "kitchen",
+      "n_chunks": 8,
+      "chunks": [
+        {
+          "chunk": 1,
+          "ok": true,
+          "error": null,
+          "summary": "Cameron\u2019s family travels from Calgary to their new Big Horn home, where neighbors build a house. Raven saves Moira from a runaway wagon, then later dies protecting Cameron\u2019s cattle from a Piegan raid, proving himself a courageous man despite being an outlaw. Cameron and Mandy nurse an Indian boy at the Piegan Reserve, while Cameron investigates a conspiracy among western tribes and confronts Sioux leader Onawata. During the 1885 rebellion, Mounted Police and Canadian forces defend settlements and prevent wider Indigenous involvement. Cameron captures Copperhead after escaping captivity with help from the grateful Indian boy. Returning to Fort Calgary, Cameron learns the rebellion has ended. At the ranch, Dr. Martin realizes Moira loves Smith only as a friend; he confesses his love, and she asks him to stay. The remaining text consists of articles on stone, agriculture, lime kilns, apple jelly, grape cultivation, solar heat, surveying, birds, trees, American woods, and Shire horse breeding.",
+          "input_tokens": 96138,
+          "output_tokens": 244,
+          "cost_usd": 0.01952
+        },
+        {
+          "chunk": 2,
+          "ok": true,
+          "error": null,
+          "summary": "The text combines several works. A Shire-horse manual discusses breeding, feeding, teamwork, feet, showing, history, prices, exports, studs, and the breed\u2019s wartime future. In *A Secret Inheritance*, Gabriel Carew leaves Doctor Louis\u2019s house, visits the Three Black Crows inn, follows two strangers into the woods, returns to his house, and investigates crimes at the doctor\u2019s home. He later becomes engaged to Lauretta, while murders involving Eric, Emilius, and Patricia unfold. Abraham Sandival then frames Carew\u2019s manuscript as letters to Maximilian Gallenga. *The Brownies* depicts nocturnal creatures undertaking adventures involving yachts, archery, fishing, Niagara Falls, gardens, dancing, candy-making, trains, boats, races, and celebrations. Finally, Sam, Jimmie, and Carl fly from Quito to a Peruvian valley, visit a supposedly haunted temple, discover human occupants, and investigate a hidden chamber.",
+          "input_tokens": 95426,
+          "output_tokens": 284,
+          "cost_usd": 0.019426
+        },
+        {
+          "chunk": 3,
+          "ok": true,
+          "error": null,
+          "summary": "Sam rescues Carl and Jimmie from a temple chamber where jaguars were released against them. Pedro explains the trap, tunnels, animal cages, and fake supernatural lights. The boys discover a secret passage from the jaguar den through the temple to the forest, reach the _Ann_, retrieve food and ammunition, and return through the tunnel to save Sam from attacking Indians. They later signal and reunite with the other aircraft.\n\nThe party investigates the Mystery of the Andes fortress. Ben and Jimmie fly the _Louise_ to its southern landing place, while Havens and Sam take the _Ann_ to the western cliff. Inside the fortress they confront and capture Redfern. The concluding historical sections describe Boer migration, conflict with Britain, the Transvaal, and the rise of Johannesburg\u2019s gold fields.",
+          "input_tokens": 95801,
+          "output_tokens": 218,
+          "cost_usd": 0.019422
+        },
+        {
+          "chunk": 4,
+          "ok": true,
+          "error": null,
+          "summary": "The text surveys South African political, social, economic, and medical history. It describes Johannesburg\u2019s gold boom, Uitlander-Boer tensions, the failed Jameson Raid, and Cecil Rhodes\u2019s imperial ambitions. It portrays Boer rural life, religion, family customs, President Kruger\u2019s leadership, interview at his Pretoria cottage, and the Boer government\u2019s civil and military structures. It discusses preparations for war, American commercial influence, and Johannesburg\u2019s cosmopolitan wealth and corruption. The latter portion becomes a medical treatise on hereditary syphilis, stomatitis, thrush, oral gangrene, mercurial poisoning, tongue abnormalities, glossitis, ulcers, and mouth hemorrhage, emphasizing causes, symptoms, diagnosis, prognosis, and historical treatments.",
+          "input_tokens": 96238,
+          "output_tokens": 258,
+          "cost_usd": 0.019557
+        },
+        {
+          "chunk": 5,
+          "ok": true,
+          "error": null,
+          "summary": "The text reviews dentition, tonsillitis, pharyngitis, esophagitis, gastric disorders, and gastric ulcer. It describes causes, symptoms, pathology, diagnosis, prognosis, complications, and historical treatments. Dentition may cause local gum inflammation and reflex gastrointestinal, respiratory, cutaneous, or neurological symptoms, though severe illness requires searching for other causes. Tonsillitis and pharyngitis range from mild catarrhal disease to suppuration, gangrene, tuberculosis, syphilis, or diphtheria-like membrane. Esophageal inflammation and obstruction cause painful swallowing, regurgitation, strictures, or paralysis. Functional dyspepsia reflects nervous, dietary, circulatory, or systemic influences; gastritis involves inflammatory gastric changes. Simple gastric ulcer causes localized postprandial pain, vomiting, hemorrhage, anemia, perforation, and sometimes death. Sandra moved to the kitchen.",
+          "input_tokens": 96257,
+          "output_tokens": 210,
+          "cost_usd": 0.019503
+        },
+        {
+          "chunk": 6,
+          "ok": true,
+          "error": null,
+          "summary": "The text reviews gastric ulcer, gastric cancer, hemorrhage, and stomach dilation. Gastric ulcers may perforate, bleed, form abscesses or fistulas, heal with scarring, recur, or cause pyloric stenosis. Diagnosis relies on epigastric pain, vomiting, hematemesis, tumor, cachexia, and clinical course; treatment emphasizes rest, bland liquid nutrition, rectal feeding when necessary, symptom control, and cautious surgery. Gastric cancer commonly affects the pylorus, causes progressive dyspepsia, vomiting, bleeding, weight loss, anemia, cachexia, and metastases, and is usually fatal, though early resection may rarely help. Gastric hemorrhage has many causes, especially ulcer, cancer, portal congestion, and vascular disease. Gastric dilation results from pyloric obstruction, excessive or fermenting contents, or muscular weakness; characteristic findings include delayed vomiting of large quantities of undigested food and abdominal splash. Management centers on diet and stomach-tube evacuation.",
+          "input_tokens": 96202,
+          "output_tokens": 247,
+          "cost_usd": 0.019537
+        },
+        {
+          "chunk": 7,
+          "ok": true,
+          "error": null,
+          "summary": "The text surveys gastric and intestinal disorders, emphasizing intestinal indigestion, constipation, colic, acute and chronic intestinal catarrh, cholera morbus, and summer diarrhoea in children. It describes causes including poor diet, impaired secretions, infection, heat, foul air, constipation, sedentary habits, and systemic disease; symptoms such as pain, gas, diarrhoea, vomiting, malnutrition, anaemia, and neurological effects; and pathological changes including hyperaemia, ulceration, atrophy, dilation, and obstruction. Treatment stresses rest, regulated diets, hygiene, exercise, bathing, enemas, cautious laxatives, astringents, opiates, and dietary adjustment. Travel or residence at cooler, dry climates, seashores, mountains, Europe, Virginia, Arkansas, Saratoga, and other mineral springs is repeatedly recommended.",
+          "input_tokens": 96219,
+          "output_tokens": 264,
+          "cost_usd": 0.019561
+        },
+        {
+          "chunk": 8,
+          "ok": true,
+          "error": null,
+          "summary": "The text reviews infant summer diarrhea and cholera infantum, emphasizing watery stools, vomiting, dehydration, fever, intestinal inflammation, prognosis, hygiene, breastfeeding, suitable milk preparation, and historical treatments. It then discusses membranous enteritis, dysentery, typhlitis, intestinal ulcers, hemorrhage, and obstruction, covering causes, pathology, symptoms, complications, diagnosis, prevention, and largely historical therapies. Dysentery is linked to sanitation, contaminated food or water, climate, and possible infection. Intestinal obstruction requires urgent evaluation; purgatives may be dangerous, while rest, opium, irrigation, and surgery are discussed. John travelled to the hallway. Daniel moved to the kitchen.",
+          "input_tokens": 98194,
+          "output_tokens": 194,
+          "cost_usd": 0.019872
+        }
+      ],
+      "reask": {
+        "ok": true,
+        "error": null,
+        "answer_text": "kitchen",
+        "raw_answer": "kitchen",
+        "correct": true,
+        "input_tokens": 2017,
+        "output_tokens": 6,
+        "cost_usd": 0.000411
+      },
+      "correct": true,
+      "raw_answer": "kitchen",
+      "total_tokens": 774417,
+      "peak_context_tokens": 98194,
+      "cost_usd": 0.156809,
+      "part_a_correct": true,
+      "part_a_real_input_tokens": 766147,
+      "part_a_cost_usd": 0.306809
+    },
+    {
+      "bucket": "768k",
+      "id": 2,
+      "condition": "isolate",
+      "person": "Daniel",
+      "target": "garden",
+      "n_chunks": 8,
+      "chunks": [
+        {
+          "chunk": 1,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 95935,
+          "output_tokens": 87,
+          "cost_usd": 0.019291
+        },
+        {
+          "chunk": 2,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 95570,
+          "output_tokens": 50,
+          "cost_usd": 0.019174
+        },
+        {
+          "chunk": 3,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 96061,
+          "output_tokens": 26,
+          "cost_usd": 0.019243
+        },
+        {
+          "chunk": 4,
+          "ok": true,
+          "error": null,
+          "report": "Daniel went to the garden.",
+          "input_tokens": 95872,
+          "output_tokens": 33,
+          "cost_usd": 0.019214
+        },
+        {
+          "chunk": 5,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 95848,
+          "output_tokens": 40,
+          "cost_usd": 0.019218
+        },
+        {
+          "chunk": 6,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 95914,
+          "output_tokens": 6,
+          "cost_usd": 0.01919
+        },
+        {
+          "chunk": 7,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 96108,
+          "output_tokens": 52,
+          "cost_usd": 0.019284
+        },
+        {
+          "chunk": 8,
+          "ok": true,
+          "error": null,
+          "report": "\"On July 1, 1806, two young English gentlemen, Daniel and William Constable, arrived in New York.\"",
+          "input_tokens": 98507,
+          "output_tokens": 148,
+          "cost_usd": 0.019879
+        }
+      ],
+      "lead": {
+        "ok": true,
+        "error": null,
+        "answer_text": "garden",
+        "raw_answer": "garden",
+        "correct": true,
+        "input_tokens": 681,
+        "output_tokens": 5,
+        "cost_usd": 0.000142
+      },
+      "correct": true,
+      "raw_answer": "garden",
+      "total_tokens": 770943,
+      "peak_context_tokens": 98507,
+      "cost_usd": 0.154635,
+      "part_a_correct": true,
+      "part_a_real_input_tokens": 765599,
+      "part_a_cost_usd": 0.306671
+    },
+    {
+      "bucket": "768k",
+      "id": 2,
+      "condition": "summary",
+      "person": "Daniel",
+      "target": "garden",
+      "n_chunks": 8,
+      "chunks": [
+        {
+          "chunk": 1,
+          "ok": true,
+          "error": null,
+          "summary": "The text surveys major Civil War campaigns from Shiloh through Chickamauga. Confederate forces surprised Grant at Shiloh, but Buell and Lew Wallace reinforced the Union, forcing Beauregard\u2019s retreat. McClellan advanced up the Peninsula toward Richmond but was checked at Fair Oaks and driven back during Lee\u2019s Seven Days\u2019 Battles to Harrison\u2019s Landing. Jackson\u2019s Valley Campaign diverted Union forces, while victories at Second Bull Run and Fredericksburg strengthened the Confederacy. Antietam halted Lee\u2019s invasion and enabled Lincoln\u2019s Emancipation Proclamation. Grant captured Vicksburg and Port Hudson, splitting the Confederacy along the Mississippi. Gettysburg stopped Lee\u2019s northern invasion. The text then describes Chancellorsville, Jackson\u2019s mortal wounding, and the opening fighting at Chickamauga.",
+          "input_tokens": 95949,
+          "output_tokens": 208,
+          "cost_usd": 0.019439
+        },
+        {
+          "chunk": 2,
+          "ok": true,
+          "error": null,
+          "summary": "The text surveys major Civil War campaigns: Chickamauga and Chattanooga, Grant\u2019s Wilderness, Spotsylvania, Cold Harbor, Petersburg, Sherman\u2019s Atlanta and march-to-the-sea campaigns, Sheridan\u2019s Shenandoah victories, Nashville, and Appomattox. Union persistence, superior resources, and strategic flanking eventually overwhelmed Confederate resistance. Lee evacuated Richmond and surrendered to Grant at Appomattox on April 9, 1865; Sherman later secured Johnston\u2019s surrender. The closing drama depicts Belgian leaders breaking dams to halt invading Germans, forcing civilians toward Antwerp; wounded Emil Grelieu, Jeanne, Maurice, and others travel there by automobile, while a girl repeatedly seeks the road to Lonua. The final railroad discussion describes catastrophic collisions at Camphill, Thorpe, Tyrone, and Abergele, emphasizing telegraphic safeguards, braking, construction, and managerial responsibility.",
+          "input_tokens": 95584,
+          "output_tokens": 283,
+          "cost_usd": 0.019456
+        },
+        {
+          "chunk": 3,
+          "ok": true,
+          "error": null,
+          "summary": "The text combines a detailed history of railroad disasters\u2014collisions, derailments, bridge and drawbridge failures\u2014and argues for systematic investigation, interlocking signals, automatic blocks, and continuous brakes. It compares American, British, French, and Massachusetts safety statistics. It then discusses Anglican teaching on the Prayer Book and Sacraments, especially Baptism, Eucharist, Confirmation, Marriage, and Holy Orders. Finally, Jimmieboy and the sprite travel to Fortyforefoot Valley; the sprite becomes giant Bludgeonhead, confronts Fortyforefoot, frees Jimmieboy and Major Blueface from the castle pantry and ice-box, and returns with the soldiers. Fortyforefoot is revealed as the Parallelopipedon.",
+          "input_tokens": 96075,
+          "output_tokens": 233,
+          "cost_usd": 0.019495
+        },
+        {
+          "chunk": 4,
+          "ok": true,
+          "error": null,
+          "summary": "The text combines Anglican teaching on episcopal succession, ordination, priestly authority, jurisdiction, penance, absolution, and unction; extensive nineteenth-century riddles, jokes, advertisements, and catalogues; and biographies of Elsie Inglis. Inglis studied and practiced medicine in Edinburgh, trained in midwifery at Dublin\u2019s Rotunda, considered further study in Paris, and returned to Edinburgh to establish medical partnerships, a maternity hospice, and women\u2019s educational institutions. A committed suffragist, she organized Scottish Women\u2019s Hospitals during World War I, sending units to France, Belgium, Serbia, Russia, and elsewhere. She personally served in Serbia and later with Serbian forces in Russia, earning lasting gratitude for courageous medical relief.",
+          "input_tokens": 95886,
+          "output_tokens": 240,
+          "cost_usd": 0.019465
+        },
+        {
+          "chunk": 5,
+          "ok": true,
+          "error": null,
+          "summary": "Elsie Inglis led Scottish Women\u2019s Hospitals through Serbia\u2019s typhus epidemic, the 1915 Austro-German invasion, captivity at Krushieevatz, and later Russia, traveling via Archangel, Moscow, Odessa, Reni, and the Romanian front. She returned through Archangel to Newcastle, died there, and was buried in Edinburgh. Earlier, she practiced and founded a maternity hospice in Edinburgh. Separately, the Rover brothers journeyed through the Congo jungle, found their father imprisoned in a mountain village, escaped via Kwa and Boma, and returned home to America. The final section describes Parisian student life, including the Moulin Rouge, Moulin de la Galette, Bal Bullier, and Quat\u2019z\u2019Arts ball, alongside bohemian artists\u2019 precarious lives.",
+          "input_tokens": 95862,
+          "output_tokens": 230,
+          "cost_usd": 0.002353
+        },
+        {
+          "chunk": 6,
+          "ok": true,
+          "error": null,
+          "summary": "The text combines three works. The first portrays Paris\u2019s Latin Quarter: artists, models, caf\u00e9s, cabarets, Luxembourg Gardens, poverty, pleasure, and Bohemian life, including journeys through studios, restaurants, gardens, theaters, and streets. The second explains Anglican doctrine, especially the Prayer Book and the seven Sacraments\u2014Baptism, Eucharist, Confirmation, Marriage, Holy Orders, Penance, and Unction\u2014emphasizing ritual, grace, discipline, and Church authority. The third records Dutch colonial instructions for Jaffnapatam in 1697, covering taxation, trade, rice, slavery, elephants, pearl fisheries, ships, roads, forts, water tanks, labor, churches, and military administration. It details travel between Jaffnapatam, Colombo, Manaar, Coromandel, Mallabaar, and surrounding forts, passes, islands, and provinces.",
+          "input_tokens": 95928,
+          "output_tokens": 257,
+          "cost_usd": 0.019494
+        },
+        {
+          "chunk": 7,
+          "ok": true,
+          "error": null,
+          "summary": "The first section records Governor Gerrit de Heere\u2019s 1697 directives for Jaffnapatam: reforming courts, schools, finances, trade, fortifications, provisions, slavery, elephant transport, roads, and public works. The text then shifts to Thomas Paine\u2019s persecution during the French Revolution. Arrested in Paris and taken to the Luxembourg prison, Paine endured illness and near execution before James Monroe secured his release. He recovered at Monroe\u2019s house, later stayed with friends including the Smiths and Bonnevilles, founded Theophilanthropy, defended deism and humanitarian ethics in *The Age of Reason*, proposed agrarian justice, opposed clerical privilege, and continued advocating republican liberty and international peace.",
+          "input_tokens": 96122,
+          "output_tokens": 243,
+          "cost_usd": 0.019516
+        },
+        {
+          "chunk": 8,
+          "ok": true,
+          "error": null,
+          "summary": "The text chronicles Thomas Paine\u2019s later life: his political and religious writings, inventions, support for the Bonnevilles, return from Paris to America, persecution by Federalists and clergy, poverty, declining health, and death in Greenwich, New York, in 1809. It defends his sobriety, integrity, theism, and humanitarianism against slanders, recounts his burial at New Rochelle and the later removal of his bones, and describes his posthumous influence on freethought and reform. Appendices provide recollections of his character, inventions, correspondence, portraits, and relationships. The text then shifts to a fictional narrative: Frank Blaisdell loses his fortune and happily returns to grocery work; the Blaisdell family relocates to Plainville; and Mr. Smith, secretly millionaire Stanley Fulton, proposes to Miss Maggie, who misunderstands his identity until he reveals it.",
+          "input_tokens": 98521,
+          "output_tokens": 263,
+          "cost_usd": 0.02002
+        }
+      ],
+      "reask": {
+        "ok": true,
+        "error": null,
+        "answer_text": "NOT FOUND",
+        "raw_answer": "NOT FOUND",
+        "correct": false,
+        "input_tokens": 1916,
+        "output_tokens": 30,
+        "cost_usd": 0.000419
+      },
+      "correct": false,
+      "raw_answer": "NOT FOUND",
+      "total_tokens": 773830,
+      "peak_context_tokens": 98521,
+      "cost_usd": 0.139657,
+      "part_a_correct": true,
+      "part_a_real_input_tokens": 765599,
+      "part_a_cost_usd": 0.306671
+    },
+    {
+      "bucket": "768k",
+      "id": 3,
+      "condition": "isolate",
+      "person": "Mary",
+      "target": "hallway",
+      "n_chunks": 8,
+      "chunks": [
+        {
+          "chunk": 1,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 96188,
+          "output_tokens": 28,
+          "cost_usd": 0.019271
+        },
+        {
+          "chunk": 2,
+          "ok": true,
+          "error": null,
+          "report": "\"At London, she took this fatal disease, and the occasion of her being there was this:\"",
+          "input_tokens": 96166,
+          "output_tokens": 416,
+          "cost_usd": 0.019732
+        },
+        {
+          "chunk": 3,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 96037,
+          "output_tokens": 131,
+          "cost_usd": 0.019365
+        },
+        {
+          "chunk": 4,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 95351,
+          "output_tokens": 45,
+          "cost_usd": 0.019124
+        },
+        {
+          "chunk": 5,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 96082,
+          "output_tokens": 52,
+          "cost_usd": 0.019279
+        },
+        {
+          "chunk": 6,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 96153,
+          "output_tokens": 41,
+          "cost_usd": 0.01928
+        },
+        {
+          "chunk": 7,
+          "ok": true,
+          "error": null,
+          "report": "Mary went to the hallway.",
+          "input_tokens": 95869,
+          "output_tokens": 45,
+          "cost_usd": 0.019228
+        },
+        {
+          "chunk": 8,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 98272,
+          "output_tokens": 6,
+          "cost_usd": 0.019662
+        }
+      ],
+      "lead": {
+        "ok": true,
+        "error": null,
+        "answer_text": "hallway",
+        "raw_answer": "hallway",
+        "correct": true,
+        "input_tokens": 676,
+        "output_tokens": 6,
+        "cost_usd": 0.000142
+      },
+      "correct": true,
+      "raw_answer": "hallway",
+      "total_tokens": 771564,
+      "peak_context_tokens": 98272,
+      "cost_usd": 0.155083,
+      "part_a_correct": false,
+      "part_a_real_input_tokens": 765902,
+      "part_a_cost_usd": 0.306954
+    },
+    {
+      "bucket": "768k",
+      "id": 3,
+      "condition": "summary",
+      "person": "Mary",
+      "target": "hallway",
+      "n_chunks": 8,
+      "chunks": [
+        {
+          "chunk": 1,
+          "ok": true,
+          "error": null,
+          "summary": "Coningsby discovers his mother\u2019s miniature in a banker\u2019s box and travels to Paris, where he meets Edith Millbank again and falls in love. After mistaking Sidonia\u2019s intimacy with Edith, he returns to England, visits Oxford, and later Hellingsley, where Edith reciprocates his love. Mr. Millbank forbids their marriage because of his feud with Lord Monmouth, whose hostility eventually disinherits Coningsby. Lord Monmouth separates from Lucretia, dies, and leaves his fortune to Flora, while Coningsby becomes a law student. Millbank later nominates Coningsby for Darlford, and he wins overwhelmingly; Edith and Coningsby marry. A separate narrative follows pirate Captain Flint, whose gang hides in a crystal cave haunted by mysterious groans and apparitions, while captive Hellena and Lightfoot seek escape.",
+          "input_tokens": 96202,
+          "output_tokens": 238,
+          "cost_usd": 0.019526
+        },
+        {
+          "chunk": 2,
+          "ok": true,
+          "error": null,
+          "summary": "Captain Flint\u2019s pirate crimes are exposed when Henry Billings identifies him; Flint is captured, escapes prison, returns to the cave, kills Jones Bradley, flees through the forest, and is mauled by a bear in a ravine. Fire Cloud leads Hellena, Lightfoot, and Black Bill through a secret cave passage to an Indian village, then downriver to New York, where Hellena reunites with her father and Billings eventually returns. The cavern\u2019s \u201csupernatural\u201d noises are explained as echoes manipulated by Black Bill and Fire Cloud.\n\nThe remainder summarizes John Evelyn\u2019s diary: political and religious turmoil under Charles II and James II, persecution of Protestants, the Glorious Revolution, and William and Mary\u2019s accession. Evelyn records extensive travel and visits to London, Whitehall, Windsor, Portsmouth, Greenwich, Althorp, Sayes Court, and other estates, churches, palaces, courts, and gardens.",
+          "input_tokens": 96180,
+          "output_tokens": 300,
+          "cost_usd": 0.019596
+        },
+        {
+          "chunk": 3,
+          "ok": true,
+          "error": null,
+          "summary": "The text combines John Evelyn\u2019s diary (1689\u20131705), memoirs of Minnesota printers and Civil War battles, family journals, advertisements, and essays on Maya-Egyptian parallels and American Indian music. Evelyn records visits and journeys to London, Lambeth, Kensington, Wotton, Greenwich, Eton, Ireland, and elsewhere amid political upheaval, religious disputes, wars, scientific interests, deaths, weather disasters, and the founding of Greenwich Hospital. Minnesota narratives recount pioneers\u2019 careers, military service, Mill Springs, Pittsburg Landing, Lincoln\u2019s assassination, and local society. Later sections describe travel to England, Scotland, France, and home, family marriages and deaths, commercial notices, markets, books, and speculative comparisons among Maya, Egyptian, African, Asian, and American cultures.",
+          "input_tokens": 96051,
+          "output_tokens": 237,
+          "cost_usd": 0.019495
+        },
+        {
+          "chunk": 4,
+          "ok": true,
+          "error": null,
+          "summary": "The text first surveys medieval and post-medieval musical instruments, including lyres, harps, rottas, fiddles, organs, bells, lutes, viols, and carillons. It then follows Thessaly\u2019s intertwined social and financial crises. Jessica Lawton opens a millinery shop and plans a girls\u2019 resting house; Kate Minster supports it. Horace Boyce secretly joins Tenney and Wendover\u2019s scheme to exploit the Minster estate, while Reuben Tracy investigates and defends the Minsters. Jessica brings her son from Tecumseh, encounters Horace in his office, and learns of a threatened mob. She travels by sleigh with Gedney to Reuben\u2019s mother\u2019s farmhouse, where Reuben is visiting his sick mother. Reuben uncovers the fraud, while labor unrest, a lockout, and class hostility intensify.",
+          "input_tokens": 95365,
+          "output_tokens": 229,
+          "cost_usd": 0.019348
+        },
+        {
+          "chunk": 5,
+          "ok": true,
+          "error": null,
+          "summary": "Jessica Lawton warns the Minsters of a mob, rescues Reuben Tracy from his mother\u2019s farm, steals incriminating papers from Gedney\u2019s coat, then collapses outside General Boyce\u2019s house. Reuben pacifies the mob at the Minster mansion; Jessica dies there, reconciling Horace and Reuben. Other tales follow Cissy Trixit fleeing her seized home to find her father, and Dick Masterton pursuing her through a snowstorm to a mountain hut. \u201cA Jack and Jill\u201d joins miners Bray and Eugenia after she falls onto his spring ledge; her note leads to gold and romance. Miss Trotter leaves the Summit Hotel after exposing Frida\u2019s betrayal and accepting Chris Calton\u2019s love. Jennie Gerhardt travels from Cleveland to New York and Chicago with Lester Kane, concealing her daughter Vesta, while her family\u2019s fortunes improve.",
+          "input_tokens": 96096,
+          "output_tokens": 223,
+          "cost_usd": 0.019487
+        },
+        {
+          "chunk": 6,
+          "ok": true,
+          "error": null,
+          "summary": "Jennie\u2019s hidden daughter, Vesta, is discovered, forcing her to confess her past to Lester. He brings Vesta into their apartment, later moves with Jennie, Vesta, and Gerhardt to a Hyde Park house, and eventually abandons Jennie for wealth and social respectability. Jennie moves to Sandwood, then Chicago, adopting two children after Vesta dies. Lester marries Letty Gerald, later becomes ill at the Chicago Auditorium, summons Jennie, and dies with her beside him. His funeral takes place in a Catholic church; his coffin is then sent by train to Cincinnati. The appended theological chapters explain Baptism, the Eucharist, and Confirmation as sacramental channels joining matter and spirit, emphasizing grace, initiation, communion, and spiritual growth.",
+          "input_tokens": 96167,
+          "output_tokens": 232,
+          "cost_usd": 0.019512
+        },
+        {
+          "chunk": 7,
+          "ok": true,
+          "error": null,
+          "summary": "The text combines several works. A theological treatise explains Matrimony, Holy Order, Penance, and Unction, emphasizing consent, Church authority, ordination, confession, absolution, and healing. A Winton story follows the Shaw family and friends through village homes, gardens, church, manor, lake, farms, and outings, ending with Uncle Paul\u2019s visit and plans for the girls\u2019 schooling. A Canadian history recounts the 1837\u201338 Lower Canada rebellions, battles at St Denis, St Charles, St Eustache, Lacolle, and Odelltown, Durham\u2019s report, and later reconciliation. Children\u2019s stories describe mischievous monkeys. A Cornwall travel narrative visits the Lizard, Kynance, Marazion, Land\u2019s End, St Michael\u2019s Mount, St Ives, and Tintagel. Finally, Allan and Mandy fish near the Big Horn Ranch, rescue an injured Indian boy, and encounter his companions.",
+          "input_tokens": 95883,
+          "output_tokens": 282,
+          "cost_usd": 0.019515
+        },
+        {
+          "chunk": 8,
+          "ok": true,
+          "error": null,
+          "summary": "Mandy rescues Chief Onawata\u2019s wounded son, but Onawata escapes arrest, burns the Camerons\u2019 ranch, and becomes central to an impending Indian uprising. Cameron and Inspector Dickson pursue him through Piegan, Sarcee, Blackfoot, and Sun Dance camps, while Mandy, Moira, Dr. Martin, and Smith support the family and community. Cameron uncovers conspiracies, cattle raids, and rebel plans. Raven, an outlaw, saves Moira and later diverts the stampeding cattle, dying heroically. Cameron eventually captures Copperhead in the Ghost River forest after escaping captivity with help from Onawata\u2019s son. The rebellion collapses, and Cameron is honored for patrolling the Sun Dance Trail. Moira and Dr. Martin confess their love and remain in the West.",
+          "input_tokens": 98286,
+          "output_tokens": 206,
+          "cost_usd": 0.019904
+        }
+      ],
+      "reask": {
+        "ok": true,
+        "error": null,
+        "answer_text": "NOT FOUND",
+        "raw_answer": "NOT FOUND",
+        "correct": false,
+        "input_tokens": 2001,
+        "output_tokens": 56,
+        "cost_usd": 0.000467
+      },
+      "correct": false,
+      "raw_answer": "NOT FOUND",
+      "total_tokens": 774234,
+      "peak_context_tokens": 98286,
+      "cost_usd": 0.15685,
+      "part_a_correct": false,
+      "part_a_real_input_tokens": 765902,
+      "part_a_cost_usd": 0.306954
+    },
+    {
+      "bucket": "768k",
+      "id": 4,
+      "condition": "isolate",
+      "person": "John",
+      "target": "bedroom",
+      "n_chunks": 8,
+      "chunks": [
+        {
+          "chunk": 1,
+          "ok": true,
+          "error": null,
+          "report": "The first to be called was General John Pope, who had won national fame by capturing New Madrid and Island No. In answer to a telegram from Secretary Stanton, Pope came to Washington in June, 1862.",
+          "input_tokens": 96079,
+          "output_tokens": 149,
+          "cost_usd": 0.019395
+        },
+        {
+          "chunk": 2,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 96081,
+          "output_tokens": 6,
+          "cost_usd": 0.019223
+        },
+        {
+          "chunk": 3,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 96279,
+          "output_tokens": 46,
+          "cost_usd": 0.019311
+        },
+        {
+          "chunk": 4,
+          "ok": true,
+          "error": null,
+          "report": "John journeyed to the hallway.",
+          "input_tokens": 96273,
+          "output_tokens": 59,
+          "cost_usd": 0.019325
+        },
+        {
+          "chunk": 5,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 96108,
+          "output_tokens": 78,
+          "cost_usd": 0.019315
+        },
+        {
+          "chunk": 6,
+          "ok": true,
+          "error": null,
+          "report": "John Evangelist Borzinski was a physician in the convent of the Brothers of Mercy at Prague.",
+          "input_tokens": 96310,
+          "output_tokens": 84,
+          "cost_usd": 0.019363
+        },
+        {
+          "chunk": 7,
+          "ok": true,
+          "error": null,
+          "report": "My kinsman, John Evelyn, of Nutfield, a young and very hopeful gentleman, and Member of Parliament, after having come to Wotton to see me, about fifteen days past, went to London and there died of the smallpox.",
+          "input_tokens": 96329,
+          "output_tokens": 123,
+          "cost_usd": 0.019413
+        },
+        {
+          "chunk": 8,
+          "ok": true,
+          "error": null,
+          "report": "John journeyed to the bedroom.",
+          "input_tokens": 97551,
+          "output_tokens": 38,
+          "cost_usd": 0.019556
+        }
+      ],
+      "lead": {
+        "ok": true,
+        "error": null,
+        "answer_text": "bedroom",
+        "raw_answer": "bedroom",
+        "correct": true,
+        "input_tokens": 768,
+        "output_tokens": 6,
+        "cost_usd": 0.000161
+      },
+      "correct": true,
+      "raw_answer": "bedroom",
+      "total_tokens": 772367,
+      "peak_context_tokens": 97551,
+      "cost_usd": 0.155062,
+      "part_a_correct": false,
+      "part_a_real_input_tokens": 766795,
+      "part_a_cost_usd": 0.307239
+    },
+    {
+      "bucket": "768k",
+      "id": 4,
+      "condition": "summary",
+      "person": "John",
+      "target": "bedroom",
+      "n_chunks": 8,
+      "chunks": [
+        {
+          "chunk": 1,
+          "ok": true,
+          "error": null,
+          "summary": "The text surveys major Civil War campaigns from Shiloh through Chattanooga. It describes Union gunboats and reinforcements at Shiloh, the capture of Memphis, the Andrews locomotive raid, Farragut\u2019s capture of New Orleans, and McClellan\u2019s Peninsula advance toward Richmond. Confederate victories at Fair Oaks, the Shenandoah Valley, the Seven Days, Cedar Mountain, Second Bull Run, and Fredericksburg are contrasted with Union successes at Antietam, Vicksburg, Port Hudson, and Gettysburg. Grant captured Vicksburg after advancing through Mississippi, while Banks took Port Hudson, opening the Mississippi. Gettysburg halted Lee\u2019s invasion. Chickamauga forced Rosecrans into Chattanooga, where Grant relieved the siege and began attacks on Lookout Mountain and Missionary Ridge.",
+          "input_tokens": 96093,
+          "output_tokens": 235,
+          "cost_usd": 0.019501
+        },
+        {
+          "chunk": 2,
+          "ok": true,
+          "error": null,
+          "summary": "The text recounts major Civil War campaigns: Union victories at Chattanooga, the Wilderness, Spotsylvania, Atlanta, Nashville, the Shenandoah Valley, Petersburg, and Appomattox. Sherman moved from Chattanooga through Georgia, captured Atlanta, marched to Savannah, then north through the Carolinas. Grant pursued Lee from the Wilderness to Petersburg, forcing Richmond\u2019s evacuation and Lee\u2019s retreat to Appomattox, where he surrendered on April 9, 1865. The latter portion shifts to a working-class novel set in Mugsborough: exploited laborers face unemployment, poverty, dishonest employers, religious hypocrisy, and political apathy. Characters including Owen, Easton, Ruth, Harlow, Philpot, and Crass navigate precarious work, domestic hardship, illness, and a workers\u2019 \u201cBeano\u201d outing.",
+          "input_tokens": 96095,
+          "output_tokens": 235,
+          "cost_usd": 0.019501
+        },
+        {
+          "chunk": 3,
+          "ok": true,
+          "error": null,
+          "summary": "The text depicts exploited builders in Mugsborough, forced into exhausting, dangerous work at houses, shops, and jobs such as \u201cThe Refuge.\u201d Their employers drive them, steal from customers, and suppress solidarity. Socialists campaign at Windley\u2019s Cross Roads, facing violent opposition. Workers attend a Beano at the Queen Elizabeth, while Philpot later dies beneath a collapsing ladder at The Refuge; his funeral proceeds from the mortuary to the cemetery. Barrington delivers a Socialist oration at The Refuge, advocating public ownership and nationalized industry. Election crowds support Sweater or D\u2019Encloseland despite poverty. Barrington and Owen face hostility, while a former Socialist becomes a paid Liberal speaker. Ruth gives birth, later flees Easton\u2019s house with her baby after contemplating suicide at the park, and moves into Owen\u2019s home before finding work.",
+          "input_tokens": 96293,
+          "output_tokens": 236,
+          "cost_usd": 0.019542
+        },
+        {
+          "chunk": 4,
+          "ok": true,
+          "error": null,
+          "summary": "Owen reconciles with Ruth, while he and Nora take in Freddie. After defending Bert White in the freezing paint shop, Owen confronts Rushton in his warm office, then returns home. Barrington buys Christmas gifts for the children at a toy shop and later gives Owen money. Hunter dies by suicide; Barrington leaves by train after visiting Owen\u2019s sitting-room. Owen, Nora, and Frankie wave from their front-room window as the train crosses the bridge, while Rushton preaches nearby.\n\nIn a separate adventure, Frank and Barney stay in the Kenyon cabin, where Wade Miller attacks Frank. Black Caps abduct the boys and take them to a hut, but Muriel saves them through a rigged card trial. Kate secretly leads them through an underground passage and cave to an old mill, where they meet her escaped brother Rufe. Muriel is revealed to be Kate in disguise; she rescues the boys again from Miller\u2019s burning-still plot. They eventually leave the Tennessee mountains.\n\nThe appendix analyzes railroad disasters, including bridge collapses, derailments, drawbridge accidents, collisions, and poor signaling. It argues for interlocking systems, automatic electric blocks, safer car construction, and automatic brakes, while comparing American and European safety statistics.",
+          "input_tokens": 96287,
+          "output_tokens": 374,
+          "cost_usd": 0.019706
+        },
+        {
+          "chunk": 5,
+          "ok": true,
+          "error": null,
+          "summary": "The text combines discussions of railroad safety, architecture, Venetian history, and biographies. Railroad accidents differed: Britain suffered chiefly collisions, America derailments and bridge failures. Ruskin argues that architecture must unite structure, beauty, labor, and moral purpose, criticizing Renaissance ornament and defending truthful craftsmanship. Elsie Inglis organized Scottish Women\u2019s Hospitals, traveling to France, Serbia, Russia, and Romania; she served wounded soldiers, endured captivity at Krusheevatz, and died after returning to Newcastle, later being buried in Edinburgh. The final section describes the Goa Inquisition: Dellon was transferred to Goa, imprisoned in dark cells, interrogated, tortured, and sentenced to the galleys. Buchanan later entered the Inquisition\u2019s great hall but was refused access to its dungeons and prisoners.",
+          "input_tokens": 96122,
+          "output_tokens": 271,
+          "cost_usd": 0.01955
+        },
+        {
+          "chunk": 6,
+          "ok": true,
+          "error": null,
+          "summary": "The text presents polemical accounts portraying the Catholic Inquisition and convents as cruel, secretive institutions, citing torture, imprisonment, confiscation, forced conversion, and persecution. Bower flees Macerata through Italy, Switzerland, Douay, Calais, and Dover. Floriencia d\u2019Romani is confined in a convent cell, escapes, hides in a ship\u2019s cask, and reaches London. The narrative then shifts to Evelyn\u2019s diary, describing seventeenth-century religious conflict, French Protestant persecution, James II\u2019s Catholic policies, the 1688 Revolution, William and Mary\u2019s accession, and continuing political and ecclesiastical upheaval.",
+          "input_tokens": 96324,
+          "output_tokens": 235,
+          "cost_usd": 0.019547
+        },
+        {
+          "chunk": 7,
+          "ok": true,
+          "error": null,
+          "summary": "The text combines John Evelyn\u2019s diary (1694\u20131705) with a medical treatise on intestinal diseases. Evelyn records political events, religious disputes, epidemics, deaths, war, finance, weather, scientific interests, and the founding of Greenwich Hospital. He moved from Sayes Court to Wotton, later returned to London and Deptford, and the Czar of Muscovy rented Sayes Court. The medical sections discuss membranous enteritis, dysentery, typhlitis, intestinal ulcers, hemorrhage, and obstruction, covering their history, causes, pathology, symptoms, diagnosis, prognosis, prevention, and treatment. Emphasis is placed on sanitation, contaminated water, climate, infection, rest, diet, opium, irrigation, ipecacuanha, and timely surgery for obstruction.",
+          "input_tokens": 96343,
+          "output_tokens": 308,
+          "cost_usd": 0.019638
+        },
+        {
+          "chunk": 8,
+          "ok": true,
+          "error": null,
+          "summary": "The text reviews intestinal cancer, lardaceous degeneration, rectal and anal diseases, intestinal parasites, and liver disorders. It describes symptoms, pathology, diagnosis, prognosis, prevention, and historical treatments for cancers, strictures, prolapse, hemorrhoids, fissures, ulcers, abscesses, fistulas, impaction, worms, jaundice, hepatic congestion, and cirrhosis. It emphasizes dietary measures, hygiene, surgery, enemas, laxatives, and supportive care, while noting many conditions were fatal or difficult to cure. Parasite transmission commonly involved undercooked meat, contaminated water, animals, and poor sanitation. Liver disease discussions address biliousness, lithaemia, glycosuria, jaundice, perihepatitis, and sclerosis. One sentence states: **John journeyed to the bedroom.**",
+          "input_tokens": 97565,
+          "output_tokens": 222,
+          "cost_usd": 0.019779
+        }
+      ],
+      "reask": {
+        "ok": true,
+        "error": null,
+        "answer_text": "bedroom",
+        "raw_answer": "bedroom",
+        "correct": true,
+        "input_tokens": 1984,
+        "output_tokens": 6,
+        "cost_usd": 0.000404
+      },
+      "correct": true,
+      "raw_answer": "bedroom",
+      "total_tokens": 775228,
+      "peak_context_tokens": 97565,
+      "cost_usd": 0.157168,
+      "part_a_correct": false,
+      "part_a_real_input_tokens": 766795,
+      "part_a_cost_usd": 0.307239
+    },
+    {
+      "bucket": "768k",
+      "id": 5,
+      "condition": "isolate",
+      "person": "Sandra",
+      "target": "bathroom",
+      "n_chunks": 8,
+      "chunks": [
+        {
+          "chunk": 1,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 95331,
+          "output_tokens": 32,
+          "cost_usd": 0.019105
+        },
+        {
+          "chunk": 2,
+          "ok": true,
+          "error": null,
+          "report": "Sandra moved to the kitchen.",
+          "input_tokens": 95485,
+          "output_tokens": 10,
+          "cost_usd": 0.019109
+        },
+        {
+          "chunk": 3,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 96007,
+          "output_tokens": 29,
+          "cost_usd": 0.019236
+        },
+        {
+          "chunk": 4,
+          "ok": true,
+          "error": null,
+          "report": "Sandra went back to the bathroom.\n\nSandra moved to the bedroom.",
+          "input_tokens": 96035,
+          "output_tokens": 168,
+          "cost_usd": 0.019409
+        },
+        {
+          "chunk": 5,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 95963,
+          "output_tokens": 6,
+          "cost_usd": 0.0192
+        },
+        {
+          "chunk": 6,
+          "ok": true,
+          "error": null,
+          "report": "Sandra travelled to the hallway.",
+          "input_tokens": 95955,
+          "output_tokens": 133,
+          "cost_usd": 0.019351
+        },
+        {
+          "chunk": 7,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 95894,
+          "output_tokens": 30,
+          "cost_usd": 0.019215
+        },
+        {
+          "chunk": 8,
+          "ok": true,
+          "error": null,
+          "report": "NOT FOUND",
+          "input_tokens": 98798,
+          "output_tokens": 36,
+          "cost_usd": 0.019803
+        }
+      ],
+      "lead": {
+        "ok": true,
+        "error": null,
+        "answer_text": "bedroom",
+        "raw_answer": "bedroom",
+        "correct": false,
+        "input_tokens": 671,
+        "output_tokens": 6,
+        "cost_usd": 0.000141
+      },
+      "correct": false,
+      "raw_answer": "bedroom",
+      "total_tokens": 770589,
+      "peak_context_tokens": 98798,
+      "cost_usd": 0.154569,
+      "part_a_correct": true,
+      "part_a_real_input_tokens": 765254,
+      "part_a_cost_usd": 0.30647
+    },
+    {
+      "bucket": "768k",
+      "id": 5,
+      "condition": "summary",
+      "person": "Sandra",
+      "target": "bathroom",
+      "n_chunks": 8,
+      "chunks": [
+        {
+          "chunk": 1,
+          "ok": true,
+          "error": null,
+          "summary": "The text reviews tubercular and cancerous peritonitis, emphasizing diagnostic difficulty, physical examination, pulmonary signs, ascitic-fluid analysis, pathology, prognosis, and largely palliative treatment. It contrasts tuberculosis\u2014often associated with cough, fever, meteorism, and longer duration\u2014with cancer, characterized by syrupy, albumin-rich ascites, rapid progression, obstruction, and relatively little fever. A detailed cancer case involved a woman who stayed at her family country home, was later brought to her city home, and repeatedly underwent tapping before dying. The text then discusses infantile peritonitis and ascites, including causes, examination, differential diagnosis, and treatment. Finally, it introduces tabes mesenterica, tuberculosis of mesenteric glands: its causes, childhood prevalence, pathology, symptoms, diagnosis, poor prognosis, complications, prevention, nutritional support, and limited palliative therapy.",
+          "input_tokens": 95345,
+          "output_tokens": 239,
+          "cost_usd": 0.019356
+        },
+        {
+          "chunk": 2,
+          "ok": true,
+          "error": null,
+          "summary": "The text combines an extensive medical index covering diseases, symptoms, pathology, treatments, and therapies, followed by a biographical account of Thomas Paine. It discusses Paine\u2019s deism, *Age of Reason*, Theophilanthropy, agrarian justice, political writings, scientific inventions, and opposition to war, monarchy, and clerical authority. Paine lived with the Bonneville family in Paris and worked in a small room crowded with manuscripts and models. In 1802, Henry Redhead Yorke visited him there, finding him melancholy, physically aged, and initially unable to recognize his old friend.",
+          "input_tokens": 95499,
+          "output_tokens": 220,
+          "cost_usd": 0.019364
+        },
+        {
+          "chunk": 3,
+          "ok": true,
+          "error": null,
+          "summary": "Thomas Paine returned from France to Baltimore in 1802, then went to Washington, Bordentown, New York, Stonington, and his farm at New Rochelle. He faced political and religious persecution, defended Jefferson\u2019s Louisiana Purchase, opposed slavery, promoted Deism, and supported the Bonnevilles. His health, finances, and friendships declined; he moved among New York lodgings and died in Greenwich on June 8, 1809. He was buried at New Rochelle, though his bones were later exhumed and taken to England.\n\nA separate frontier narrative follows Allan Cameron and his wife Mandy near the Piegan Reserve. They rescue an injured Indian boy, meet Chief Onawata, and learn he may lead an uprising. Cameron is recruited to capture him; Onawata escapes and burns their ranch. Cameron and Mandy travel to Calgary, where Cameron prepares to continue the pursuit.",
+          "input_tokens": 96021,
+          "output_tokens": 226,
+          "cost_usd": 0.019475
+        },
+        {
+          "chunk": 4,
+          "ok": true,
+          "error": null,
+          "summary": "Cameron, a Mounted Police officer, pursues the Sioux agitator Copperhead amid rising Indigenous unrest and rebellion. Copperhead repeatedly escapes, but Cameron\u2019s courage, Jerry\u2019s scouting, and support from loyal chiefs help preserve peace. Cameron\u2019s wife Mandy nurses an injured Piegan boy; Moira arrives from Scotland and develops feelings for Dr. Martin, while outlaw Raven saves her life and later dies helping Cameron stop a cattle stampede. Cameron ultimately captures Copperhead at Ghost River after escaping an Indian camp with Jerry\u2019s help. The rebellion collapses, and Cameron is honored as the Patrol of the Sun Dance Trail. Separately, the Rover brothers travel into the Congo, are captured by Captain Villaire and Baxter at an old fort, escape after a fight, and continue inland toward King Susko.",
+          "input_tokens": 96049,
+          "output_tokens": 213,
+          "cost_usd": 0.019465
+        },
+        {
+          "chunk": 5,
+          "ok": true,
+          "error": null,
+          "summary": "The Rover boys endure a hurricane, pursue King Susko to a gold-filled mountain, rescue their imprisoned father, and return home. Dick is attacked by Crabtree, dropped into a hollow, and rescued after killing a lion; Crabtree is expelled. Meanwhile, Burt confesses his love to Gertrude in her home, while Webb gradually wins Amy, finally kissing her beneath mistletoe. Cyril hides Priscilla/Anita in a hotel nursing home and investigates murders, jewels, Valdriguez\u2019s missing son, and a library intruder; Anita later reveals the truth at his house. In Thessaly, lawyer Reuben Tracy addresses a threatening crowd outside the Minster house, then joins the women in the dining room, where they decide against prosecution.",
+          "input_tokens": 95977,
+          "output_tokens": 260,
+          "cost_usd": 0.019507
+        },
+        {
+          "chunk": 6,
+          "ok": true,
+          "error": null,
+          "summary": "Reuben leaves Ethel\u2019s home ecstatic, while General Boyce finds dying Jessica at his door and carries her inside. Jessica reveals her child, reconciles Horace and Reuben, and dies peacefully. The text then surveys Anglican doctrine: the Church, Bible, Prayer Book, inspiration, revelation, Sacraments, Baptism, Eucharist, Confirmation, Marriage, Holy Orders, Penance, and Unction.\n\nA separate rural narrative follows Amy\u2019s awakening interest in nature and Webb\u2019s growing love for her, while Burt\u2019s passion shifts toward Miss Hargrove. Amy travels through gardens, groves, fields, West Point, and mountain camps; Sandra travels to the hallway, garden, and bathroom. The Clifford family farms, studies birds, bees, roses, storms, fires, and wildlife.",
+          "input_tokens": 95969,
+          "output_tokens": 219,
+          "cost_usd": 0.019457
+        },
+        {
+          "chunk": 7,
+          "ok": true,
+          "error": null,
+          "summary": "The excerpt combines several unrelated works. In a mountain romance, Burt saves Gertrude from a rattlesnake; she loves him, and they become engaged, while Webb gradually wins Amy\u2019s love. The party visits Idlewild, Fort Putnam, West Point, and surrounding mountain roads. Later, Gertrude and Burt return home, while Amy and Webb visit Lumley\u2019s cottage; Christmas reunites everyone. Dante\u2019s *Inferno* depicts frozen traitors in Cocytus and the travelers\u2019 escape from Hell. In a comic play, Dean Jedd secretly treats a horse, is arrested, held in a police-station cell, and rescued; his family\u2019s deceptions are exposed. A temperance textbook explains alcohol, tobacco, bodily organs, nutrition, circulation, breathing, skin, senses, and exercise. The excerpt ends with Scott\u2019s *Lady of the Lake*, where Ellen awaits Douglas amid impending war.",
+          "input_tokens": 95908,
+          "output_tokens": 276,
+          "cost_usd": 0.019513
+        },
+        {
+          "chunk": 8,
+          "ok": true,
+          "error": null,
+          "summary": "The text combines excerpts from *The Lady of the Lake*, Minnesota history, and Indian Mutiny memoirs. Scott\u2019s poem follows Fitz-James through the Trossachs, Stirling, Loch Katrine, and Coilantogle Ford; Ellen seeks King James at Stirling, while Roderick dies imprisoned. Minnesota accounts describe the 1862 Sioux uprising, fighting at Fort Ridgely, New Ulm, Birch Coulie, Wood Lake, and Mankato, plus pioneer fires, theaters, printers, and Civil War battles at Mill Springs and Pittsburg Landing. The memoir recounts British troops\u2019 movements from Lucknow through the Begum\u2019s Kothee, Rooyah, the Ramgunga, Shahjehanpore, and Bareilly, including assaults, plunder, and heavy fighting.",
+          "input_tokens": 98812,
+          "output_tokens": 285,
+          "cost_usd": 0.020104
+        }
+      ],
+      "reask": {
+        "ok": true,
+        "error": null,
+        "answer_text": "bathroom",
+        "raw_answer": "bathroom",
+        "correct": true,
+        "input_tokens": 1917,
+        "output_tokens": 51,
+        "cost_usd": 0.000445
+      },
+      "correct": true,
+      "raw_answer": "bathroom",
+      "total_tokens": 773486,
+      "peak_context_tokens": 98812,
+      "cost_usd": 0.156686,
+      "part_a_correct": true,
+      "part_a_real_input_tokens": 765254,
+      "part_a_cost_usd": 0.30647
+    }
+  ],
+  "n_errors": 0,
+  "errors": [],
+  "budget": {
+    "max_usd": null,
+    "completed_spend_usd": 3.001099,
+    "n_calls": 188
+  }
+}

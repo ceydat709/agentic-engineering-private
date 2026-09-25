@@ -1,0 +1,31 @@
+bucket,id,condition,n_chunks,correct,raw_answer,target,total_tokens,peak_context_tokens,cost_usd,part_a_correct,part_a_real_input_tokens,part_a_cost_usd
+256k,1,isolate,3,True,garden,garden,246916,82475,0.049684,True,244379,0.049148
+256k,1,summary,3,False,NOT FOUND,garden,247940,82489,0.050398,True,244379,0.049148
+256k,2,isolate,3,False,bathroom,bedroom,249536,83021,0.050138,False,247077,0.049881
+256k,2,summary,3,False,NOT FOUND,bedroom,250719,83035,0.050995,False,247077,0.049881
+256k,3,isolate,2,True,kitchen,kitchen,231064,116103,0.046258,True,229347,0.046053
+256k,3,summary,2,False,NOT FOUND,kitchen,231795,116117,0.046811,True,229347,0.046053
+256k,4,isolate,3,True,hallway,hallway,242589,81218,0.048745,False,240131,0.048276
+256k,4,summary,3,False,NOT FOUND,hallway,243564,81232,0.049467,False,240131,0.048276
+256k,5,isolate,3,True,bathroom,bathroom,248345,82672,0.049758,True,246051,0.049353
+256k,5,summary,3,True,bathroom,bathroom,249429,82686,0.050524,True,246051,0.049353
+512k,1,isolate,5,False,kitchen,garden,490122,98291,0.09863,False,486168,0.19475
+512k,1,summary,5,False,bathroom,garden,491521,98305,0.082094,False,486168,0.19475
+512k,2,isolate,5,False,bathroom,bedroom,492939,99967,0.09914,True,489090,0.196217
+512k,2,summary,5,False,NOT FOUND,bedroom,494526,99981,0.100192,True,489090,0.196217
+512k,3,isolate,5,True,kitchen,kitchen,481899,96489,0.096478,True,478527,0.191693
+512k,3,summary,5,True,kitchen,kitchen,483970,96503,0.098022,True,478527,0.191693
+512k,4,isolate,5,True,hallway,hallway,489098,98931,0.098043,True,485595,0.194684
+512k,4,summary,5,False,NOT FOUND,hallway,491126,98945,0.099569,True,485595,0.194684
+512k,5,isolate,5,True,bathroom,bathroom,483438,97471,0.096922,True,479932,0.192342
+512k,5,summary,5,False,NOT FOUND,bathroom,485433,97485,0.098363,True,479932,0.192342
+768k,1,isolate,8,True,kitchen,kitchen,771148,98180,0.154353,True,766147,0.306809
+768k,1,summary,8,True,kitchen,kitchen,774417,98194,0.156809,True,766147,0.306809
+768k,2,isolate,8,True,garden,garden,770943,98507,0.154635,True,765599,0.306671
+768k,2,summary,8,False,NOT FOUND,garden,773830,98521,0.139657,True,765599,0.306671
+768k,3,isolate,8,True,hallway,hallway,771564,98272,0.155083,False,765902,0.306954
+768k,3,summary,8,False,NOT FOUND,hallway,774234,98286,0.15685,False,765902,0.306954
+768k,4,isolate,8,True,bedroom,bedroom,772367,97551,0.155062,False,766795,0.307239
+768k,4,summary,8,True,bedroom,bedroom,775228,97565,0.157168,False,766795,0.307239
+768k,5,isolate,8,False,bedroom,bathroom,770589,98798,0.154569,True,765254,0.30647
+768k,5,summary,8,True,bathroom,bathroom,773486,98812,0.156686,True,765254,0.30647
