@@ -1,4 +1,4 @@
-Team: <name>  Members: <UNI or GitHub IDs>
+Team: gigglers-jnc (team08) Members: ct3131, jyc2179, nip2106
 
 ## What we ran
 
@@ -71,14 +71,16 @@ Honestly the memory run did better than we expected. In session 3 the agent reme
 We were a little worried session 2 would mess things up, since it was a totally unrelated task (writing fib.py). It didn't. It added one new line to decisions.md about the Fibonacci implementation and left the other three entries alone. In session 3 the agent ignored the Fibonacci line and only talked about the note tool, which is what we wanted. We didn't really find anything it got wrong. The script scores answers with keyword matching, so we read both answer files ourselves to make sure, and we agree with the scores. One thing to keep in mind is that AGENTS.md told the agent to write down every decision. So this shows it can read its notes back later, but not that it would know what's worth saving without being told.
 
 ## What remains unknown
-*List any open questions, unexpected anomalies, or unresolved issues from your runs.*
+- In part A, if the general expactation is that the model degrades with a large context window, what caused the model to actually improve accuracy from 256K context window to 512K context window? 
+- If we increased sample size, would we see a more linear decline when it comes to accuracy degradation with the context window?
+- 
+- In Part C, AGENTS.md told the agent to write down every decision, so we don't know if it would have saved the right things on its own. Would it still remember the session 1 decisions if we just told it to "keep notes" and let it decide what matters?
+- We only had four entries in decisions.md, so recall was easy. What happens when the memory file gets long (dozens of sessions, or decisions that contradict earlier ones)? Does the agent still find the right entry, or does it start mixing things up like the model did with long context in Part A?
 
 ## Who did what
-*Each team member must list their UNI or GitHub ID and write exactly one paragraph describing their own individual contribution without using full names.*
-
 [ct3131/ceydat709: I completed the setup for the studio `cd studio/studio-02/instruction/code
 `, then `pip install -r requirements.txt`, then `bash setup.sh`. I also did the Part A - context window stress test by running the commands `python3 part_a_stress.py --model openai/gpt-5.6-luna --team <team>`, and `python3 plot_qa1_curve.py --team <team>` to see the results graph. Finally, I analyzed the `results.csv`, `results.json` along with the curve and summary to help answer when the accuracy began to degrade in Part A. ]
 
 
 
-nip2106: I ran the Part C memory script, checked our results against the reference evidence, and read both session 3 answers myself to make sure the automated scoring was right.
+[nip2106/nicoleipi: I ran the Part C memory script, checked our results against the reference evidence, and read both session 3 answers myself to make sure the automated scoring was right.]
