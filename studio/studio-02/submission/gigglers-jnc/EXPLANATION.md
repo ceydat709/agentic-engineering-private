@@ -62,6 +62,9 @@ We were a little worried session 2 would mess things up, since it was a totally 
 ## What remains unknown
 - In part A, if the general expactation is that the model degrades with a large context window, what caused the model to actually improve accuracy from 256K context window to 512K context window? 
 - If we increased sample size, would we see a more linear decline when it comes to accuracy degradation with the context window?
+- 
+- In Part C, AGENTS.md told the agent to write down every decision, so we don't know if it would have saved the right things on its own. Would it still remember the session 1 decisions if we just told it to "keep notes" and let it decide what matters?
+- We only had four entries in decisions.md, so recall was easy. What happens when the memory file gets long (dozens of sessions, or decisions that contradict earlier ones)? Does the agent still find the right entry, or does it start mixing things up like the model did with long context in Part A?
 
 ## Who did what
 [ct3131/ceydat709: I completed the setup for the studio `cd studio/studio-02/instruction/code
