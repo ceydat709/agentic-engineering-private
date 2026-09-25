@@ -52,7 +52,18 @@ before dropping again at the largest context window. Looking at `results.csv` at
 This means "London" was the model's answer to a question that actually expected "hallway". So two unrelated answers a city vs a room. Also, we noted that testing 5 items per bucket could have impact this, given the small sample size. The percentages may change if we ran it again. However, it does show the general idea that the accuracy of the model degraded on the longest context than on the one below it (512K).
 
 ## What fixed it in Part B
-*Describe whether Isolate, Targeted summary, or both fixed the degradation, and provide the before and after accuracy numbers.*
+Isolate was the approach that best fixed the degradation observed in Part A. 
+
+At 768K, Part A accuracy was 60% (3/5), while Isolate improved it to 80% (4/5). Targeted summary remained at 60% (3/5).
+
+Overall the trends: 
+        1. Isolate was not consistently better at every context size. Its accuracy was 80% at 256K, 60% at 512K, and 80% at 768K, compared to Part A’s 60%, 80%, and 60%. So it improved the 256K and 768K buckets but hurt the 512K bucket. 
+
+        2. Targeted summary performed much worse at the smaller context sizes: 20% at both 256K and 512K, before hitting 60% at 768K. 
+
+This distinction between isolate and targeted is noticeable in a specific example. At 256K, for example, the initial task expected garden for Mary. The Isolate chunks preserved "Mary went to the garden" and answered correctly, while the targeted summaries contained unrelated narrative material and the final re-ask returned NOT FOUND.  
+
+This suggests that splitting the context into smaller pieces was more reliable than asking the model to compress each piece into a general summary. 
 
 ## What memory got right/wrong in Part C
 Honestly the memory run did better than we expected. In session 3 the agent remembered all three things we decided in session 1: store notes as JSON, call the command `note`, and use YYYY-MM-DD for dates. It even gave the same reasons it wrote down the first time (JSON is easy to read and parse, `note` is short, ISO dates sort properly). The no-memory baseline got 0 out of 3. It just said it didn't have access to session 1 and couldn't tell us anything. We were kind of glad it didn't try to guess, since a confident wrong answer would've been worse.
@@ -68,6 +79,6 @@ We were a little worried session 2 would mess things up, since it was a totally 
 [ct3131/ceydat709: I completed the setup for the studio `cd studio/studio-02/instruction/code
 `, then `pip install -r requirements.txt`, then `bash setup.sh`. I also did the Part A - context window stress test by running the commands `python3 part_a_stress.py --model openai/gpt-5.6-luna --team <team>`, and `python3 plot_qa1_curve.py --team <team>` to see the results graph. Finally, I analyzed the `results.csv`, `results.json` along with the curve and summary to help answer when the accuracy began to degrade in Part A. ]
 
-[UNI or GitHub ID: Describe contribution here]
+
 
 nip2106: I ran the Part C memory script, checked our results against the reference evidence, and read both session 3 answers myself to make sure the automated scoring was right.
