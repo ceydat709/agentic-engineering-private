@@ -27,6 +27,8 @@ Part C:
 python3 part_c_memory.py --model openai-codex/gpt-5.6-luna --team gigglers-jnc
 ```
 
+It ran all three memory sessions plus the no-memory baseline in one go, and the whole thing cost about $0.007.
+
 ## What degraded in Part A
 
 Scores: 
@@ -53,7 +55,9 @@ This means "London" was the model's answer to a question that actually expected 
 *Describe whether Isolate, Targeted summary, or both fixed the degradation, and provide the before and after accuracy numbers.*
 
 ## What memory got right/wrong in Part C
-*Analyze what decisions or information the persistent-memory run got right or wrong compared to the memoryless baseline.*
+Honestly the memory run did better than we expected. In session 3 the agent remembered all three things we decided in session 1: store notes as JSON, call the command `note`, and use YYYY-MM-DD for dates. It even gave the same reasons it wrote down the first time (JSON is easy to read and parse, `note` is short, ISO dates sort properly). The no-memory baseline got 0 out of 3. It just said it didn't have access to session 1 and couldn't tell us anything. We were kind of glad it didn't try to guess, since a confident wrong answer would've been worse.
+
+We were a little worried session 2 would mess things up, since it was a totally unrelated task (writing fib.py). It didn't. It added one new line to decisions.md about the Fibonacci implementation and left the other three entries alone. In session 3 the agent ignored the Fibonacci line and only talked about the note tool, which is what we wanted. We didn't really find anything it got wrong. The script scores answers with keyword matching, so we read both answer files ourselves to make sure, and we agree with the scores. One thing to keep in mind is that AGENTS.md told the agent to write down every decision. So this shows it can read its notes back later, but not that it would know what's worth saving without being told.
 
 ## What remains unknown
 *List any open questions, unexpected anomalies, or unresolved issues from your runs.*
@@ -66,4 +70,4 @@ This means "London" was the model's answer to a question that actually expected 
 
 [UNI or GitHub ID: Describe contribution here]
 
-[UNI or GitHub ID: Describe contribution here]
+nip2106: I ran the Part C memory script, checked our results against the reference evidence, and read both session 3 answers myself to make sure the automated scoring was right.
