@@ -56,10 +56,7 @@ Isolate was the approach that best fixed the degradation observed in Part A.
 
 At 768K, Part A accuracy was 60% (3/5), while Isolate improved it to 80% (4/5). Targeted summary remained at 60% (3/5).
 
-Overall the trends: 
-        1. Isolate was not consistently better at every context size. Its accuracy was 80% at 256K, 60% at 512K, and 80% at 768K, compared to Part A’s 60%, 80%, and 60%. So it improved the 256K and 768K buckets but hurt the 512K bucket. 
-
-        2. Targeted summary performed much worse at the smaller context sizes: 20% at both 256K and 512K, before hitting 60% at 768K. 
+Overall the trends: Firstly, isolate was not consistently better at every context size. Its accuracy was 80% at 256K, 60% at 512K, and 80% at 768K, compared to Part A’s 60%, 80%, and 60%. So it improved the 256K and 768K buckets but hurt the 512K bucket. Secondly, targeted summary performed much worse at the smaller context sizes: 20% at both 256K and 512K, before hitting 60% at 768K. 
 
 This distinction between isolate and targeted is noticeable in a specific example. At 256K, for example, the initial task expected garden for Mary. The Isolate chunks preserved "Mary went to the garden" and answered correctly, while the targeted summaries contained unrelated narrative material and the final re-ask returned NOT FOUND.  
 
@@ -73,7 +70,8 @@ We were a little worried session 2 would mess things up, since it was a totally 
 ## What remains unknown
 - In part A, if the general expactation is that the model degrades with a large context window, what caused the model to actually improve accuracy from 256K context window to 512K context window? 
 - If we increased sample size, would we see a more linear decline when it comes to accuracy degradation with the context window?
-- 
+- In part B, One thing we still don’t know is if the results stay the same with a larger sample size. The tests are only five items per context bucket, so a difference between 60% and 80% is just one more correct answer. It’s also important to note again that isolate experiment also did not improve every bucket. It performed worse than Part A at 512K. Thus, it’s unclear whether isolates differences/trend is due to this small sample size and if could vary like this when there's a larger sample size. For Targeted experimental summary, many of the summaries did not keep the facts needed for the correct answer. If the summary was able to keep this fact, how well it performs compared to part A remains unknown and could fix these issues targeted has right now. 
+
 - In Part C, AGENTS.md told the agent to write down every decision, so we don't know if it would have saved the right things on its own. Would it still remember the session 1 decisions if we just told it to "keep notes" and let it decide what matters?
 - We only had four entries in decisions.md, so recall was easy. What happens when the memory file gets long (dozens of sessions, or decisions that contradict earlier ones)? Does the agent still find the right entry, or does it start mixing things up like the model did with long context in Part A?
 
@@ -81,6 +79,6 @@ We were a little worried session 2 would mess things up, since it was a totally 
 [ct3131/ceydat709: I completed the setup for the studio `cd studio/studio-02/instruction/code
 `, then `pip install -r requirements.txt`, then `bash setup.sh`. I also did the Part A - context window stress test by running the commands `python3 part_a_stress.py --model openai/gpt-5.6-luna --team <team>`, and `python3 plot_qa1_curve.py --team <team>` to see the results graph. Finally, I analyzed the `results.csv`, `results.json` along with the curve and summary to help answer when the accuracy began to degrade in Part A. ]
 
-
+jyc2179/jennaacai: I ran the Part B experiment, reviewed the generated results.csv, results.json, and comparison plot, and compared Isolate and Targeted  against the Part A baseline. I also looked at specific failures to understand why Targeted summary often returned not found and wrote the Part B analysis.
 
 [nip2106/nicoleipi: I ran the Part C memory script, checked our results against the reference evidence, and read both session 3 answers myself to make sure the automated scoring was right.]
