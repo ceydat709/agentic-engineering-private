@@ -1,4 +1,4 @@
-Team: <name>  Members: <UNI or GitHub IDs>
+Team: gigglers-jnc (team08) Members: ct3131, jyc2179, nip2106
 
 ## What we ran
 
@@ -69,4 +69,4 @@ We were a little worried session 2 would mess things up, since it was a totally 
 
 [UNI or GitHub ID: Describe contribution here]
 
-nip2106: I ran the Part C memory script, checked our results against the reference evidence, and read both session 3 answers myself to make sure the automated scoring was right.
+[nip2106/nicoleipi: I ran the Part C memory script, checked our results against the reference evidence, and read both session 3 answers myself to make sure the automated scoring was right.]
