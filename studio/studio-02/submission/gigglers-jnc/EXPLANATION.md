@@ -2,6 +2,29 @@ Team: <name>  Members: <UNI or GitHub IDs>
 
 ## What we ran
 *Specify the exact commands, flags, and model provider ID used for your runs.*
+Model provider: `openai-codex/gpt-5.6-luna` (alternative path - logged in via `pi` then `\login` using ChatGPT Pro account, not the `OPENAI_API_KEY` path).
+
+Setup:
+```
+pip install -r requirements.txt
+bash setup.sh
+```
+
+Part A: 
+```
+python3 part_a_stress.py --model openai-codex/gpt-5.6-luna --team gigglers-jnc
+python3 plot_qa1_curve.py --team gigglers-jnc
+```
+
+Part B:
+```
+python3 part_b_isolate_compress.py --model openai-codex/gpt-5.6-luna --team gigglers-jnc
+```
+
+Part C:
+```
+python3 part_c_memory.py --model openai-codex/gpt-5.6-luna --team gigglers-jnc
+```
 
 ## What degraded in Part A
 *Identify the specific context window bucket where accuracy first dropped and provide the real accuracy numbers from your Part A runs.*
