@@ -182,7 +182,7 @@ def run_agent(client, trace_path, plan_path, stats, mode, plan_file, question):
         history += [item.model_dump(exclude_none=True) for item in response.output]
         calls = [item for item in response.output if item.type == "function_call"]
         if not calls:
-            return response.output_text  # terminal response: the model answered
+            break
         for call in calls:
             try:
                 command = json.loads(call.arguments)["command"]
@@ -194,10 +194,11 @@ def run_agent(client, trace_path, plan_path, stats, mode, plan_file, question):
                 return None  # escalate: tool failure, do not keep going
 
     history.append({"role": "user", "content": (
-        "Research budget is spent. Write the final report now. Cite primary source URLs with "
+        "Research is complete. Write the final report now in STRICTLY 400 words or fewer. "
         f"their version, commit, or publish date, and an access date of {datetime.now(timezone.utc).date()}. "
         "Say which requested details the sources did not support."
     )})
+    
     final = request_response(client, trace_path, stats, "final_synthesis", history, [], "none")
     if final is None:
         return None
