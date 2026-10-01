@@ -128,10 +128,7 @@ def run_bash(command, call_id, trace_path, stats):
     output = scrub(output)[:12000]
     tool_event(trace_path, call_id, command, True, result.returncode, output, started)
     if result.returncode:
-        # A single failed search/extract (bad URL, blocked page) is reported back to the
-        # model so it can try another source; timeouts and missing Bash still escalate.
-        stats["tool_failures"] = stats.get("tool_failures", 0) + 1
-        output = f"Command failed with exit code {result.returncode}; try a different query or URL.\n{output}"
+        stats.update(status="failed", stop_reason="tavily_command_failed", escalation_required=True)
     return output
 
 
