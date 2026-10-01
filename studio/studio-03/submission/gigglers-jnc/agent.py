@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import re
+import shlex
 import subprocess
 import time
 import uuid
@@ -93,12 +94,18 @@ def run_bash(command, call_id, trace_path, stats):
     """Students implement one bounded local Tavily CLI call here."""
     started = time.monotonic()
     stats["tools_called"] += 1
-    # Reject anything but one tvly search/extract: no chaining, pipes, redirects, or `$` expansion.
-    if not re.match(r"^tvly (search|extract) ", command) or re.search(r"[;&|<>`$\n\r]", command):
+    # Reject anything but one tvly search/extract: no chaining, pipes, or redirects.
+    try:
+        args = shlex.split(command)
+    except ValueError:
+        args = []
+    if len(args) < 3 or args[:2] not in (["tvly", "search"], ["tvly", "extract"]) or re.search(r"[;&|<>`\n\r]", command):
         stats["tool_rejections"] += 1
         message = 'Rejected: run exactly one `tvly search "<query>" ...` or `tvly extract "<url>" ...` with no shell operators.'
         tool_event(trace_path, call_id, command, False, None, message, started)
         return message
+    # Re-quote every argument so bash treats `$`, globs, etc. as literal text.
+    command = shlex.join(args)
     try:
         result = subprocess.run(
             ["bash", "-c", command], cwd=TEAM_DIR, capture_output=True, text=True, timeout=30, check=False,
@@ -121,7 +128,10 @@ def run_bash(command, call_id, trace_path, stats):
     output = scrub(output)[:12000]
     tool_event(trace_path, call_id, command, True, result.returncode, output, started)
     if result.returncode:
-        stats.update(status="failed", stop_reason="tavily_command_failed", escalation_required=True)
+        # A single failed search/extract (bad URL, blocked page) is reported back to the
+        # model so it can try another source; timeouts and missing Bash still escalate.
+        stats["tool_failures"] = stats.get("tool_failures", 0) + 1
+        output = f"Command failed with exit code {result.returncode}; try a different query or URL.\n{output}"
     return output
 
 
@@ -186,7 +196,11 @@ def run_agent(client, trace_path, plan_path, stats, mode, plan_file, question):
             if stats["status"] == "failed":
                 return None  # escalate: tool failure, do not keep going
 
-    history.append({"role": "user", "content": "Research budget is spent. Write the final report now."})
+    history.append({"role": "user", "content": (
+        "Research budget is spent. Write the final report now. Cite primary source URLs with "
+        f"their version, commit, or publish date, and an access date of {datetime.now(timezone.utc).date()}. "
+        "Say which requested details the sources did not support."
+    )})
     final = request_response(client, trace_path, stats, "final_synthesis", history, [], "none")
     if final is None:
         return None
