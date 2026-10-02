@@ -36,5 +36,8 @@ We also kept an earlier ReAct run, `20261001T232401-f5305dd7`, which got stopped
 
 Write this section by hand. Do not use AI.
 
+
 - **Nicole Pi:** [I reviewed Ceyda's first version of the loop, and then I added the functionality to allow $ in searches (with every argument re-quoted before Bash ran it), and I added source URLs, versions, dates, and access dates to the final-report prompt. Also wrote the runs and comparisons section]
+
+- **Member: Jenna Cai jyc2179** [I mainly contributed to the implementation and debugging of the agent; executing Tavily searches through Bash tool and connecting tool outputs back into the model history. Also worked on setup of the ReAct and plan-first workflows, and running and validating the experiments.]
 - **Member:** [contribution]
