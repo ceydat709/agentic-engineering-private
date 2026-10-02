@@ -5,7 +5,9 @@
 
 ## Patterns tried
 
-Write this section by hand. Do not use AI. Explain the different orchestration patterns your team tried and compare them using evidence from your saved runs.
+We tried two patterns, specifically direct ReAct and plan-first and in total, we did three saved runs. Two runs were ReAct and one was plan-first. Throughout this, we used the same question, tool, model, and 8-call budget. In ReAct the model chose every next step as it went and the plan-first, added one fixed planning step before the same loop. Our first ReAct run (`20261001T232401-f5305dd7`) went over the word limit at 413 words and stopped, so we added a separate final-report call and ran ReAct again. In that second ReAct run (`20261001T233952-c7b53cdd`), the model searched for Codex twice and OpenClaw once, then extracted the OpenClaw docs (`call_JoqHChAKGxVTi8ABB6lnPlzo`). It stopped asking for tools at research call 5, with two calls still unused. It never opened Codex source, so its Codex claims came from GitHub issues and blog snippets (`call_eh8NTenNIbmuCAv6bpAnt5UZ`). 
+
+The plan-first run (`20261001T234308-7546c92a`) wrote a numbered plan with tools off, then ran the same loop with the plan as guidance. It skipped the "reproduce behavior" step since Tavily can't run either program, but it used all six research calls. The last one extacted `compact_remote_v2.rs` (`call_TO4ApFgogOg6qVtv9brAa3iL`), which gave it real Codex code to cite. On OpenClaw, both runs used the same docs page and came out about the same. Compared with the second ReAct run, the extra coverage cost 8 model calls vs. 6, about twice the input tokens (42,836 vs. 20,125) and 36.4 s vs. 23.7 s. With only one completed run of each pattern, we can't say either one is better in general. 
 
 ## Runs and comparison
 
@@ -40,4 +42,5 @@ Write this section by hand. Do not use AI.
 - **Nicole Pi:** [I reviewed Ceyda's first version of the loop, and then I added the functionality to allow $ in searches (with every argument re-quoted before Bash ran it), and I added source URLs, versions, dates, and access dates to the final-report prompt. Also wrote the runs and comparisons section]
 
 - **Member: Jenna Cai jyc2179** [I mainly contributed to the implementation and debugging of the agent; executing Tavily searches through Bash tool and connecting tool outputs back into the model history. Also worked on setup of the ReAct and plan-first workflows, and running and validating the experiments.]
-- **Member:** [contribution]
+
+- **Member: Ceyda Topcu ct3131** []
