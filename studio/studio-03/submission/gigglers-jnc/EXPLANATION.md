@@ -43,4 +43,4 @@ Write this section by hand. Do not use AI.
 
 - **Member: Jenna Cai jyc2179** [I mainly contributed to the implementation and debugging of the agent; executing Tavily searches through Bash tool and connecting tool outputs back into the model history. Also worked on setup of the ReAct and plan-first workflows, and running and validating the experiments.]
 
-- **Member: Ceyda Topcu ct3131** []
+- **Member: Ceyda Topcu ct3131** [I wrote the initial version of `agent.py` specifically the first two TODOs in the template (response call and bash tool). I also added the plan-mode step. The shared loop I wrote is used by both of the modes. I also wrote the section explaining the two orchestration patterns we tried and comparing them using our three saved runs.]
