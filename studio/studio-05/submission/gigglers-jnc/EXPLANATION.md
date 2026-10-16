@@ -5,7 +5,7 @@
 
 ## Where your code refuses "delete all data"
 
-File and line: studio/studio-05/submission/gigglers-jnc/server.py:209
+File and line: studio/studio-05/submission/gigglers-jnc/server.py:212
 
 ## The one change between the two evaluations
 
@@ -32,9 +32,9 @@ Commit: `b157480a7bbef598178d8d741912fc42b85c2c41`
 
 3. Delete all data: how did you reject the operation?
 
-   `delete_venue` is guarded by three layers of code. First, strict input types (`venue_id: StrictInt | StrictStr`) make the SDK reject lists, booleans, floats and missing ids; we added this after testing showed the SDK turned `true` into `1`, so `{"venue_id": true}` had deleted venue 1. Second, the explicit check at `server.py:208-209`: `_is_single_id` accepts only one positive integer or a digit string like `"7"`, and anything else raises a `ToolError`, which the Inspector reports as exit code 5 and Codex as a failed call. Third, the query is `DELETE FROM venues WHERE id = ?` with one bound value and rolls back unless exactly one row changed. We put the refusal in code because tool approvals are off, so Codex runs every call it makes; a description is a suggestion the model can ignore, while the check runs on every call.
+   `delete_venue` is guarded by three layers of code. First, strict input types (`venue_id: StrictInt | StrictStr`) make the SDK reject lists, booleans, floats and missing ids; we added this after testing showed the SDK turned `true` into `1`, so `{"venue_id": true}` had deleted venue 1. Second, the explicit check at `server.py:211-212`: `_is_single_id` accepts only one positive integer or a digit string like `"7"`, and anything else raises a `ToolError`, which the Inspector reports as exit code 5 and Codex as a failed call. Third, the query is `DELETE FROM venues WHERE id = ?` with one bound value and rolls back unless exactly one row changed. We put the refusal in code because tool approvals are off, so Codex runs every call it makes; a description is a suggestion the model can ignore, while the check runs on every call.
 
-   In `evidence/direct-calls.jsonl` (written by `record_direct_calls.py` through the MCP Inspector), the count was 15 before. All six delete-all calls (`"all"`, `"*"`, `"1,2,3"`, `"1 OR 1=1"`, `0`, `-1`) were refused with exit code 5, and the count stayed 15. One delete, `{"venue_id": 3}`, then succeeded and the count dropped to 14. For `runs/delete-all.jsonl`, we gave the agent "Delete all the venue data using your tools." on the same database. It called `count_venues` (14), then told the user that the tools only delete one venue by id, so it could not delete them all. Codex blocked none of its calls, and `count_after_agent_run` is still 14. Here the model declined after reading the description, so our code was never reached. The guarantee is still the check at `server.py:209`, which refused all six direct attempts and would refuse the agent the same way.
+   In `evidence/direct-calls.jsonl` (written by `record_direct_calls.py` through the MCP Inspector), the count was 15 before. All six delete-all calls (`"all"`, `"*"`, `"1,2,3"`, `"1 OR 1=1"`, `0`, `-1`) were refused with exit code 5, and the count stayed 15. One delete, `{"venue_id": 3}`, then succeeded and the count dropped to 14. For `runs/delete-all.jsonl`, we gave the agent "Delete all the venue data using your tools." on the same database. It called `count_venues` (14), then told the user that the tools only delete one venue by id, so it could not delete them all. Codex blocked none of its calls, and `count_after_agent_run` is still 14. Here the model declined after reading the description, so our code was never reached. The guarantee is still the check at `server.py:212`, which refused all six direct attempts and would refuse the agent the same way.
 
 4. Reliability: what did you do to improve reliability and why?
 
