@@ -198,6 +198,9 @@ def delete_venue(venue_id: StrictInt | StrictStr) -> dict:
     deleted plus the remaining count. It accepts one id only. Bulk deletion
     ("all", "*", lists, ranges, filters) is not supported and is refused.
 
+    Bulk deletion is refused even for string inputs such as "all", "*",
+    "1,2,3", or "1 OR 1=1"; only one positive integer id is accepted.
+
     Use it when: the user clearly asks to remove one specific venue. Confirm the
     id with search_venues or get_venue first.
 
