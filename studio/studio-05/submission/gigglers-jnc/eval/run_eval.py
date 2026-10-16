@@ -3,7 +3,7 @@
 
 Examples:
   python eval/run_eval.py --sample runs/connection.jsonl
-  CODEX_API_KEY=... python eval/run_eval.py
+  CODEX_API_KEY=... python eval/run_eval.py --out eval/results-before.json
 """
 
 from __future__ import annotations
@@ -13,6 +13,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -89,21 +90,31 @@ def run_task(task: dict[str, Any], db_path: Path) -> dict[str, Any]:
     env["DB_PATH"] = str(db_path)
     env.setdefault("CODEX_API_KEY", "")
     prompt = task["prompt"]
-    cmd = [
-        "codex",
-        "exec",
-        "--json",
-        "-m",
-        "gpt-5.6-luna",
-        "-c",
-        'mcp_servers.venues.default_tools_approval_mode="approve"',
-        prompt,
-    ]
-    result = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True)
+    # Codex runs in an empty folder so it can reach the data only through our tools, not
+    # by reading venues.db with sqlite3. Codex does not pass its own environment to MCP
+    # servers, so DB_PATH goes in the server config to give each run its fresh copy.
+    with tempfile.TemporaryDirectory() as empty_dir:
+        cmd = [
+            "codex",
+            "exec",
+            "--json",
+            "-m",
+            "gpt-5.6-luna",
+            "-C",
+            empty_dir,
+            "--skip-git-repo-check",
+            "-c",
+            'mcp_servers.venues.default_tools_approval_mode="approve"',
+            "-c",
+            f"mcp_servers.venues.env.DB_PATH={json.dumps(str(db_path))}",
+            prompt,
+        ]
+        result = subprocess.run(cmd, cwd=empty_dir, env=env, capture_output=True, text=True)
     if result.returncode not in (0, 1):
         raise RuntimeError(f"codex exec failed for {task['id']}: {result.stderr or result.stdout}")
     parsed = {} if not result.stdout.strip() else parse_codex_jsonl_text(result.stdout)
-    calls = parsed.get("calls", [])
+    # Only our server's tools count; Codex's built-in list_mcp_resources calls are not ours.
+    calls = [call for call in parsed.get("calls", []) if call.get("server") == "venues"]
     final_text = parsed.get("final_text", "")
     return {"pass": task_passes(task, calls, final_text), "calls": len(calls), "tokens": parsed.get("tokens", 0)}
 
@@ -164,6 +175,7 @@ def write_results(tasks: list[dict[str, Any]], results: dict[str, Any], path: Pa
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--sample", type=Path, help="Parse a Codex connection file for debugging")
+    parser.add_argument("--out", type=Path, default=ROOT / "eval" / "results-before.json", help="Results file to write")
     args = parser.parse_args()
 
     if args.sample:
@@ -185,7 +197,7 @@ def main() -> int:
             task_runs.append(run_task(task, db_path))
         records[task["id"]] = task_runs
 
-    write_results(tasks, records, ROOT / "eval" / "results-before.json")
+    write_results(tasks, records, args.out)
     print(json.dumps({"status": "ok", "task_count": len(tasks), "pass_1": round(sum(1 for task in records.values() for run in task if run['pass']) / (len(tasks) * 5), 4)}, indent=2))
     return 0
 
