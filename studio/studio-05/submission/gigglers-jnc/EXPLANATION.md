@@ -10,7 +10,7 @@ File and line: studio/studio-05/submission/gigglers-jnc/server.py:209
 ## The one change between the two evaluations
 
 Change: Updated the `delete_venue` tool description to explicitly state that bulk deletion is unsupported and refused, so the agent sees the one-record-only guard as the intended behavior.
-Commit: `961e05ec2ed0e43d31aa6125eacb88f163081dda`
+Commit: `4dbd6cb01d612a133dabf3a032c1e77501b90122`
 
 ## Why
 
