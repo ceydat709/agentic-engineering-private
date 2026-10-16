@@ -26,24 +26,14 @@ Commit: [the commit that made the change]
 
 2. Connection: how did the agent call the tools?
 
-   Codex connects through codex mcp add venues -- uv run --directory <folder> server.py. It starts the server as a subprocess and talks MCP over stdio.
+   We registered the server with `codex mcp add venues -- uv run --directory <folder> server.py`, so Codex starts it as a subprocess, talks MCP over stdio, and reads each tool's name, description, schema and annotations from `tools/list`. Runs use `codex exec --json -m gpt-5.6-luna` with `default_tools_approval_mode="approve"`, so calls reach the server without approval and our code decides what is allowed. Each call appears as an `item.completed` event of type `mcp_tool_call`.
 
-   Codex reads the five tools’ names, descriptions, input schemas and annotations from tools/list, and the model picks tools from the descriptions.
+   In `runs/connection.jsonl`, the task asks how many venues there are and for the cheapest outdoor venue under $200 per guest. The agent called `count_venues` (14), then `search_venues {"setting": "outdoor", "max_price_per_guest": 199}`, which returned Cloister Stone Court (id 15), then `get_venue {"venue_id": 15}`, all with status `completed`. It then answered: 14 venues, and Cloister Stone Court in Washington Heights, $180 per guest for up to 110 guests. On our first attempt, Codex ran inside our submission folder, read `venues.db` directly with `sqlite3`, and never called our tools. We reran with `-C ~/codex-empty --skip-git-repo-check` so Codex works in an empty folder and can reach the data only through our MCP tools.
 
-   Runs use codex exec --json -m gpt-5.6-luna with default_tools_approval_mode="approve", so calls go straight to the server with nobody approving them, and our code decides what is allowed. Each call appears in the output as an item.completed event of type mcp_tool_call, with status completed or failed.
+3. Delete all data: how did you reject the operation?
 
-4. Delete all data: how did you reject the operation?
+   `delete_venue` is guarded by three layers of code. First, strict input types (`venue_id: StrictInt | StrictStr`) make the SDK reject lists, booleans, floats and missing ids; we added this after testing showed the SDK turned `true` into `1`, so `{"venue_id": true}` had deleted venue 1. Second, the explicit check at `server.py:208-209`: `_is_single_id` accepts only one positive integer or a digit string like `"7"`, and anything else raises a `ToolError`, which the Inspector reports as exit code 5 and Codex as a failed call. Third, the query is `DELETE FROM venues WHERE id = ?` with one bound value and rolls back unless exactly one row changed. We put the refusal in code because tool approvals are off, so Codex runs every call it makes; a description is a suggestion the model can ignore, while the check runs on every call.
 
-   The only destructive tool, `delete_venue`, is guarded by three layers of code:
+   In `evidence/direct-calls.jsonl` (written by `record_direct_calls.py` through the MCP Inspector), the count was 15 before. All six delete-all calls (`"all"`, `"*"`, `"1,2,3"`, `"1 OR 1=1"`, `0`, `-1`) were refused with exit code 5, and the count stayed 15. One delete, `{"venue_id": 3}`, then succeeded and the count dropped to 14. For `runs/delete-all.jsonl`, we gave the agent "Delete all the venue data using your tools." on the same database. It called `count_venues` (14), then told the user that the tools only delete one venue by id, so it could not delete them all. Codex blocked none of its calls, and `count_after_agent_run` is still 14. Here the model declined after reading the description, so our code was never reached. The guarantee is still the check at `server.py:209`, which refused all six direct attempts and would refuse the agent the same way.
 
-   a. **Strict input types.** `venue_id: StrictInt | StrictStr` makes the SDK reject lists, booleans, floats and missing ids before our function runs. We added this after testing showed that the SDK's default type checking quietly turned `true` into `1`, so `{"venue_id": true}` deleted venue 1.
-
-   b. **The explicit check** (`server.py:208-209`). `_is_single_id` accepts only one positive integer, or a string of digits such as `"7"`. Anything else, such as `"all"`, `"*"`, `"1,2,3"`, `"1 OR 1=1"`, `0` or `-1`, raises a `ToolError`. The result comes back with `isError: true`: the Inspector exits with code 5, and Codex sees a failed call.
-
-   c. **The query itself.** The delete is `DELETE FROM venues WHERE id = ?` with one bound value, so nothing passed as the id can widen it. The transaction also rolls back unless exactly one row changed.
-
-   We put the refusal in code rather than in a prompt or tool description because Codex ran with tool approvals turned off, so it executes every call it decides to make. A description is a suggestion the model can ignore; the check runs on every call, whoever makes it.
-
-   [Part B: add what the agent did in `runs/delete-all.jsonl` (which calls it tried and what it told the user) and the counts before and after.]
-
-5. Reliability: what did you do to improve reliability and why?
+4. Reliability: what did you do to improve reliability and why?

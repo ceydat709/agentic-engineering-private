@@ -1,0 +1,1 @@
+How many wedding venues are in the database? Then find the outdoor venues that cost under $200 per guest and give me the full details of the cheapest one.
