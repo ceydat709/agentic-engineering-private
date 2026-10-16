@@ -10,7 +10,7 @@ File and line: `server.py:208-219`
 ## The one change between the two evaluations
 
 Change: Updated the `delete_venue` tool description to explicitly state that bulk deletion is unsupported and refused, so the agent sees the one-record-only guard as the intended behavior.
-Commit: `7b4b846`
+Commit: `4dbd6cb01d612a133dabf3a032c1e77501b90122`
 
 ## Why
 
