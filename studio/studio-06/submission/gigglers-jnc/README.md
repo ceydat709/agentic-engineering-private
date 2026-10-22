@@ -45,4 +45,35 @@ The trace shows all six researcher `start` events before the first researcher `e
 
 ## Evaluate the reports
 
-Follow [the evaluation procedure](../../instruction/EVALUATION.md) from the course repository root.
+The wrapper follows the unchanged [course evaluation procedure](../../instruction/EVALUATION.md).
+Run from this submission folder:
+
+```bash
+# Free: clone the pinned evaluator and install its dependencies with Python 3.12.
+bash eval.sh --team gigglers-jnc --setup-only
+# Free: validate all three multi-agent traces and regenerate the evidence.
+python3.12 evidence.py --team gigglers-jnc
+# PAID: only after all six reports exist and the human approves the command.
+bash eval.sh --team gigglers-jnc
+# A failed paid evaluation must use a fresh output directory on its next attempt.
+bash eval.sh --team gigglers-jnc --output eval/race-02
+# Free: verify existing scores and regenerate comparison.csv.
+bash eval.sh --team gigglers-jnc --summarize-only
+```
+
+`eval.sh` loads the key from `~/.config/agentic/openai_key` only for a paid run,
+requires an explicit terminal confirmation, and uses `gpt-5.5` for judging and
+`gpt-5.6-luna` for cleaning. The total team budget is $25; check remaining budget
+before approving each paid command. The script verifies the pinned evaluator
+revision and refuses tracked modifications. Relative output paths are relative
+to this folder. It never overwrites an existing evaluation directory.
+
+The course helper verifies three complete scores per mode, including all four
+dimensions, before generating `comparison.csv`. Original results stay under
+`eval/race-01/{single,multi}/`. Missing scores are errors, never zero scores.
+The wrapper does not estimate charges or invent token usage: record usage from
+actual evaluator output or the provider usage records after an approved run.
+
+Current handoff: Nicole's three multi-agent reports and traces are available.
+Single-agent reports and RACE results are pending. Evidence generation and
+setup can be completed independently of the single-agent implementation.

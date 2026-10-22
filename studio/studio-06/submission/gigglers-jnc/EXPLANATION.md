@@ -28,4 +28,19 @@ All six researchers were searching at the same time in every task, and none fail
 
 ## How did the single-agent and multi-agent results compare?
 
-[Compare the three pairs of RACE scores. Link to the six reports and original score files.]
+Pending Ceyda's single-agent reports and the human-approved RACE evaluation.
+No scores have been generated or assumed in this branch.
+
+The available multi-agent reports are [99](reports/multi/99.md),
+[93](reports/multi/93.md), and [100](reports/multi/100.md).
+[Generated evidence](EVIDENCE.md) validates six overlapping researcher requests
+with successful web-search calls for each task and records their token usage.
+Both modes are intended to use `gpt-5.6-luna` and built-in `web_search`; actual
+single-agent usage and any differences must be checked once those traces arrive.
+
+After evaluation, compare each task's overall score and all four dimensions
+(comprehensiveness, insight, instruction following, readability), link the three
+single-agent reports, both original `raw_results.jsonl` and `race_result.txt`
+files, and `comparison.csv`. Report token usage from both modes' traces. RACE's
+overall score is relative to its reference, with 0.5 indicating equal weighted
+totals; it is not a percentage of correct answers.
