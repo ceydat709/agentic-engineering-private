@@ -68,7 +68,21 @@ def render(root):
         lines += ['```', '', f'Tokens: {usage["input_tokens"]:,} input; {usage["output_tokens"]:,} output. '
                   f'Total web-search calls: {trace["search_calls"]}.', '']
     lines += ['## Multi-agent totals', '', f'{total_in:,} input tokens; {total_out:,} output tokens; {total_search} web-search calls.', '',
-              'Single-agent usage and the score comparison will be added after the single-agent reports and RACE results are available.', '']
+              '']
+    single_paths = [root / 'traces' / 'single' / f'{task}.json' for task in TASKS]
+    if all(p.exists() for p in single_paths):
+        lines += ['## Single-agent usage', '', '| Task | Input tokens | Output tokens | Search calls |', '|---|---:|---:|---:|']
+        single_in = single_out = single_search = 0
+        for task, path in zip(TASKS, single_paths):
+            trace = json.loads(path.read_text())
+            usage = trace['usage']
+            single_in += usage['input_tokens']
+            single_out += usage['output_tokens']
+            single_search += trace['search_calls']
+            lines.append(f'| [{task}](traces/single/{task}.json) | {usage["input_tokens"]:,} | {usage["output_tokens"]:,} | {trace["search_calls"]} |')
+        lines += [f'| Total | {single_in:,} | {single_out:,} | {single_search} |', '']
+    else:
+        lines += ['Single-agent usage is pending the three single-agent traces.', '']
     return '\n'.join(lines)
 
 

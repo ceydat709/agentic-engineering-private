@@ -92,4 +92,12 @@ Tokens: 232,881 input; 31,327 output. Total web-search calls: 22.
 
 711,349 input tokens; 109,311 output tokens; 66 web-search calls.
 
-Single-agent usage and the score comparison will be added after the single-agent reports and RACE results are available.
+
+## Single-agent usage
+
+| Task | Input tokens | Output tokens | Search calls |
+|---|---:|---:|---:|
+| [99](traces/single/99.json) | 29,393 | 5,740 | 3 |
+| [93](traces/single/93.json) | 37,427 | 8,886 | 4 |
+| [100](traces/single/100.json) | 29,714 | 6,259 | 3 |
+| Total | 96,534 | 20,885 | 10 |

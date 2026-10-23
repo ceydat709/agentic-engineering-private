@@ -78,6 +78,6 @@ dimensions, before generating `comparison.csv`. Original results stay under
 The wrapper does not estimate charges or invent token usage: record usage from
 actual evaluator output or the provider usage records after an approved run.
 
-Current handoff: Nicole's three multi-agent reports and traces are available.
-Single-agent reports and RACE results are pending. Evidence generation and
-setup can be completed independently of the single-agent implementation.
+All six reports and their traces are available. The evidence includes per-task
+single-agent usage alongside the multi-agent overlap timelines. Evaluation results
+and the comparison are documented in EXPLANATION.md.

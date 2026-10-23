@@ -36,19 +36,61 @@ All agents share one helper, `respond()` in [common.py](common.py), so every cal
 
 ## How did the single-agent and multi-agent results compare?
 
-Pending Ceyda's single-agent reports and the human-approved RACE evaluation.
-No scores have been generated or assumed in this branch.
+We ran each mode once on each of the three unchanged task prompts. Both used `gpt-5.6-luna` and OpenAI built-in `web_search`. The pinned RACE evaluator used `gpt-5.5` for judging and `gpt-5.6-luna` for cleaning. [The evaluation receipt](eval/race-01/evaluation.json) records completion, the pinned revision, source hashes, input hashes, and commands.
 
-The available multi-agent reports are [99](reports/multi/99.md),
-[93](reports/multi/93.md), and [100](reports/multi/100.md).
-[Generated evidence](EVIDENCE.md) validates six overlapping researcher requests
-with successful web-search calls for each task and records their token usage.
-Both modes are intended to use `gpt-5.6-luna` and built-in `web_search`; actual
-single-agent usage and any differences must be checked once those traces arrive.
+### Overall scores
 
-After evaluation, compare each task's overall score and all four dimensions
-(comprehensiveness, insight, instruction following, readability), link the three
-single-agent reports, both original `raw_results.jsonl` and `race_result.txt`
-files, and `comparison.csv`. Report token usage from both modes' traces. RACE's
-overall score is relative to its reference, with 0.5 indicating equal weighted
-totals; it is not a percentage of correct answers.
+| Task | Single report / score | Multi report / score | Multi − single |
+|---|---:|---:|---:|
+| 99 | [0.520187](reports/single/99.md) | [0.528135](reports/multi/99.md) | +0.007948 |
+| 93 | [0.516275](reports/single/93.md) | [0.531698](reports/multi/93.md) | +0.015424 |
+| 100 | [0.503951](reports/single/100.md) | [0.521102](reports/multi/100.md) | +0.017151 |
+| Mean | 0.513471 | 0.526979 | +0.013508 |
+
+Multi-agent mode had the higher overall score on all three tasks. The largest gain was on AI and interpersonal relations (100), followed by video-editing software (93); the smallest was on light-based therapies (99). These scores are normalized against the reference report: 0.5 indicates equal weighted totals, not 50% factual accuracy. The mean gain was 0.013508 on this relative scale.
+
+### Four dimension scores
+
+These are the evaluator’s normalized dimension scores, rather than the underlying 0–10 criterion ratings.
+
+| Task | Dimension | Single | Multi | Multi − single |
+|---|---|---:|---:|---:|
+| 99 | comprehensiveness | 0.521001 | 0.532263 | +0.011262 |
+| 99 | insight | 0.520344 | 0.533545 | +0.013202 |
+| 99 | instruction following | 0.518260 | 0.519526 | +0.001266 |
+| 99 | readability | 0.520656 | 0.519069 | -0.001587 |
+| 93 | comprehensiveness | 0.501909 | 0.531813 | +0.029904 |
+| 93 | insight | 0.536094 | 0.538008 | +0.001914 |
+| 93 | instruction following | 0.502458 | 0.522432 | +0.019975 |
+| 93 | readability | 0.523670 | 0.530268 | +0.006599 |
+| 100 | comprehensiveness | 0.494463 | 0.515438 | +0.020975 |
+| 100 | insight | 0.498353 | 0.523333 | +0.024980 |
+| 100 | instruction following | 0.518330 | 0.522923 | +0.004593 |
+| 100 | readability | 0.521618 | 0.524117 | +0.002499 |
+
+Task 99 improved most in insight (+0.013202) and comprehensiveness (+0.011262), while readability decreased slightly (−0.001587). Task 93 improved most in comprehensiveness (+0.029904) and instruction following (+0.019975). Task 100 improved most in insight (+0.024980) and comprehensiveness (+0.020975). Thus, the gains were mainly in coverage and analysis; additional agents did not uniformly improve readability.
+
+Reading the reports provides context, but the native score outputs do not contain judge rationales, so these observations are not proven causes of the scores. For example, the [multi-agent skin report](reports/multi/99.md) separates device categories, durability, and combination-treatment limitations in more detail, while the [single-agent report](reports/single/99.md) presents a shorter overview. The [multi-agent AI report](reports/multi/100.md) explicitly separates short-term experimental findings, longitudinal associations, and limits on causal inference. The [single-agent AI report](reports/single/100.md) also discusses bidirectionality, so the difference is in elaboration rather than whether the concern is present. Both software reports discuss uncertainty in market definitions and cover the major named products.
+
+### Research usage and experimental limits
+
+All counts below come from the committed [single-agent traces](traces/single/) and [multi-agent traces](traces/multi/), also summarized in [EVIDENCE.md](EVIDENCE.md).
+
+| Task | Single input / output tokens | Multi input / output tokens | Single / multi search calls |
+|---|---:|---:|---:|
+| 99 | 29,393 / 5,740 | 209,062 / 33,114 | 3 / 19 |
+| 93 | 37,427 / 8,886 | 269,406 / 44,870 | 4 / 25 |
+| 100 | 29,714 / 6,259 | 232,881 / 31,327 | 3 / 22 |
+| Total | 96,534 / 20,885 | 711,349 / 109,311 | 10 / 66 |
+
+Multi-agent research used 820,660 total tokens versus 117,419, approximately 6.99 times as many, and 6.6 times as many search calls. This is a token comparison, not a dollar-cost estimate. Each multi-agent run used eight model requests (planner, six researchers, writer), versus one request in single-agent mode. The six researcher requests overlapped in every task; the traces do not establish the exact timing of individual search executions.
+
+The model, search tool, and original prompts were held fixed, but the modes had different system instructions, numbers of calls, gathered sources, token usage, and report lengths. They were not matched on research budget, so the score difference cannot be attributed solely to parallelism. With only one run per topic and AI-based judging, these results do not establish statistical significance or general superiority. For this run, the modest score improvement came with substantially more research usage.
+
+RACE completed successfully in `race-01` with all three expected IDs and all five score fields present in each mode. The unmodified evaluator does not persist API token usage, so exact RACE token counts and charges must be checked in the class project usage records; they are not estimated here. Only the confirmed class key was loaded for the approved evaluation command.
+
+### Original evaluation artifacts
+
+- Single-agent: [original scores](eval/race-01/single/raw_results.jsonl), [native summary](eval/race-01/single/race_result.txt), [evaluator log](eval/race-01/single/evaluator.log).
+- Multi-agent: [original scores](eval/race-01/multi/raw_results.jsonl), [native summary](eval/race-01/multi/race_result.txt), [evaluator log](eval/race-01/multi/evaluator.log).
+- [Comparison CSV](eval/race-01/comparison.csv), [completion receipt](eval/race-01/evaluation.json), [packaged inputs](eval/race-01/input/), [cleaned reports](eval/race-01/cleaned/), and [exact evaluation queries](eval/race-01/queries.jsonl).
