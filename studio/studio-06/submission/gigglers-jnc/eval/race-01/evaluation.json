@@ -1,0 +1,54 @@
+{
+  "benchmark_revision": "f2735b5c3636759c22f9e936c0232de8bf545b67",
+  "source_sha256": {
+    "deepresearch_bench_race.py": "644586de4037920e71027152e1674248bca125fbc88664a5bebd1d7f6953ad7a",
+    "utils/api.py": "1043bacd06c8abfb5cccae6fafc5541d06a4d394e530a28a71869c45b945b227",
+    "utils/clean_article.py": "a04c72a1c3be18eae33eee3f4cdccb319c14634531b39f6c667d9a9c0b1ac9cf",
+    "utils/score_calculator.py": "faca06831b10f456098e63a523fe4055a48b7715e651f4b5624bc9f62c28399d",
+    "prompt/score_prompt_en.py": "7a63dac448e3ade2b577bcca5e455b46849930c1c2c0c664b287abdfa9b1b813",
+    "data/criteria_data/criteria.jsonl": "4dbd2451bc487647b3588193e52b00be1fbe5540174da3b3707db57197697edb",
+    "data/test_data/cleaned_data/reference.jsonl": "0d7887990f4c1c20aee2ffdd46b58543767efbf7bb8faf35799954ac4adbc802"
+  },
+  "tasks": [
+    99,
+    93,
+    100
+  ],
+  "judge_model": "gpt-5.5",
+  "cleaner_model": "gpt-5.6-luna",
+  "input_sha256": {
+    "single": "ad408a3432549c16ae0a7b3c49752d58023fdbd2b2498c7cf48351046eb4a219",
+    "multi": "cc559a013e96496b002c9551de86887082e9ab114a99942ad22ec814b935538b"
+  },
+  "commands": [
+    [
+      "/Users/jennacai/Documents/agentic-engineering-s06-jenna/studio/studio-06/submission/gigglers-jnc/work/evaluator-venv/bin/python",
+      "/Users/jennacai/Documents/agentic-engineering-s06-jenna/studio/studio-06/submission/gigglers-jnc/work/deep-research-bench/deepresearch_bench_race.py",
+      "single",
+      "--only_en",
+      "--query_file",
+      "/Users/jennacai/Documents/agentic-engineering-s06-jenna/studio/studio-06/submission/gigglers-jnc/eval/race-01/queries.jsonl",
+      "--raw_data_dir",
+      "/Users/jennacai/Documents/agentic-engineering-s06-jenna/studio/studio-06/submission/gigglers-jnc/eval/race-01/input",
+      "--cleaned_data_dir",
+      "/Users/jennacai/Documents/agentic-engineering-s06-jenna/studio/studio-06/submission/gigglers-jnc/eval/race-01/cleaned",
+      "--output_dir",
+      "/Users/jennacai/Documents/agentic-engineering-s06-jenna/studio/studio-06/submission/gigglers-jnc/eval/race-01/single"
+    ],
+    [
+      "/Users/jennacai/Documents/agentic-engineering-s06-jenna/studio/studio-06/submission/gigglers-jnc/work/evaluator-venv/bin/python",
+      "/Users/jennacai/Documents/agentic-engineering-s06-jenna/studio/studio-06/submission/gigglers-jnc/work/deep-research-bench/deepresearch_bench_race.py",
+      "multi",
+      "--only_en",
+      "--query_file",
+      "/Users/jennacai/Documents/agentic-engineering-s06-jenna/studio/studio-06/submission/gigglers-jnc/eval/race-01/queries.jsonl",
+      "--raw_data_dir",
+      "/Users/jennacai/Documents/agentic-engineering-s06-jenna/studio/studio-06/submission/gigglers-jnc/eval/race-01/input",
+      "--cleaned_data_dir",
+      "/Users/jennacai/Documents/agentic-engineering-s06-jenna/studio/studio-06/submission/gigglers-jnc/eval/race-01/cleaned",
+      "--output_dir",
+      "/Users/jennacai/Documents/agentic-engineering-s06-jenna/studio/studio-06/submission/gigglers-jnc/eval/race-01/multi"
+    ]
+  ],
+  "status": "complete"
+}
