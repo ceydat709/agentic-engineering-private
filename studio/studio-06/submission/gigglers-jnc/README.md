@@ -27,7 +27,11 @@ Both modes use the same model, `gpt-5.6-luna`, and the same search tool, OpenAI'
 
 ## Run the single-agent version
 
-[Setup and command. Name the model and search tools.]
+```bash
+.venv/bin/python run.py --mode single --task all    # or --task 99 | 93 | 100
+```
+
+[single_agent.py](single_agent.py) runs **one agent** (`single`) with the same model, `gpt-5.6-luna`, and the same search tool, OpenAI's built-in `web_search`. It gets the task prompt unchanged, searches as many times as it needs within one Responses API call, and writes the full cited markdown report itself, with no planner, sub-agents, or delegation. Its trace has one `start` and one `end` event, plus token usage and search count.
 
 ## Run the multi-agent version
 

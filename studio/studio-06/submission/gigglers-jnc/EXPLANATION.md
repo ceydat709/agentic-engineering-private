@@ -24,7 +24,15 @@ All six researchers were searching at the same time in every task, and none fail
 
 ## Why did you choose these agent roles and this architecture?
 
-[Explain your choices.]
+**Planner -> 6 parallel researchers -> writer.** A single agent researching a broad prompt tends to go deep on the first few angles it finds and run out of attention for the rest. We split the work so that each role does one thing:
+
+- **Planner** (no tools, structured JSON output). Deciding *what* to research is a reasoning step, not a search step, so it has no tools. A strict JSON schema forces exactly 6 sub-questions, which [multi_agent.py](multi_agent.py) can parse reliably. Its prompt asks for non-overlapping sub-questions that together cover background, current state and key players, recent evidence, comparisons, risks, and outlook. This is the coverage RACE's comprehensiveness dimension rewards.
+- **6 researchers** (each its own Responses API call with `web_search`). Each researcher gets the overall task plus one sub-question, so its searches stay focused while it still knows the context. They run concurrently with `asyncio.gather`, so the research phase takes about as long as the slowest researcher instead of the sum of all six (37–90 s in our traces). Six is above the studio's minimum of five and matches the six coverage areas the planner targets. Each researcher returns bullet-point facts with source URLs rather than prose, so the writer gets dense, citable material. A failed researcher is logged and skipped, so one failure doesn't end the run.
+- **Writer** (no tools). Synthesis is separate from searching, so the writer sees all six sets of findings at once and can compare across them, build tables, and cite the URLs the researchers collected. It has no search tool, which keeps it grounded in the gathered evidence rather than starting new research.
+
+All agents share one helper, `respond()` in [common.py](common.py), so every call is logged the same way (start/end times, tokens, searches). That is what makes the parallel timeline in the traces trustworthy.
+
+**Single-agent baseline.** [single_agent.py](single_agent.py) uses the **same model (`gpt-5.6-luna`), the same `web_search` tool, the same `respond()` helper, and the unchanged task prompt**. Its instructions ask for the same coverage areas and the same report format as the planner and writer prompts. The only difference is the architecture: one agent plans, searches, and writes within a single call, with no delegation. Holding the model, tool, and output format fixed means that any RACE difference between the modes comes from decomposition and parallel research, not from a stronger model or a better search engine.
 
 ## How did the single-agent and multi-agent results compare?
 
