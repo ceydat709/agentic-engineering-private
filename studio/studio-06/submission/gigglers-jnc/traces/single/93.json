@@ -1,0 +1,28 @@
+{
+  "task_id": "93",
+  "mode": "single",
+  "model": "gpt-5.6-luna",
+  "started_at": "2026-10-23T02:24:06+00:00",
+  "events": [
+    {
+      "agent": "single",
+      "role": "single",
+      "event": "start",
+      "t": 0.0
+    },
+    {
+      "agent": "single",
+      "role": "single",
+      "event": "end",
+      "t": 83.02,
+      "searches": 4,
+      "input_tokens": 37427,
+      "output_tokens": 8886
+    }
+  ],
+  "usage": {
+    "input_tokens": 37427,
+    "output_tokens": 8886
+  },
+  "search_calls": 4
+}
