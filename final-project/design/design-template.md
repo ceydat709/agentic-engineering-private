@@ -1,6 +1,7 @@
 # Design Doc: Rumor Mill
 
-Team: Nicole Pi, Jenna Cai, Ceyda Topcu (`gigglers-jnc`). Status: proposed, not yet implemented. Requirements: [spec.md](spec.md).
+Team: Nicole Pi, Jenna Cai, Ceyda Topcu (`gigglers-jnc`). 
+Requirements: [spec.md](spec.md).
 
 ## Context and scope
 
