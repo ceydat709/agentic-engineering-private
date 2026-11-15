@@ -1,0 +1,40 @@
+{
+    "id": "56f355b3-dd10-4872-8ba2-18cd3fd79d63",
+    "started_at": "2026-11-14T22:47:20.561398",
+    "updated_at": "2026-11-14T22:50:10.227884",
+    "finished_at": "2026-11-14T22:50:10.227884",
+    "n_total_trials": 2,
+    "stats": {
+        "n_completed_trials": 2,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "studio-06-gigglers-jnc__gpt-5.6-luna__tasks-sample": {
+                "n_trials": 2,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 1.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "q01__kY9Pp7v",
+                            "q02__3d4nE4m"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 555824,
+        "n_cache_tokens": null,
+        "n_output_tokens": 39191,
+        "cost_usd": null
+    }
+}

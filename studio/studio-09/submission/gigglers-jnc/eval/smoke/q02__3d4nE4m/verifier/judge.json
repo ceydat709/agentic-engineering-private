@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "model": "gpt-5.5-2026-04-23",
+  "prompt_hash": "6dba98d03e8dcb3ea41ba643aa7cd10e831a92146c26a6db19b991823108d976",
+  "rubric_sha256": "bffaa87ee18d8278e02c4c642c73a7520a770e0bb0975711a46ed1a7bfa12fa1",
+  "question_id": "q02",
+  "settings": {
+    "reasoning_effort": "none",
+    "temperature": 0
+  },
+  "usage": {
+    "input_tokens": 2479,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 225,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 2704
+  },
+  "response_id": "resp_0c767bcf2777beff016af92beb104c87d19fa8220fe6d02902",
+  "pass": true,
+  "scores": {
+    "factual_accuracy": 0.9,
+    "citation_accuracy": 0.75,
+    "completeness": 0.95,
+    "source_quality": 0.75,
+    "tool_efficiency": 0.5
+  },
+  "reason": "The answer satisfies the pass rule: it names exactly Gemini Spark, Grok Bot, and Meta Muse as the first three, and the dates given (May 19, August 11, September 8, 2026) match the reference answer within the required 7-day tolerance. It also correctly does not name OpenAI dots or Claude Duet as among the first three. Completeness is high because it addresses the ordering and later products. Source quality and citation accuracy are somewhat limited: several cited URLs differ from the provided reference sources, including a different Google URL and Anthropic URLs, and no source excerpts or tool trace are supplied, so I cannot verify that the cited pages actually support the detailed claims; a URL alone is not evidence. With no tool trace, tool efficiency is set to 0.5 as instructed.",
+  "unscored": [
+    "tool_efficiency"
+  ],
+  "wall_time_seconds": 3.71
+}
