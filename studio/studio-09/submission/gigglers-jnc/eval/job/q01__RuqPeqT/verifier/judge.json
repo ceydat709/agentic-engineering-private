@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "model": "gpt-5.5-2026-04-23",
+  "prompt_hash": "686e043b932b1dc426f63439b781a081b67f6395bb99719962373a6db845c477",
+  "rubric_sha256": "bffaa87ee18d8278e02c4c642c73a7520a770e0bb0975711a46ed1a7bfa12fa1",
+  "question_id": "q01",
+  "settings": {
+    "reasoning_effort": "none",
+    "temperature": 0
+  },
+  "usage": {
+    "input_tokens": 975,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 186,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1161
+  },
+  "response_id": "resp_09ceff8f299ad935016af97dcec89887d296997da31fba1f9d",
+  "pass": true,
+  "scores": {
+    "factual_accuracy": 1,
+    "citation_accuracy": 0.7,
+    "completeness": 1,
+    "source_quality": 0.8,
+    "tool_efficiency": 0.5
+  },
+  "reason": "The answer satisfies the pass rule: it names Francis Halzen as the 2026 Nobel Prize in Physics laureate and names no other person as a 2026 physics laureate. It also matches the reference answer\u2019s key details about the announcement date and citation, though those were not required. Evidence limits: no tool trace or source excerpts were supplied, so I cannot verify the cited KVA, Nobel summary, or APS pages live; the reference source URL supports the expected answer but a URL alone is not source content. Citation accuracy is therefore only partially assessable, and tool efficiency is set to 0.5 as required when no trace is supplied.",
+  "unscored": [
+    "tool_efficiency"
+  ],
+  "wall_time_seconds": 3.234
+}

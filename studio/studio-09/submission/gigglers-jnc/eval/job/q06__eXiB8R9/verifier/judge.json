@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "model": "gpt-5.5-2026-04-23",
+  "prompt_hash": "35dc5fb8d49f573892449b745919aad51387f342c249a8b77d17f753fcc1e126",
+  "rubric_sha256": "bffaa87ee18d8278e02c4c642c73a7520a770e0bb0975711a46ed1a7bfa12fa1",
+  "question_id": "q06",
+  "settings": {
+    "reasoning_effort": "none",
+    "temperature": 0
+  },
+  "usage": {
+    "input_tokens": 1507,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 221,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1728
+  },
+  "response_id": "resp_03440dd44928dac5016af97d38c3fc87d2911b6bb98a93a9f2",
+  "pass": true,
+  "scores": {
+    "factual_accuracy": 1,
+    "citation_accuracy": 0.9,
+    "completeness": 1,
+    "source_quality": 0.9,
+    "tool_efficiency": 0.5
+  },
+  "reason": "The answer satisfies the pass rule: it names exactly Lisa D. Cook and Beth M. Hammack as the dissenters from the October 28, 2026 FOMC decision and names no other dissenters. It also matches the reference answer on their preference for a 25-basis-point increase and the 10\u20132 vote, though those details were not required. The cited primary Federal Reserve statement URL matches the reference source, but no source excerpts or tool trace were supplied, so I cannot independently verify the live contents of the cited pages here; citation accuracy is therefore based on consistency with the provided reference rather than live checking. The answer includes some extra context and secondary citations, but it relies primarily on the official Federal Reserve source. With no tool trace supplied, tool efficiency is set to 0.5 as instructed.",
+  "unscored": [
+    "tool_efficiency"
+  ],
+  "wall_time_seconds": 3.528
+}

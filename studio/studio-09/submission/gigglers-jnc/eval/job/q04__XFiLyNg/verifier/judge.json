@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "model": "gpt-5.5-2026-04-23",
+  "prompt_hash": "4cbfc1b7c88d99393267be2873de13c6f0a42f72725e9d21aae781b7aa491368",
+  "rubric_sha256": "bffaa87ee18d8278e02c4c642c73a7520a770e0bb0975711a46ed1a7bfa12fa1",
+  "question_id": "q04",
+  "settings": {
+    "reasoning_effort": "none",
+    "temperature": 0
+  },
+  "usage": {
+    "input_tokens": 1220,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 244,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1464
+  },
+  "response_id": "resp_0921d810e5ae1b24016af97b13a12087d29c6f01736654217c",
+  "pass": true,
+  "scores": {
+    "factual_accuracy": 1.0,
+    "citation_accuracy": 0.6,
+    "completeness": 1.0,
+    "source_quality": 0.8,
+    "tool_efficiency": 0.5
+  },
+  "reason": "The answer passes because it clearly gives the required U.S. local splashdown date as April 10, 2026, and even includes the matching time and timezone details from the reference answer. It does not make April 11 the main date, only mentions it as UTC, which is allowed by the pass rule. Factual accuracy is high relative to the provided reference answer. Citation accuracy is only moderate because no source excerpts or tool trace are supplied, and the cited URLs cannot be opened here; the reference source URL differs from the answer\u2019s main cited NASA pages, so the citations cannot be verified from evidence in this call. Completeness is high because the requested date in U.S. local time is directly answered. Source quality appears good because the answer cites NASA and other reputable sources, but without excerpts this is partly unverified. No tool trace was supplied, so tool efficiency is set to 0.5 per instruction.",
+  "unscored": [
+    "tool_efficiency"
+  ],
+  "wall_time_seconds": 4.006
+}

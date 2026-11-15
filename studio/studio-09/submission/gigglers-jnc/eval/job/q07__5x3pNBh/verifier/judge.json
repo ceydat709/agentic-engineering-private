@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "model": "gpt-5.5-2026-04-23",
+  "prompt_hash": "ef53f84af05c1226f0d34e0e2e6a8496858e579d42d5d0b7ebb49de5a4a4fff7",
+  "rubric_sha256": "bffaa87ee18d8278e02c4c642c73a7520a770e0bb0975711a46ed1a7bfa12fa1",
+  "question_id": "q07",
+  "settings": {
+    "reasoning_effort": "none",
+    "temperature": 0
+  },
+  "usage": {
+    "input_tokens": 1100,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 242,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1342
+  },
+  "response_id": "resp_045629466e2dcecf016af97e625e1c87d2b0c6a4951ff7e34d",
+  "pass": true,
+  "scores": {
+    "factual_accuracy": 1,
+    "citation_accuracy": 0.7,
+    "completeness": 1,
+    "source_quality": 0.8,
+    "tool_efficiency": 0.5
+  },
+  "reason": "The answer satisfies the pass rule because it explicitly names Ferran Torres as the scorer of the only/winning goal and does not name any other scorer; it also matches the reference answer on minute, score, opponent, and venue context where given. Factual accuracy is high relative to the provided reference. Citation accuracy is only partially assessable: the answer cites FIFA and other outlets, and one cited FIFA championship-announcement URL is close to the provided reference source, but no source excerpts or tool trace are supplied, and URLs alone do not prove the cited claims; additionally the cited inside.fifa.com path differs from the reference URL path. Completeness is full for the requested question. Source quality appears good because it relies on FIFA as a primary source plus reputable secondary sources, though the secondary citations cannot be verified here. No tool trace was supplied, so tool efficiency is set to 0.5 per instruction and is effectively unscored.",
+  "unscored": [
+    "tool_efficiency"
+  ],
+  "wall_time_seconds": 4.491
+}

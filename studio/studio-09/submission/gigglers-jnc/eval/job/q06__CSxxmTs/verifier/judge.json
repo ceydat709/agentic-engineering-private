@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "model": "gpt-5.5-2026-04-23",
+  "prompt_hash": "54e5d401cbc51305fba875e097eef22c784bd60cf4a607e9abb8093f50c213cc",
+  "rubric_sha256": "bffaa87ee18d8278e02c4c642c73a7520a770e0bb0975711a46ed1a7bfa12fa1",
+  "question_id": "q06",
+  "settings": {
+    "reasoning_effort": "none",
+    "temperature": 0
+  },
+  "usage": {
+    "input_tokens": 908,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 195,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1103
+  },
+  "response_id": "resp_000acb23c54e670e016af97b3ed39087d2bf583d9e622b2a13",
+  "pass": true,
+  "scores": {
+    "factual_accuracy": 1,
+    "citation_accuracy": 0.9,
+    "completeness": 1,
+    "source_quality": 0.9,
+    "tool_efficiency": 0.5
+  },
+  "reason": "The answer satisfies the pass rule: it names exactly Lisa D. Cook and Beth M. Hammack as the dissenters and names no other dissenters. It also matches the reference answer on their preference to raise the target range by 1/4 percentage point and the 10\u20132 vote, though those details were not required. The Federal Reserve URL cited is the same as the reference source, but no source excerpts or tool trace are supplied, so citation accuracy and source quality are judged mainly by consistency with the provided reference rather than independent verification; the AP and Axios citations cannot be checked here and are unnecessary. With no tool trace supplied, tool efficiency is set to 0.5 per instruction.",
+  "unscored": [
+    "tool_efficiency"
+  ],
+  "wall_time_seconds": 3.041
+}

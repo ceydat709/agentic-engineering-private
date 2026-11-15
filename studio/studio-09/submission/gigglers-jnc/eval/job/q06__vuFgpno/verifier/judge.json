@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "model": "gpt-5.5-2026-04-23",
+  "prompt_hash": "58ae476480aa5e824ad7895f8a8862a19d4f045b183a54f5f37799c3faaa71db",
+  "rubric_sha256": "bffaa87ee18d8278e02c4c642c73a7520a770e0bb0975711a46ed1a7bfa12fa1",
+  "question_id": "q06",
+  "settings": {
+    "reasoning_effort": "none",
+    "temperature": 0
+  },
+  "usage": {
+    "input_tokens": 1058,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 195,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1253
+  },
+  "response_id": "resp_0867f0203be4e059016af97e5888c487d2902fc27c0e0f9b0d",
+  "pass": true,
+  "scores": {
+    "factual_accuracy": 1,
+    "citation_accuracy": 0.9,
+    "completeness": 1,
+    "source_quality": 1,
+    "tool_efficiency": 0.5
+  },
+  "reason": "The answer satisfies the pass rule: it names exactly Lisa D. Cook and Beth M. Hammack as the dissenters and names no other dissenters. It also includes the stated preference and vote count consistent with the reference answer, though those details were not required. The cited Federal Reserve FOMC statement URL matches the reference source and is a high-quality primary source; however, in this verification call I cannot open URLs and no source excerpts or tool trace were supplied, so citation accuracy is judged against the provided reference metadata rather than independently verified page contents. The implementation note citation is ancillary and not needed for the requested answer. With no tool trace supplied, tool efficiency is set to 0.5 per instruction.",
+  "unscored": [
+    "tool_efficiency"
+  ],
+  "wall_time_seconds": 3.266
+}

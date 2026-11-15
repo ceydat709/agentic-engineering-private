@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "model": "gpt-5.5-2026-04-23",
+  "prompt_hash": "5fade319261d4c0f5b4a8a18ccb29e7d7e6cde1a53d204f7c711dbac62feb291",
+  "rubric_sha256": "bffaa87ee18d8278e02c4c642c73a7520a770e0bb0975711a46ed1a7bfa12fa1",
+  "question_id": "q04",
+  "settings": {
+    "reasoning_effort": "none",
+    "temperature": 0
+  },
+  "usage": {
+    "input_tokens": 937,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 222,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1159
+  },
+  "response_id": "resp_0cd4de0e1bec325c016af97f2142b087d28bc42bd0892641e2",
+  "pass": true,
+  "scores": {
+    "factual_accuracy": 1,
+    "citation_accuracy": 0.7,
+    "completeness": 1,
+    "source_quality": 0.8,
+    "tool_efficiency": 0.5
+  },
+  "reason": "The answer passes because it gives the required U.S. local splashdown date, April 10, 2026, and even includes the matching local time and location consistent with the reference answer. It does not incorrectly use the launch date or another main date, and its mention that UTC would be April 11 is explicitly labeled as UTC, which is allowed by the pass rule. Factual accuracy and completeness are high relative to the provided reference. Citation accuracy and source quality are somewhat limited because the cited URLs differ from the supplied reference source, and no source excerpts or live page access are available here to verify that those cited pages support the claims; however, the cited NASA/Navy sources are plausibly high quality. No tool trace was supplied, so tool efficiency is set to 0.5 per instruction and is effectively unscored.",
+  "unscored": [
+    "tool_efficiency"
+  ],
+  "wall_time_seconds": 3.368
+}

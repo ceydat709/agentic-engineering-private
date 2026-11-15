@@ -184,3 +184,45 @@ judge requested `gpt-5.5`, API response model `gpt-5.5-2026-04-23`):
 
 The job configurations store `${OPENAI_API_KEY}` references, not key values.
 Raw `jobs/` stay local and ignored.
+
+## Part 3: final evaluation
+
+Inputs were frozen before the run: `questions.jsonl` SHA-256 `f5616c91…dc9c`
+(unchanged); every `tasks/qNN/tests/answer.json` equals its row; `agent.py`,
+`system/`, the task template, judge and rubric (`bffaa87e…`) are byte-identical
+to Part 2 and the course kit. `tasks/` was regenerated into a fresh,
+Git-ignored folder on this checkout with the Part 2 command. The human approved
+agent `gpt-5.6-luna` and judge `gpt-5.5` before the paid run.
+
+Final run (2026-11-15, Harbor 0.25.0, Docker Engine 29.9.3, Compose v5.7.0,
+macOS arm64), executed once:
+
+```bash
+MODEL=gpt-5.6-luna
+harbor run -p tasks -a agent:TeamAgent -m "$MODEL" \
+  -e docker -k 5 -n 2 -r 0 -o jobs --job-name studio06-eval \
+  --agent-env 'OPENAI_API_KEY=${OPENAI_API_KEY}' \
+  --verifier-env 'OPENAI_API_KEY=${OPENAI_API_KEY}'
+python metrics.py jobs/studio06-eval --questions questions.jsonl \
+  --output eval/results.json --team gigglers-jnc
+```
+
+- Job `studio06-eval`, ID `4ac8dd29-d6ad-43db-93ed-c05a5581d595`, about 22 minutes.
+- 50 trials (5 per question, q01–q10): 50 completed, 0 errored, 0 retries.
+- Every `judge.json`: `status: ok`, five scores in [0, 1], a reason, rubric
+  hash `bffaa87e…`, verdict equal to `reward.txt`.
+- **pass_1 = 1.0 (50/50), pass_5 = 1.0 (10/10)**, rechecked by hand from the
+  50 rewards. Harbor mean reward 1.0; Harbor pass@2/4/5 = 1.0 (kept separately).
+
+Evidence:
+
+- `eval/results.json`: metrics, setup (team, agent, model, judge, job ID,
+  configuration/questions/rubric hashes), and every run.
+- `eval/job/`: the job's `result.json` and `config.json`, plus each of the 50
+  trials' `result.json` and `verifier/` (`reward.txt`, `judge.json`,
+  `test-stdout.txt`), copied with the kit's commands. Answers, agent logs and
+  `artifacts/` stay in the ignored local `jobs/`.
+- `eval/hand-labels.jsonl`: human labels beside the judge's verdicts.
+
+`eval/smoke/` remains course-sample setup evidence only and is not part of
+these metrics.

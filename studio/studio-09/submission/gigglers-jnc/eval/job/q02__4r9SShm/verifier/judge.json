@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "model": "gpt-5.5-2026-04-23",
+  "prompt_hash": "9441a75b254b38f7337b27a83732be84df19e342247785576a52e1044285102c",
+  "rubric_sha256": "bffaa87ee18d8278e02c4c642c73a7520a770e0bb0975711a46ed1a7bfa12fa1",
+  "question_id": "q02",
+  "settings": {
+    "reasoning_effort": "none",
+    "temperature": 0
+  },
+  "usage": {
+    "input_tokens": 946,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 183,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1129
+  },
+  "response_id": "resp_06952ce5f1d2387a016af97ada2e6887d287746bd5b917e11f",
+  "pass": true,
+  "scores": {
+    "factual_accuracy": 1,
+    "citation_accuracy": 0.8,
+    "completeness": 1,
+    "source_quality": 0.9,
+    "tool_efficiency": 0.5
+  },
+  "reason": "The answer directly satisfies the pass rule by naming M. John Harrison as the Booker Prize 2026 winner and identifying the novel as The End of Everything, matching the reference answer. It does not confuse this with the International Booker Prize or name another author. The cited official Booker press-release URL matches the reference source, but no source excerpts or tool trace are supplied, so citation accuracy and source quality cannot be fully verified beyond the URLs provided; the AP and other Booker URLs are not evidenced by excerpts. Completeness is high because it answers both requested elements. With no tool trace supplied, tool efficiency is set to 0.5 as required.",
+  "unscored": [
+    "tool_efficiency"
+  ],
+  "wall_time_seconds": 3.521
+}
