@@ -1,0 +1,129 @@
+{
+    "id": "dcdb831b-9e46-48a6-a8c9-8567d4f11e1a",
+    "task_name": "q02",
+    "trial_name": "q02__3d4nE4m",
+    "trial_uri": "file:///Users/jennacai/Documents/agentic-engineering-private/studio/studio-09/submission/gigglers-jnc/jobs/adapter-smoke-v2/q02__3d4nE4m",
+    "task_id": {
+        "path": "tasks-sample/q02"
+    },
+    "source": "tasks-sample",
+    "task_checksum": "ff8c587abff0f94fe2deca1c9d6e7f18177c92db083029a0d62ae783e5c14dfb",
+    "config": {
+        "task": {
+            "path": "tasks-sample/q02",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "tasks-sample"
+        },
+        "trial_name": "q02__3d4nE4m",
+        "trials_dir": "jobs/adapter-smoke-v2",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "agent:TeamAgent",
+            "import_path": null,
+            "model_name": "gpt-5.6-luna",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "env": {
+                "OPENAI_API_KEY": "${OPENAI_API_KEY}"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "env": {
+                "OPENAI_API_KEY": "${OPENAI_API_KEY}"
+            },
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "56f355b3-dd10-4872-8ba2-18cd3fd79d63",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "studio-06-gigglers-jnc",
+        "version": "unknown",
+        "model_info": {
+            "name": "gpt-5.6-luna",
+            "provider": "openai"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 249295,
+        "n_cache_tokens": null,
+        "n_output_tokens": 17038,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-11-15T03:48:56.338085Z",
+    "finished_at": "2026-11-15T03:50:10.220082Z",
+    "environment_setup": {
+        "started_at": "2026-11-15T03:48:56.343098Z",
+        "finished_at": "2026-11-15T03:49:03.298614Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-15T03:49:03.298835Z",
+        "finished_at": "2026-11-15T03:49:03.972181Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-15T03:49:03.973265Z",
+        "finished_at": "2026-11-15T03:50:01.239818Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-15T03:50:02.182569Z",
+        "finished_at": "2026-11-15T03:50:06.766075Z"
+    },
+    "step_results": null
+}

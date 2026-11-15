@@ -1,0 +1,141 @@
+# Studio 09 — gigglers-jnc
+
+This adapter runs our Studio 06 planner → six parallel OpenAI web-search
+researchers → writer in Harbor 0.25.0. It uses OpenAI only; no Tavily key is needed.
+
+## Source and changes
+
+Runtime source was copied from Studio 06 at repository commit
+`02443d8d806cbda9f0f97009957bb49cd34fef5e`.
+`system/multi_agent.py` is unchanged. `system/common.py` reads `STUDIO09_MODEL` instead of hardcoding the model
+and removes the unused fixed-task loader, whose repository-depth assumption
+fails when imported from `/installed-agent/`. The new `system/run.py`
+accepts arbitrary Harbor questions rather than Studio 06's fixed task IDs.
+All eight calls (planner, six researchers, writer) use the model passed by `-m`.
+No answer keys or course task datasets are needed by the system.
+
+`agent.py` extends `BaseInstalledAgent`, uploads exactly four allowlisted runtime
+files to `/installed-agent/`, installs their requirements, and invokes the CLI.
+It writes `/app/answer.md` and `/app/usage.json` and reports token counts to Harbor.
+The original writer prompt produces inline URLs and a final References list.
+We do not generate the optional tool trace: the Studio 06 trace lacks tool
+inputs and result excerpts. The fixed judge consequently marks tool efficiency
+unscored with its default 0.5. The judge, prompt, rubric, and task template are
+unmodified copies of the course kit.
+
+## Setup
+
+Run from this submission folder. Python 3.12, Docker with Docker Compose,
+and a running Docker daemon are required for real trials.
+
+```bash
+cd /Users/jennacai/Documents/agentic-engineering-private/studio/studio-09/submission/gigglers-jnc
+export TEAM=gigglers-jnc
+uv venv --python 3.12
+source .venv/bin/activate
+uv pip install harbor==0.25.0 -r requirements.txt
+export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
+harbor --version
+docker compose version
+docker info
+```
+
+On this machine the ignored `.venv` already contains Harbor 0.25.0 and Python
+3.12.2. Use it without recreating it: `source .venv/bin/activate`.
+
+Obtain human approval for the agent model before paid execution. The original
+Studio 06 model is `gpt-5.6-luna`; the fixed course judge is `gpt-5.5`.
+Load a fresh class key privately in Bash; never paste a key into source or Git:
+
+```bash
+read -rsp 'OpenAI API key: ' OPENAI_API_KEY; printf '\n'
+export OPENAI_API_KEY
+```
+
+## Offline validation
+
+```bash
+LITELLM_LOCAL_MODEL_COST_MAP=True python -m unittest discover -s tests -v
+python system/run.py --help
+```
+
+The four tests check sandbox-depth imports, the upload allowlist and shell quoting, all eight workflow
+calls with six search-enabled researchers and shared model selection, output and
+usage files, and empty-answer failure. They use fake API responses and do not
+constitute a Harbor/Docker trial or grading evidence.
+
+## Setup-only smoke trial
+
+After Docker setup and model approval, generate separate sample tasks. Course
+samples are not submission questions and must not enter final evaluation evidence.
+The generator requires a fresh output directory on each invocation.
+
+```bash
+# tasks-sample was already generated locally; run this only on a fresh checkout.
+python make_tasks.py questions.example.jsonl --output tasks-sample --team "$TEAM"
+export MODEL=gpt-5.6-luna
+harbor run -p tasks-sample -a agent:TeamAgent -m "$MODEL" \
+  -e docker -k 1 -n 1 -r 0 -o jobs --job-name adapter-smoke-v2 \
+  --agent-env 'OPENAI_API_KEY=${OPENAI_API_KEY}' \
+  --verifier-env 'OPENAI_API_KEY=${OPENAI_API_KEY}'
+```
+
+This runs one attempt for each of the two sample questions. Choose a new job
+name on reruns. Inspect each trial's `result.json`, `verifier/judge.json`,
+`verifier/reward.txt`, and `artifacts/app/answer.md`.
+A completed incorrect answer is an evaluation failure; an exception or missing
+judge reward is an execution error and must be diagnosed.
+
+## Final evaluation (Person C, after Person B finishes questions/checks)
+
+Person B writes exactly q01–q10 to `questions.jsonl` and generates `tasks/`.
+Freeze questions, tasks, runtime source, and models before the final job.
+
+```bash
+python make_tasks.py questions.jsonl --output tasks --team "$TEAM"
+harbor run -p tasks -a agent:TeamAgent -m "$MODEL" \
+  -e docker -k 5 -n 2 -r 0 -o jobs --job-name studio06-eval \
+  --agent-env 'OPENAI_API_KEY=${OPENAI_API_KEY}' \
+  --verifier-env 'OPENAI_API_KEY=${OPENAI_API_KEY}'
+python metrics.py jobs/studio06-eval --questions questions.jsonl \
+  --output eval/results.json --team "$TEAM"
+```
+
+Keep the single-quoted environment references so job configurations store
+references rather than literal keys. The full run creates up to 12 concurrent
+researchers because each of two concurrent trials runs six researchers.
+The course timeout and all system prompts remain unchanged; a Docker trial is
+still required to determine whether this workflow fits that timeout.
+
+Use the course kit README for the oracle/wrong-answer commands and evidence
+copy procedures. Retain job metadata and trial verifier/results files; never
+commit raw `jobs/`, generated `tasks*/`, agent logs, or answer artifacts.
+
+## Validation status
+
+On 2026-11-14 (America/New_York), the authorized smoke test completed with
+OpenAI `gpt-5.6-luna` for every agent role and the unchanged course judge
+(requested `gpt-5.5`; API response model `gpt-5.5-2026-04-23`).
+Docker Desktop 4.99.0, Docker Engine 29.9.3, Compose v5.7.0, and Harbor 0.25.0
+were used. `adapter-smoke-v2` completed both sample trials with reward 1,
+zero execution errors, in 2 minutes 49 seconds.
+
+- `q01__kY9Pp7v`: reward 1.
+- `q02__3d4nE4m`: reward 1.
+- Curated setup evidence: `eval/smoke/` (job metadata, trial results/verifiers).
+- Raw answers and usage remain local in ignored `jobs/adapter-smoke-v2/`.
+- Four offline regression/contract tests pass.
+
+The initial `adapter-smoke` exposed an unused fixed-task loader that assumed
+repository directory depth; it failed before agent API calls. We removed it
+from the copied runtime and added a regression test. Only v2 validates the
+adapter. No course-owned source, system prompts, judge, or rubric was changed.
+
+The supplied project's existing local key was passed through environment
+variables, with references retained in saved configurations. No ChatGPT
+subscription or interactive ChatGPT session was used for research/judging.
+
+`eval/smoke/` uses course sample questions and is setup evidence only. It must
+not be copied into `eval/job/` or included in the final 10-question metrics.
+Checkpoint 1.1 still needs a trial from C's final job, and B owns grader checks
+on the team's original questions. The final 50-trial evaluation is not run.
