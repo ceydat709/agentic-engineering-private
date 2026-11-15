@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "model": "gpt-5.5-2026-04-23",
+  "prompt_hash": "5983b2c60db03f256c87a6ed3b3b537de6eb0d45e19dad9c320b6050d6bf481e",
+  "rubric_sha256": "bffaa87ee18d8278e02c4c642c73a7520a770e0bb0975711a46ed1a7bfa12fa1",
+  "question_id": "q07",
+  "settings": {
+    "reasoning_effort": "none",
+    "temperature": 0
+  },
+  "usage": {
+    "input_tokens": 711,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 191,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 902
+  },
+  "response_id": "resp_01141fb29dcd76cc016af97d62a71087d2ae417348b7f4878e",
+  "pass": true,
+  "scores": {
+    "factual_accuracy": 1,
+    "citation_accuracy": 0.7,
+    "completeness": 1,
+    "source_quality": 0.8,
+    "tool_efficiency": 0.5
+  },
+  "reason": "The answer satisfies the pass rule because it names Ferran Torres as the scorer of the final's only/winning goal, and does not name any other scorer. It also matches the reference answer on Spain, Argentina, 1\u20130, and the 106th minute. Citation accuracy and source quality are reasonably high because the answer cites FIFA/Inside FIFA URLs and AP, including a URL closely matching the provided reference source, but no source excerpts or tool trace are supplied, so I cannot verify from the evidence here that the cited pages actually support each claim or that the AP URL is relevant. With no tool trace supplied, tool efficiency is set to 0.5 per instruction.",
+  "unscored": [
+    "tool_efficiency"
+  ],
+  "wall_time_seconds": 3.276
+}

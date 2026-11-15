@@ -1,0 +1,92 @@
+{
+    "id": "4ac8dd29-d6ad-43db-93ed-c05a5581d595",
+    "started_at": "2026-11-15T04:25:48.387913",
+    "updated_at": "2026-11-15T04:47:44.310703",
+    "finished_at": "2026-11-15T04:47:44.310703",
+    "n_total_trials": 50,
+    "stats": {
+        "n_completed_trials": 50,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "studio-06-gigglers-jnc__gpt-5.6-luna__tasks": {
+                "n_trials": 50,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 1.0
+                    }
+                ],
+                "pass_at_k": {
+                    "2": 1.0,
+                    "4": 1.0,
+                    "5": 1.0
+                },
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "q01__GoH4nhg",
+                            "q02__4r9SShm",
+                            "q03__EmnsKHc",
+                            "q04__XFiLyNg",
+                            "q05__9R8PzoD",
+                            "q06__CSxxmTs",
+                            "q07__wNxquVJ",
+                            "q08__kxABDGs",
+                            "q09__UCFkQWe",
+                            "q10__gQ6sXFy",
+                            "q01__RrtpdBk",
+                            "q02__keinqe6",
+                            "q03__4pfCVWt",
+                            "q04__jXcSrwn",
+                            "q05__26k59wp",
+                            "q06__GqtLRPd",
+                            "q07__KowrUHk",
+                            "q08__K8sWtkT",
+                            "q09__Nsuxn4B",
+                            "q10__2vbC884",
+                            "q01__qA5RrNY",
+                            "q02__zdd7YNk",
+                            "q03__JBKNTGK",
+                            "q04__tjAh4mj",
+                            "q05__zcEovRe",
+                            "q06__eXiB8R9",
+                            "q07__Jdk2Lvh",
+                            "q08__Laozxj9",
+                            "q09__2vGJ7XE",
+                            "q10__ST8xAHz",
+                            "q01__RuqPeqT",
+                            "q02__UfPkBu7",
+                            "q03__yLzcmJ6",
+                            "q04__H2SrDj7",
+                            "q05__ajNTPaN",
+                            "q06__vuFgpno",
+                            "q07__5x3pNBh",
+                            "q08__Z5EFP8k",
+                            "q09__hqUKpND",
+                            "q10__cWC2jky",
+                            "q01__9cn3VHe",
+                            "q02__b5x9M9Q",
+                            "q03__HJJMSTr",
+                            "q04__fSAEqBR",
+                            "q05__JYWPAZJ",
+                            "q06__ibHp4Qx",
+                            "q07__Y4ozZUb",
+                            "q08__LQ9ruWQ",
+                            "q09__47fvfR5",
+                            "q10__8YjpLbi"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 7162358,
+        "n_cache_tokens": null,
+        "n_output_tokens": 438586,
+        "cost_usd": null
+    }
+}

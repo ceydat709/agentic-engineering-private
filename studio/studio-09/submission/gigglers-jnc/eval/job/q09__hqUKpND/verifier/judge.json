@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "model": "gpt-5.5-2026-04-23",
+  "prompt_hash": "dabfcc61f11e0e548973b4a870e137e59fa94ae5a17548bbf2176ba15cd8a6b5",
+  "rubric_sha256": "bffaa87ee18d8278e02c4c642c73a7520a770e0bb0975711a46ed1a7bfa12fa1",
+  "question_id": "q09",
+  "settings": {
+    "reasoning_effort": "none",
+    "temperature": 0
+  },
+  "usage": {
+    "input_tokens": 1490,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 214,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1704
+  },
+  "response_id": "resp_0c68c7c3f1b17831016af97e95d31087d2a276c299cae1916c",
+  "pass": true,
+  "scores": {
+    "factual_accuracy": 1.0,
+    "citation_accuracy": 0.8,
+    "completeness": 1.0,
+    "source_quality": 0.9,
+    "tool_efficiency": 0.5
+  },
+  "reason": "The answer satisfies the pass rule: it names exactly Charles H. Bennett and Gilles Brassard as the recipients and does not name any other recipient. It also includes the cited rationale matching the reference answer. Factual accuracy is high relative to the provided reference. Citation accuracy is likely good because the answer cites ACM and other institutional sources for the recipient claim, but no source excerpts or live page access are available here, so the URLs alone cannot fully prove the cited details. Completeness is full for the question, though the answer includes more detail than necessary. Source quality is strong because it relies on ACM and institutional corroboration, with some secondary coverage. No tool trace was supplied, so tool efficiency is set to 0.5 per instruction and is not inferred from the final answer.",
+  "unscored": [
+    "tool_efficiency"
+  ],
+  "wall_time_seconds": 3.866
+}

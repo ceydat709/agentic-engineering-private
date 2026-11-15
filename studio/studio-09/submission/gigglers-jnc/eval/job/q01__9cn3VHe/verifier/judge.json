@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "model": "gpt-5.5-2026-04-23",
+  "prompt_hash": "58c755140a8d1614f1be2fada198cbed464f15e60f1821d28ea29accc4b06f6f",
+  "rubric_sha256": "bffaa87ee18d8278e02c4c642c73a7520a770e0bb0975711a46ed1a7bfa12fa1",
+  "question_id": "q01",
+  "settings": {
+    "reasoning_effort": "none",
+    "temperature": 0
+  },
+  "usage": {
+    "input_tokens": 1151,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 210,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1361
+  },
+  "response_id": "resp_07eaa09fafe2d046016af97ec3facc87d2912192dfb59c87c3",
+  "pass": true,
+  "scores": {
+    "factual_accuracy": 1,
+    "citation_accuracy": 0.8,
+    "completeness": 1,
+    "source_quality": 0.9,
+    "tool_efficiency": 0.5
+  },
+  "reason": "The answer satisfies the pass rule: it names Francis Halzen as the 2026 Nobel Prize in Physics laureate and does not name any other person as a 2026 physics laureate, nor does it incorrectly name a 2025 laureate. It also includes the citation wording and affiliation consistent with the reference answer. Citation accuracy and source quality are scored high because the cited URLs include NobelPrize.org and the Royal Swedish Academy of Sciences, which are appropriate primary/official sources, plus institutional corroboration; however, no source excerpts or tool trace were supplied, and I cannot open URLs in this call, so the citations cannot be independently verified beyond the provided reference and answer text. Tool efficiency is set to 0.5 because no tool trace was supplied, per instruction.",
+  "unscored": [
+    "tool_efficiency"
+  ],
+  "wall_time_seconds": 2.971
+}

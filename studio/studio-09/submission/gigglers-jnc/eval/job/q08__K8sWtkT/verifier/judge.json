@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "model": "gpt-5.5-2026-04-23",
+  "prompt_hash": "67056b2add5b323995834338239dea591bca83b9f92210e105595dda3fe2af69",
+  "rubric_sha256": "bffaa87ee18d8278e02c4c642c73a7520a770e0bb0975711a46ed1a7bfa12fa1",
+  "question_id": "q08",
+  "settings": {
+    "reasoning_effort": "none",
+    "temperature": 0
+  },
+  "usage": {
+    "input_tokens": 628,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 176,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 804
+  },
+  "response_id": "resp_0d74495ede6f89e5016af97c726c6887d28f47033c32389518",
+  "pass": true,
+  "scores": {
+    "factual_accuracy": 1,
+    "citation_accuracy": 0.8,
+    "completeness": 1,
+    "source_quality": 1,
+    "tool_efficiency": 0.5
+  },
+  "reason": "The submitted answer names Hong Wang, which exactly satisfies the pass rule identifying her as the 2026 Fields Medalist cited for work on the Kakeya problem in three dimensions. It cites the IMU Fields Medals 2026 page, which is the primary reference source supplied, so source quality is high; however, because no source excerpt or tool trace is provided and I cannot open URLs in this call, citation accuracy is based on the provided reference metadata rather than independently verified page content. Completeness is sufficient for the question, and tool efficiency is set to 0.5 as required when no trace is supplied.",
+  "unscored": [
+    "tool_efficiency"
+  ],
+  "wall_time_seconds": 2.835
+}

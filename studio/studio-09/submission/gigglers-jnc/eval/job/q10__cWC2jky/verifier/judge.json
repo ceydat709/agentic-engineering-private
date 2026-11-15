@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "model": "gpt-5.5-2026-04-23",
+  "prompt_hash": "71d7813bbf06ef4c3df7e3641c498ffe6f1c9248fb59f2dd1216667777a0af67",
+  "rubric_sha256": "bffaa87ee18d8278e02c4c642c73a7520a770e0bb0975711a46ed1a7bfa12fa1",
+  "question_id": "q10",
+  "settings": {
+    "reasoning_effort": "none",
+    "temperature": 0
+  },
+  "usage": {
+    "input_tokens": 1029,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 180,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1209
+  },
+  "response_id": "resp_0a5eeae7659ce081016af97ebf283c87d294935f00b1287653",
+  "pass": true,
+  "scores": {
+    "factual_accuracy": 1,
+    "citation_accuracy": 0.9,
+    "completeness": 1,
+    "source_quality": 1,
+    "tool_efficiency": 0.5
+  },
+  "reason": "The answer directly gives May 22, 2026 as the date Kevin Warsh took the oath of office as Chairman, satisfying the pass rule and avoiding the excluded nomination/confirmation dates as the main answer. It also distinguishes related dates, which is consistent with the reference answer\u2019s context. The cited Federal Reserve press release URL matches the reference source, and the Federal Reserve biography is a high-quality primary source, but no source excerpts or live access are available here, so citation accuracy cannot be fully verified beyond the provided reference URL and answer text. No tool trace was supplied, so tool efficiency is set to 0.5 per instruction.",
+  "unscored": [
+    "tool_efficiency"
+  ],
+  "wall_time_seconds": 2.994
+}

@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "model": "gpt-5.5-2026-04-23",
+  "prompt_hash": "c36bd8827ceacb7234115c234aea97767942e91fc52b9d4ef741a81369c54b3c",
+  "rubric_sha256": "bffaa87ee18d8278e02c4c642c73a7520a770e0bb0975711a46ed1a7bfa12fa1",
+  "question_id": "q03",
+  "settings": {
+    "reasoning_effort": "none",
+    "temperature": 0
+  },
+  "usage": {
+    "input_tokens": 1225,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 221,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1446
+  },
+  "response_id": "resp_071dd2f29c973a2f016af97d05dae887d2bedc724457de45d0",
+  "pass": true,
+  "scores": {
+    "factual_accuracy": 1,
+    "citation_accuracy": 0.9,
+    "completeness": 1,
+    "source_quality": 0.95,
+    "tool_efficiency": 0.5
+  },
+  "reason": "The answer gives $478,834,000,000 / $478,834 million as Apple\u2019s fiscal 2026 total net sales for the twelve months ended September 26, 2026, which exactly matches the reference answer and falls within the pass-rule range of $478.3 billion to $479.3 billion. It also correctly distinguishes the total from products and services components and cites high-quality primary sources, including Apple\u2019s results release and SEC filings/exhibit. Citation accuracy appears strong because the cited SEC exhibit and Apple newsroom URL match the reference sources, though I cannot open URLs in this call and no source excerpts or tool trace were supplied, so the verification relies on the provided reference evidence and answer text rather than live checking. No tool trace was supplied, so tool efficiency is set to 0.5 per instruction.",
+  "unscored": [
+    "tool_efficiency"
+  ],
+  "wall_time_seconds": 3.565
+}
