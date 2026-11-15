@@ -139,3 +139,48 @@ subscription or interactive ChatGPT session was used for research/judging.
 not be copied into `eval/job/` or included in the final 10-question metrics.
 Checkpoint 1.1 still needs a trial from C's final job, and B owns grader checks
 on the team's original questions. The final 50-trial evaluation is not run.
+
+## Part 2: original questions and grader check
+
+`questions.jsonl` holds our 10 original questions (`q01`–`q10`), written
+and source-verified on 2026-11-14. They are independent of the course samples
+used in `eval/smoke/`. SHA-256 of the file:
+`f5616c912a58faec43e3f5c392b94ece603299118fa4a77ca877950b4ef7dc9c`.
+
+Tasks were generated with the copied, unmodified kit generator into a fresh,
+Git-ignored directory:
+
+```bash
+python make_tasks.py questions.jsonl --output tasks --team gigglers-jnc
+```
+
+Grader check (one attempt per question; judge key only, no agent model):
+
+```bash
+harbor run -p tasks -a oracle -e docker -n 2 -k 1 -r 0 \
+  -o jobs --job-name oracle-check \
+  --verifier-env 'OPENAI_API_KEY=${OPENAI_API_KEY}'
+harbor run -p tasks -a example_agent.wrong:WrongAnswerAgent -e docker -n 2 -k 1 -r 0 \
+  -o jobs --job-name wrong-check \
+  --verifier-env 'OPENAI_API_KEY=${OPENAI_API_KEY}'
+```
+
+Every oracle trial should get reward 1 and every wrong-answer trial reward 0.
+One question's two trials are kept in `eval/oracle/pass/` and
+`eval/oracle/fail/` (each with `result.json` and `verifier/`).
+
+Grader-check results (2026-11-14, Harbor 0.25.0, Docker Desktop on macOS;
+judge requested `gpt-5.5`, API response model `gpt-5.5-2026-04-23`):
+
+- `oracle-check` (job `1031f954-9b74-47a6-8a54-d0f764cf3369`): 10/10 trials
+  reward 1, 0 errored trials.
+- `wrong-check` (job `664aad42-e51e-4e74-9534-f0ce677f8e16`): 10/10 trials
+  reward 0, 0 errored trials.
+- Every `judge.json` has `status: ok`, five scores in [0, 1], a reason, and
+  the course rubric hash (`bffaa87ee18d…`, identical to the kit's
+  `rubric.md`). Each verdict equals its reward.
+- Preserved evidence for q01: `eval/oracle/pass/q01__H8yTbrh/` (reward 1)
+  and `eval/oracle/fail/q01__PGycKfG/` (reward 0).
+
+The job configurations store `${OPENAI_API_KEY}` references, not key values.
+Raw `jobs/` stay local and ignored.
