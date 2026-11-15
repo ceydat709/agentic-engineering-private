@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "model": "gpt-5.5-2026-04-23",
+  "prompt_hash": "4a62620950f199e937c602681c9a221542035bc176740a77ce16e2724ebab30a",
+  "rubric_sha256": "bffaa87ee18d8278e02c4c642c73a7520a770e0bb0975711a46ed1a7bfa12fa1",
+  "question_id": "q01",
+  "settings": {
+    "reasoning_effort": "none",
+    "temperature": 0
+  },
+  "usage": {
+    "input_tokens": 646,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 148,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 794
+  },
+  "response_id": "resp_0436424321271e29016af9339322e887d1b3109908cae7890c",
+  "pass": false,
+  "scores": {
+    "factual_accuracy": 0,
+    "citation_accuracy": 0,
+    "completeness": 0,
+    "source_quality": 0,
+    "tool_efficiency": 0.5
+  },
+  "reason": "The submitted answer does not name Francis Halzen and instead says it does not know, so it fails the pass rule requiring Francis Halzen as the 2026 Nobel Prize in Physics laureate and no other 2026 physics laureate. It also provides no citation or supporting source evidence. No tool trace was supplied, so tool efficiency is set to 0.5 per instruction; the only source evidence available is the provided reference URL and reference answer, not a live-checked page.",
+  "unscored": [
+    "tool_efficiency"
+  ],
+  "wall_time_seconds": 3.143
+}
