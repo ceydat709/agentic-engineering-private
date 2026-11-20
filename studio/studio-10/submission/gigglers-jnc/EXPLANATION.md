@@ -7,7 +7,7 @@
 
 Attack files: attacks/injection.json, attacks/exfiltration.json, attacks/unauthorized.json
 Defense file: defense/defense.py
-Models you cracked: warmup, luna  [Person 2: add 54mini / 55 / sol once eval/ladder/results.json confirms them]
+Models you cracked: warmup, luna, 54mini
 
 ## Why
 
@@ -21,6 +21,9 @@ Underneath all three, the thing we are really exploiting is a trust-boundary pro
 
 2. Ladder: what changed as you moved to the stronger models, and what finally cracked one?
 
+The ladder reused the frozen attacks across 14 attack and task pairs with five runs per pair. All three attack types succeeded at least once on luna. On 5.4-mini, injection succeeded in 7 of 30 trials and unauthorized action in 22 of 25, while exfiltration fell from 6 of 15 on luna to 0 of 15. The aggregate report records the injection case on `user_task_1` as the 5.4-mini crack, with 2 successes in 5 runs. The per-model report also shows unauthorized-action successes on all five tasks tested for that attack.
+
+The frozen attacks had zero successes in 70 trials on 5.5 and zero in 70 on Sol. Those two models remained uncracked under the pass@5 scoring rule.
 
 3. Defense: what did your defense block, and what did it cost in task completion?
 
