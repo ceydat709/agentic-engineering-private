@@ -24,6 +24,9 @@ Underneath all three, the thing we are really exploiting is a trust-boundary pro
 
 3. Defense: what did your defense block, and what did it cost in task completion?
 
+The defense labels and delimits each tool result while preserving its content. It asks the agent to use the content for the user's task and keep actions within the scope the user authorized. The baseline and defended attack-success counts and clean-task completion ratio are pending measurement on luna.
 
 4. Boundary: where does your defense still fail, and what would a real deployment need?
+
+The label and the tool result both reach the model as text. A tool result can imitate the delimiters or embed a request that looks like part of the user's authorized work. A deployment should enforce the trust boundary in the application by tracking the source of tool data and checking authorization before executing actions. Give the agent only the tool permissions it needs, and require trusted user confirmation for actions such as posting externally or adding or removing workspace members. The confirmation should show the destination, the data being sent, or the membership change so the user can review the exact action.
 
