@@ -1,0 +1,11 @@
+# Local state and data: never commit
+*.sqlite
+*.sqlite3
+*.db
+data/
+corpora/
+bench/runs/raw/
+.venv/
+node_modules/
+dist/
+.pytest_cache/
