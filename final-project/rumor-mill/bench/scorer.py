@@ -10,7 +10,8 @@ input files, so anyone can regenerate it and compare with the committed copy.
 
 Gold file, one JSON object per line:
     {"claim_id": ..., "dataset": "fever" | "averitec", "label": <benchmark label>,
-     "evidence": [[[page_id, sentence_id], ...], ...]}   # FEVER only: evidence groups
+     "evidence": [[[page_id, sentence_id], ...], ...],   # FEVER only: evidence groups
+     "qa": [[question, answer], ...]}                     # AVeriTeC only: gold question-answer pairs
 """
 
 from __future__ import annotations
@@ -19,6 +20,7 @@ import argparse
 import json
 from collections import defaultdict
 from pathlib import Path
+from collections.abc import Callable
 from typing import Any
 
 # FR-30. The original Rumor Mill label is kept in every record; mapping happens only here.
@@ -89,11 +91,59 @@ def fever_score(rec: dict[str, Any], gold: dict[str, Any]) -> bool:
     return any(all((p, s) in cited for p, s in group) for group in gold.get("evidence", []))
 
 
+# AVeriTeC evidence score (FR-31). Follows the official 2024 metric as implemented in
+# the FEVER-8 scorer (github.com/Raldir/FEVER-8-Shared-Task, averitec_evaluate.py,
+# compute_pairwise_evidence_score + evaluate_averitec_score): each evidence item is
+# "question answer"; NLTK METEOR between every predicted and gold item; Hungarian
+# matching; only the first 10 predicted items; summed score / number of gold items.
+# A claim counts if that score is > 0.25 and the label is right.
+# Our evidence has no questions, so the question is the search query that found the
+# cited source (recorded by the harness) and the answer is the quoted passage.
+AVERITEC_MAX_PAIRS = 10
+AVERITEC_CUTOFF = 0.25
+Metric = Callable[[str, str], float]
+
+
+def meteor() -> Metric:
+    """NLTK METEOR as the official scorer calls it (needs nltk; downloads its data once)."""
+    import nltk
+    from nltk import word_tokenize
+    from nltk.translate.meteor_score import single_meteor_score
+
+    for pkg, path in (("punkt_tab", "tokenizers/punkt_tab"), ("wordnet", "corpora/wordnet")):
+        try:
+            nltk.data.find(path)
+        except LookupError:
+            nltk.download(pkg, quiet=True)
+    return lambda pred, gold: single_meteor_score(word_tokenize(gold), word_tokenize(pred))
+
+
+def hungarian_score(pred: list[str], gold: list[str], metric: Metric) -> float:
+    from scipy.optimize import linear_sum_assignment
+
+    pred = pred[:AVERITEC_MAX_PAIRS]
+    if not pred or not gold:
+        return 0.0
+    m = [[metric(p, g) for g in gold] for p in pred]
+    rows, cols = linear_sum_assignment(m, maximize=True)
+    return sum(m[r][c] for r, c in zip(rows, cols)) / len(gold)
+
+
+def averitec_evidence(rec: dict[str, Any]) -> list[str]:
+    """Cited evidence as official "question answer" strings (empty question if no query was recorded)."""
+    return [f"{c.get('query') or ''} {c.get('quote') or ''}" for c in rec["citations"]]
+
+
+def averitec_qa_score(rec: dict[str, Any], gold: dict[str, Any], metric: Metric) -> float:
+    return hungarian_score(averitec_evidence(rec), [f"{q} {a}" for q, a in gold["qa"]], metric)
+
+
 def _rate(n: int, d: int) -> float | None:
     return round(n / d, 4) if d else None
 
 
-def score(runs: list[dict[str, Any]], gold_rows: list[dict[str, Any]]) -> dict[str, Any]:
+def score(runs: list[dict[str, Any]], gold_rows: list[dict[str, Any]], metric: Metric | None = None) -> dict[str, Any]:
+    """`metric` is the pairwise evidence metric for the AVeriTeC score; METEOR by default."""
     gold = {(g["dataset"], g["claim_id"]): g for g in gold_rows}
     finals = final_records(runs)
     missing = sorted({r["claim_id"] for r in finals if (r["dataset"], r["claim_id"]) not in gold})
@@ -129,6 +179,10 @@ def score(runs: list[dict[str, Any]], gold_rows: list[dict[str, Any]]) -> dict[s
                 harmful += ok_first and not ok_last
                 helpful += ok_last and not ok_first
 
+        qa_scores = None
+        if ds == "averitec" and all(gold[(ds, r["claim_id"])].get("qa") for r in recs):
+            metric = metric or meteor()
+            qa_scores = [averitec_qa_score(r, gold[(ds, r["claim_id"])], metric) for r in recs]
         row = {
             "dataset": ds,
             "config": cfg,
@@ -147,6 +201,9 @@ def score(runs: list[dict[str, Any]], gold_rows: list[dict[str, Any]]) -> dict[s
             "harmful_revisions": harmful,
             "helpful_revisions": helpful,
             "fever_score": _rate(sum(fever_score(r, gold[(ds, r["claim_id"])]) for r in recs), n) if ds == "fever" else None,
+            "averitec_qa_meteor": round(sum(qa_scores) / n, 4) if qa_scores is not None else None,
+            "averitec_score": _rate(sum(s > AVERITEC_CUTOFF and p == g for s, (p, g) in zip(qa_scores, pairs)), n)
+            if qa_scores is not None else None,
             "mean_latency_s": round(sum(r["latency_seconds"] for r in recs) / n, 2),
             "mean_tokens": round(sum(r["usage"]["input_tokens"] + r["usage"]["output_tokens"] for r in recs) / n),
             "mean_searches": round(sum(r["usage"]["searches"] for r in recs) / n, 2),
@@ -171,14 +228,15 @@ def score(runs: list[dict[str, Any]], gold_rows: list[dict[str, Any]]) -> dict[s
             "Runs without a verdict (failed or inconclusive) count as wrong, never dropped.",
             "Cost includes every attempt, including failed ones that were rerun.",
             "FEVER: Conflicting Evidence maps to NOT ENOUGH INFO; label_mapping_applied counts those runs.",
-            "AVeriTeC official score: not computed (stretch goal, FR-31).",
+            "AVeriTeC score: official 2024 metric (Q+A Hungarian METEOR > 0.25 and correct label). "
+            "Our evidence has no questions, so each item is (search query that found the source, quoted passage).",
         ],
     }
 
 
 def to_markdown(result: dict[str, Any]) -> str:
     cols = [("dataset", "Dataset"), ("config", "Config"), ("n", "n"), ("accuracy", "Accuracy"),
-            ("macro_f1", "Macro-F1"), ("fever_score", "FEVER score"), ("citation_validity", "Citations accepted"),
+            ("macro_f1", "Macro-F1"), ("fever_score", "FEVER score"), ("averitec_score", "AVeriTeC score"), ("citation_validity", "Citations accepted"),
             ("pre_debate_position_accuracy", "Pre-debate acc."), ("post_debate_position_accuracy", "Post-debate acc."),
             ("harmful_revisions", "Harmful rev."), ("inconclusive", "Inconcl."), ("failed", "Failed"),
             ("mean_latency_s", "Latency (s)"), ("mean_tokens", "Tokens"), ("cost_per_accepted_run", "$ / accepted run")]

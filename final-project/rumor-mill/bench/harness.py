@@ -102,7 +102,20 @@ def _run_record(store: Store, inv_id: str, job: Job, run_config: RunConfig, retr
     revisions: list[dict[str, Any]] = []
     rejected = 0
     verdict = None
+    # Which search query found each source, per agent (for the AVeriTeC evidence
+    # score: question = the query, answer = the quote). An agent can only open
+    # results from its own searches, and a later search replaces earlier results.
+    query_for_result: dict[tuple[str, str], str] = {}
+    query_for_source: dict[tuple[str, str], str] = {}
     for e in events:
+        if e.event_type == EventType.SEARCH_ISSUED:
+            for hit in e.payload["hits"]:
+                query_for_result[(str(e.agent_id), hit["result_id"])] = e.payload["query"]
+        elif e.event_type == EventType.DOCUMENT_RETRIEVED:
+            q = query_for_result.get((str(e.agent_id), e.payload["result_id"]))
+            if q is not None:
+                query_for_source.setdefault((str(e.agent_id), e.payload["source"]["id"]), q)
+                query_for_source.setdefault(("", e.payload["source"]["id"]), q)
         if e.event_type == EventType.POSITION_STATED and e.payload["stage"] == "first_pass":
             first_pass[e.agent_id] = final[e.agent_id] = e.payload["position"]["label"]
         elif e.event_type == EventType.POSITION_REVISED:
@@ -126,6 +139,9 @@ def _run_record(store: Store, inv_id: str, job: Job, run_config: RunConfig, retr
                 "page_id": ev.location.page_id or (src and src[0].benchmark_doc_id),
                 "sentence_id": ev.location.sentence_id,
                 "stance": ev.stance,
+                "quote": ev.quote,
+                "query": query_for_source.get((str(ev.retrieved_by), ev.source_id),
+                                              query_for_source.get(("", ev.source_id))),
             })
     evidence = store.list_evidence(inv_id) if events else []
     return {

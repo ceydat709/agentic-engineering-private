@@ -138,5 +138,6 @@ backend/.venv/bin/python -m bench.harness --claims bench/samples/fever_dev_claim
 - `--cap-usd` is required with `--llm openai`; the harness stops starting work `--safety-margin-usd` (default $0.25) below it. Prices come from `--price-in/--price-out` or the `RUMOR_MILL_PRICE_*` env vars.
 - Each finished run is appended to `runs.jsonl` immediately. Rerunning the same command resumes: finished jobs are skipped, failed ones rerun, and earlier cost still counts.
 - `bench.scorer --check` fails if committed results differ from what the recorded runs produce (AC-9).
+- The AVeriTeC score uses NLTK METEOR (`nltk`, `scipy`, in the `dev` extras); NLTK downloads its `punkt_tab` and `wordnet` data on first use. `bench.check_averitec_formats` shows how the evidence format affects that score.
 
 Benchmark retrieval adapters must return one sentence per line and set `benchmark_doc_id` (see `retrieval/base.py`), so cited evidence carries the page and sentence IDs that the FEVER score needs.
