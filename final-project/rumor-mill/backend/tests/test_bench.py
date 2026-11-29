@@ -217,3 +217,74 @@ async def test_benchmark_documents_get_page_and_sentence_ids(tmp_path):
     _, records, _ = await bench(tmp_path, llm_factory=llm, retrieval_factory=lambda c: FakeFever(), configs=[ConfigId.B3])
     cited = records[0]["citations"]
     assert cited and all(c["page_id"] == "Great_Wall_of_China" and c["sentence_id"] == 2 for c in cited)
+
+
+# --- AVeriTeC evidence score (FR-31) -----------------------------------------
+
+def exact(pred: str, gold: str) -> float:
+    """Toy pairwise metric for rule tests: 1 if identical, else 0."""
+    return 1.0 if pred.strip() == gold.strip() else 0.0
+
+
+def test_averitec_score_rules():
+    qa = [["Q1", "A1"], ["Q2", "A2"]]
+    gold = [{"claim_id": c, "dataset": "averitec", "label": "Refuted", "qa": qa} for c in "abcd"]
+    hit = {"query": "Q1", "quote": "A1"}
+    runs = [
+        rec("a", "refuted", dataset="averitec", citations=[hit]),            # 1 of 2 gold matched: 0.5 > 0.25, counts
+        rec("b", "refuted", dataset="averitec", citations=[]),               # right label, no evidence: 0
+        rec("c", "supported", dataset="averitec",                            # perfect evidence, wrong label: 0
+            citations=[hit, {"query": "Q2", "quote": "A2"}]),
+        rec("d", "refuted", dataset="averitec",                              # match is the 11th item: past the cap of 10
+            citations=[{"query": "x", "quote": str(i)} for i in range(10)] + [hit]),
+    ]
+    row = scorer.score(runs, gold, metric=exact)["rows"][0]
+    assert row["averitec_score"] == 0.25
+    assert row["averitec_qa_meteor"] == pytest.approx((0.5 + 0 + 1.0 + 0) / 4)
+
+
+def test_averitec_score_needs_score_above_cutoff():
+    gold = [{"claim_id": "a", "dataset": "averitec", "label": "Refuted", "qa": [["Q", str(i)] for i in range(4)]}]
+    runs = [rec("a", "refuted", dataset="averitec", citations=[{"query": "Q", "quote": "0"}])]  # exactly 0.25
+    row = scorer.score(runs, gold, metric=exact)["rows"][0]
+    assert row["averitec_qa_meteor"] == 0.25 and row["averitec_score"] == 0.0  # official rule is strictly > 0.25
+
+
+def test_averitec_without_gold_qa_is_not_scored():
+    gold = [{"claim_id": "a", "dataset": "averitec", "label": "Refuted"}]
+    row = scorer.score([rec("a", "refuted", dataset="averitec")], gold)["rows"][0]
+    assert row["averitec_score"] is None and row["averitec_qa_meteor"] is None
+
+
+def test_frozen_averitec_gold_has_qa_and_claims_do_not():
+    for split in ("dev", "heldout"):
+        gold = scorer.load_jsonl(SAMPLES / f"averitec_{split}_gold.jsonl")
+        assert gold and all(g["qa"] and all(len(p) == 2 for p in g["qa"]) for g in gold)
+        harness.load_claims(SAMPLES / f"averitec_{split}_claims.jsonl")  # raises if gold fields leaked into claims
+
+
+async def test_citations_record_the_query_that_found_them(tmp_path):
+    from tests.fakes import agent, investigator
+    llm = lambda: default_llm(**{  # noqa: E731
+        AgentRole.RESEARCH: agent(investigator("great wall naked eye orbit", "refutes", "refuted")),
+        AgentRole.SKEPTIC: agent(investigator("is the wall visible from space", "refutes", "refuted")),
+    })
+    _, records, _ = await bench(tmp_path, llm_factory=llm, configs=[ConfigId.B3])
+    cited = [c for r in records for c in r["citations"]]
+    assert cited and all(c["quote"] for c in cited)
+    assert {c["query"] for c in cited} <= {"great wall naked eye orbit", "is the wall visible from space"}
+    assert all(c["query"] for c in cited)
+
+
+def test_meteor_matches_official_scorer_on_identical_evidence():
+    """The real metric, as the official scorer calls it. Needs nltk + its data (downloaded on first use)."""
+    pytest.importorskip("nltk")
+    pytest.importorskip("scipy")
+    try:
+        metric = scorer.meteor()
+        metric("a test", "a test")
+    except LookupError:
+        pytest.skip("NLTK data not available offline")
+    gold = ["Who built the wall? The Ming dynasty.", "Is it visible from orbit? No."]
+    assert scorer.hungarian_score(gold, gold, metric) == pytest.approx(1.0, abs=0.01)
+    assert scorer.hungarian_score([], gold, metric) == 0.0

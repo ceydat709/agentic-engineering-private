@@ -82,6 +82,36 @@ def _iso(date: str | None) -> str | None:
     return None
 
 
+def averitec_gold_qa(row: dict) -> list[list[str]]:
+    """Gold evidence as [question, answer] pairs, one per answer, for the AVeriTeC
+    score. Boolean answers carry their explanation, as in the official scorer."""
+    out = []
+    for q in row.get("questions") or []:
+        for a in q.get("answers") or []:
+            text = a.get("answer") or ""
+            if a.get("answer_type") == "Boolean" and a.get("boolean_explanation"):
+                text += ". " + a["boolean_explanation"]
+            out.append([q["question"], text])
+    return out
+
+
+def add_averitec_qa() -> None:
+    """Add gold question-answer pairs to the frozen AVeriTeC gold files in place,
+    by claim ID, without resampling. Claims files are not touched."""
+    rows = json.loads((DATA / "averitec" / "dev.json").read_text())
+    for path in sorted(OUT.glob("averitec_*_gold.jsonl")):
+        gold = [json.loads(line) for line in path.read_text().split("\n") if line.strip()]
+        claims_path = path.with_name(path.name.replace("_gold", "_claims"))
+        text = {c["claim_id"]: c["claim"] for c in map(json.loads, filter(str.strip, claims_path.read_text().split("\n")))}
+        for g in gold:  # claim IDs are positions in dev.json: refuse a different version of the file
+            if rows[int(g["claim_id"])]["claim"] != text[g["claim_id"]]:
+                raise SystemExit(f"dev.json does not match the frozen samples (claim {g['claim_id']})")
+        for g in gold:
+            g["qa"] = averitec_gold_qa(rows[int(g["claim_id"])])
+        path.write_text("".join(json.dumps(g, sort_keys=True) + "\n" for g in gold))
+        print(f"{path.name}: {len(gold)} claims, {sum(len(g['qa']) for g in gold)} gold QA pairs")
+
+
 def averitec(sizes: dict[str, int], seed: int, store: Path | None) -> dict[str, tuple[list[dict], list[dict]]]:
     rows = json.loads((DATA / "averitec" / "dev.json").read_text())
     for i, r in enumerate(rows):
@@ -98,7 +128,7 @@ def averitec(sizes: dict[str, int], seed: int, store: Path | None) -> dict[str, 
                 # Not gold: the fact-check article is metadata the adapter uses to keep the verdict out of reach.
                 "exclude_urls": [u for u in (r.get("fact_checking_article"),) if u and u != "None"],
             })
-            gold.append({"claim_id": r["_id"], "dataset": "averitec", "label": r["label"]})
+            gold.append({"claim_id": r["_id"], "dataset": "averitec", "label": r["label"], "qa": averitec_gold_qa(r)})
         out[split] = (claims, gold)
     return out
 
@@ -123,7 +153,12 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--datasets", nargs="+", default=["fever", "averitec"])
     ap.add_argument("--averitec-store", type=Path, default=None,
                     help="only sample AVeriTeC claims that have a knowledge store file here")
+    ap.add_argument("--add-averitec-qa", action="store_true",
+                    help="only add gold QA pairs to the existing AVeriTeC gold files (no resampling)")
     args = ap.parse_args(argv)
+    if args.add_averitec_qa:
+        add_averitec_qa()
+        return
     sizes = {"dev": args.dev, "heldout": args.heldout}
     if "fever" in args.datasets:
         write("fever", fever(sizes, args.seed))
