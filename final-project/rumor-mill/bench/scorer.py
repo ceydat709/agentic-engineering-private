@@ -44,7 +44,7 @@ ACCEPTED = {"completed", "inconclusive"}
 
 
 def load_jsonl(path: Path) -> list[dict[str, Any]]:
-    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    return [json.loads(line) for line in path.read_text().split("\n") if line.strip()]
 
 
 def final_records(runs: list[dict[str, Any]]) -> list[dict[str, Any]]:

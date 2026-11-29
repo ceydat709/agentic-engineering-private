@@ -76,7 +76,7 @@ class Job:
 
 def load_claims(path: Path) -> list[Claim]:
     claims = []
-    for line in path.read_text().splitlines():
+    for line in path.read_text().split("\n"):
         if not line.strip():
             continue
         d = json.loads(line)
@@ -91,7 +91,7 @@ def load_claims(path: Path) -> list[Claim]:
 def load_records(path: Path) -> list[dict[str, Any]]:
     if not path.exists():
         return []
-    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    return [json.loads(line) for line in path.read_text().split("\n") if line.strip()]
 
 
 def _run_record(store: Store, inv_id: str, job: Job, run_config: RunConfig, retrieval: RetrievalAdapter,

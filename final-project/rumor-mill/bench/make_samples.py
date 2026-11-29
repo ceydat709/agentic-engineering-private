@@ -53,7 +53,7 @@ def stratified(items: list[dict], label_of, sizes: dict[str, int], seed: int) ->
 
 
 def fever(sizes: dict[str, int], seed: int) -> dict[str, tuple[list[dict], list[dict]]]:
-    rows = [json.loads(line) for line in (DATA / "fever" / "shared_task_dev.jsonl").read_text().splitlines() if line.strip()]
+    rows = [json.loads(line) for line in (DATA / "fever" / "shared_task_dev.jsonl").read_text().split("\n") if line.strip()]
     samples = stratified(rows, lambda r: r["label"], sizes, seed)
     out = {}
     for split, picked in samples.items():

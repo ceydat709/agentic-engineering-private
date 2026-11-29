@@ -17,18 +17,20 @@ STORE = [
     {"url": "https://example.org/apple-ads", "url2text": ["Apple ran many celebrity commercials in the 1990s."]},
     {"url": "https://example.org/connery-hoax", "url2text": ["duplicate url, dropped"]},
     {"url": "https://example.org/empty", "url2text": []},
+    {"url": "https://example.org/odd-chars", "url2text": ["Scraped text with a line separator\u2028and a next-line\u0085inside."]},
 ]
 
 
 @pytest.fixture
 def store(tmp_path):
-    (tmp_path / "0.json").write_text("".join(json.dumps(d) + "\n" for d in STORE))
+    # ensure_ascii=False keeps U+2028/U+0085 raw, as in the real knowledge store
+    (tmp_path / "0.json").write_text("".join(json.dumps(d, ensure_ascii=False) + "\n" for d in STORE))
     return tmp_path
 
 
 async def test_search_open_and_factcheck_excluded(store):
     r = AveritecRetrieval("0", store, exclude_urls=[FACTCHECK])
-    assert r.excluded == 2 and len(r.docs) == 2  # archived copy + tracking-param copy dropped; dupes/empties skipped
+    assert r.excluded == 2 and len(r.docs) == 3  # archived copy + tracking-param copy dropped; dupes/empties skipped
     hits = await r.search("Sean Connery letter Steve Jobs fake")
     assert hits[0].url == "https://example.org/connery-hoax"
     assert all("checkyourfact" not in h.url for h in hits)

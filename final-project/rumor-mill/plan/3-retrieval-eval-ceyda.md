@@ -9,7 +9,7 @@ Shared plan: [PLAN.md](../PLAN.md). Demo: Friday, December 4.
 - [x] Web adapter (`retrieval/web.py`): Tavily + Trafilatura, private-address guard, offline tests.
 - [x] FEVER: downloaded `wiki-pages.zip` and `shared_task_dev.jsonl` to `data/fever/` (gitignored). Index built on Nicole's machine: 5,396,106 pages in 8 minutes, 6.8 GB. **On your machine, download and build it again** (`python -m rumor_mill.retrieval.fever build`, see the module docstring).
 - [x] FEVER adapter (`retrieval/fever.py`): exact titles, then title BM25, then all-terms text; median 1 ms per search; gold page in the top 5 for 18/19 sample claims. Documents are one sentence per line, so citations carry FEVER (page, sentence) IDs.
-- [x] AVeriTeC adapter (`retrieval/averitec.py`): BM25 over one claim's knowledge store; drops the claim's own fact-check article, including archived copies. Tested on a fake store only.
+- [x] AVeriTeC adapter (`retrieval/averitec.py`): BM25 over one claim's knowledge store; drops the claim's own fact-check article, including archived copies. Checked on the real store for all 30 sampled claims (25,064 pages; every claim returns hits; slowest load + search 6.6 s). Only 2 fact-check pages matched the excluded URLs, so the same verdict may still be reachable through *other* sites reporting the fact-check; worth a look when reading real runs.
 - [x] Claims `data/averitec/dev.json` (500 claims, from the authors' GitHub repo).
 - [x] Samples frozen (`bench/make_samples.py`, seed 4995): 10 dev and 20 held-out claims per dataset, label-stratified, disjoint; claims and gold in separate files.
 - [x] Harness (`bench/harness.py`) and scorer (`bench/scorer.py`), with tests for leakage (AC-8), regeneration (AC-9), and spend caps (AC-10).
@@ -17,7 +17,7 @@ Shared plan: [PLAN.md](../PLAN.md). Demo: Friday, December 4.
 
 ## Left for you
 
-- [ ] **AVeriTeC knowledge store.** It's on the gated Hugging Face dataset `chenxwh/AVeriTeC`: sign in, accept the terms, download the **dev** knowledge store, and unpack it so each claim is `<store>/<claim_id>.json`. Set `RUMOR_MILL_AVERITEC_STORE` to that folder and run one claim through the adapter. If the files' format differs from the adapter's docstring, fix the loader.
+- [x] **AVeriTeC knowledge store** (done by Nicole, Nov 29). It's public, not gated: the Hugging Face *model* repo `chenxwh/AVeriTeC`, linked from fever.ai. `bench.fetch_averitec_store` downloads only the sampled claims' files (0.71 GB of the 11.5 GB zip) with checksums, and the adapter was checked on them. **On the benchmark machine, run that command once.**
 - [ ] **AVeriTeC date rule:** check whether the store can contain pages published after the claim date, and what the task allows. Today such sources get a warning but stay citable.
 - [ ] **FEVER scorer:** `bench/scorer.py::fever_score` is a simplified FEVER score. Compare it with the official `fever-scorer` on a few records before reporting it.
 - [ ] **Official AVeriTeC score** (stretch). Our output has no question-answer pairs; check whether the FAQ's question-less format can be scored.

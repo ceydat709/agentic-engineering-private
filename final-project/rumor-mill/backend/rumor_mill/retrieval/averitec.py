@@ -1,8 +1,10 @@
 """AVeriTeC retrieval: BM25 over one claim's knowledge store (FR-28).
 
 The knowledge store is the per-claim set of pages the AVeriTeC organizers
-collected, published on the gated Hugging Face dataset `chenxwh/AVeriTeC`
-(request access there; it is not in git). One file per claim:
+collected, published on the public Hugging Face *model* repo `chenxwh/AVeriTeC`
+(data_store/knowledge_store/dev_knowledge_store.zip; not in git).
+`python -m bench.fetch_averitec_store` downloads just the sampled claims.
+One file per claim:
 
     <store_dir>/<claim_id>.json   JSON lines: {"url": ..., "url2text": [sentence, ...], ...}
 
@@ -65,11 +67,15 @@ class AveritecRetrieval:
         self.docs: list[tuple[str, list[str]]] = []
         self.excluded = 0
         seen: set[str] = set()
-        for line in path.read_text(errors="ignore").splitlines():
+        # Split on "\n" only: scraped text holds raw U+2028/U+0085 inside JSON
+        # strings, which str.splitlines() would treat as line breaks.
+        for line in path.read_text(errors="ignore").split("\n"):
             if not line.strip():
                 continue
             d = json.loads(line)
-            url, sents = d.get("url"), [s.strip() for s in d.get("url2text") or [] if s and s.strip()]
+            # One sentence per line (base.py contract): flatten any line breaks inside a sentence.
+            url = d.get("url")
+            sents = [" ".join(s.split()) for s in d.get("url2text") or [] if s and s.strip()]
             if not url or not sents:
                 continue
             key = _key(url)

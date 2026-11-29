@@ -113,7 +113,13 @@ curl -L -o data/averitec/dev.json https://raw.githubusercontent.com/MichSchli/AV
 backend/.venv/bin/python -m rumor_mill.retrieval.fever build --zip data/fever/wiki-pages.zip --db data/fever/fever.sqlite
 ```
 
-The Wikipedia dump is 1.7 GB; the index build takes about 8 minutes and makes a 6.8 GB file. The AVeriTeC knowledge store is on the gated Hugging Face dataset `chenxwh/AVeriTeC` (sign in and accept its terms); unpack the dev split so each claim is `data/averitec/knowledge_store/dev/<claim_id>.json`.
+The Wikipedia dump is 1.7 GB; the index build takes about 8 minutes and makes a 6.8 GB file. The AVeriTeC knowledge store is public on the Hugging Face *model* repo `chenxwh/AVeriTeC` (linked from fever.ai; no sign-in). The full dev store is an 11.5 GB zip, but the benchmark only needs the sampled claims:
+
+```bash
+backend/.venv/bin/python -m bench.fetch_averitec_store
+```
+
+That downloads just those claims' files (about 0.7 GB for the 30 sampled claims) into `data/averitec/knowledge_store/dev/<claim_id>.json`, checking each file's checksum. Run it again after changing the samples.
 
 ### Samples
 

@@ -15,7 +15,7 @@ Most of it was built by Nicole over the weekend, beyond Part 1, to keep things m
 **Blocked, in order of urgency:**
 1. **OpenAI key:** the team key returns `401 Incorrect API key` (likely revoked or rotated after Studio 10). Ask staff for a working one. Every real run waits on this.
 2. **Tavily key** for live web search in the app demo: free at app.tavily.com.
-3. **AVeriTeC knowledge store:** gated on Hugging Face; someone has to request access (see Part 3).
+3. ~~AVeriTeC knowledge store~~: resolved Nov 29. It's public (no access request); the 30 sampled claims' files are downloaded (`bench.fetch_averitec_store`).
 
 Per-person remaining work is in each part's file. The setup walkthrough checklist (AC-11) is [plan/ac11-setup-walkthrough.md](plan/ac11-setup-walkthrough.md).
 
@@ -29,7 +29,7 @@ We build everything in the spec, stretch goals included. To fit that into six da
 | AC-7 injection fixture suite | **Done**: `test_ac07_injection.py` |
 | AC-6 Playwright live-vs-replay test | **Done**: `frontend/e2e/`, real mid-run disconnect |
 | Graph filtering and grouping | Filters **done**; grouping **left** (Jenna) |
-| AVeriTeC adapter and benchmark | Adapter **done** (fake store only); needs the gated knowledge store, then **runs pending** (Ceyda) |
+| AVeriTeC adapter and benchmark | Adapter **done** and checked on the real knowledge store; **runs pending** (Ceyda) |
 | Official AVeriTeC score (stretch) | **Not started** (Ceyda) |
 | FR-24 replay scrubbing (stretch) | **Done**: scrubber + playback |
 | FR-2 URL claim extraction (stretch) | **Done**: endpoint + confirm step; untested against a real page and model |
@@ -104,7 +104,8 @@ final-project/rumor-mill/
 - [ ] **Budget:** set aside for now (Nicole, Nov 29). Studio records show at least ~$2.80 spent (~$8.60 if Studio 02 used the key; Studio 10 unrecorded), so plan around ~$15 until staff say otherwise.
 - [ ] **Tavily:** someone creates a free-tier key. Keys stay in env vars only.
 - [x] **FEVER corpus:** SQLite FTS5 over the full dump (5,396,106 pages). No subset from gold pages.
-- [ ] **AVeriTeC:** knowledge store access (gated on Hugging Face), its date rules, and the official scorer's input format.
+- [x] **AVeriTeC knowledge store:** public on the Hugging Face model repo `chenxwh/AVeriTeC`; sampled claims downloaded.
+- [ ] **AVeriTeC:** its date rules, and the official scorer's input format.
 
 ## Working agreements
 
