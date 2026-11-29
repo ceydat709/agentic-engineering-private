@@ -11,7 +11,7 @@ The biggest time risk is the corpora, so start the downloads first.
 ## Folders
 
 ```text
-backend/rumor_mill/retrieval/web.py, fever.py, averitec.py
+backend/rumor_mill/retrieval/fever.py, averitec.py   (web.py is done)
 bench/
 ```
 
@@ -20,7 +20,7 @@ bench/
 - [ ] Start downloading the FEVER pre-processed Wikipedia pages and the AVeriTeC data + knowledge store, outside git.
 - [ ] Build the FEVER index: SQLite FTS5 over the full dump (it takes hours; run it in the background). No subset from gold evidence pages.
 - [ ] Check the AVeriTeC date rules and that the knowledge store can't surface the claim's own fact-check.
-- [ ] Web adapter: Tavily search + Trafilatura extraction, implementing `RetrievalAdapter`. HTTP(S) GET only, block localhost and private addresses.
+- [x] Web adapter: Tavily search + Trafilatura extraction, implementing `RetrievalAdapter`. HTTP(S) GET only, block localhost and private addresses. **Done by Nicole (Sun 11/29)** in `retrieval/web.py`, with offline tests in `tests/test_web_retrieval.py`. Not yet run against live Tavily (no key).
 
 ## Mon 11/30
 

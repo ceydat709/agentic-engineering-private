@@ -33,6 +33,7 @@ Then try the claim "The Great Wall of China is visible from space with the naked
 | `RUMOR_MILL_DB` | SQLite URL | `sqlite:///rumor_mill.sqlite` (gitignored) |
 | `RUMOR_MILL_FAKE_DELAY` | seconds per fake model call | `0.4` |
 | `OPENAI_API_KEY` | only with `RUMOR_MILL_LLM=openai` | unset |
+| `TAVILY_API_KEY` | only with `RUMOR_MILL_RETRIEVAL=web` | unset |
 | `RUMOR_MILL_PRICE_INPUT_PER_MTOK`, `RUMOR_MILL_PRICE_OUTPUT_PER_MTOK` | USD per million tokens, for spend caps | unset |
 
 **Do not set `RUMOR_MILL_LLM=openai` until the team has confirmed the model and budget.** That client has not been run against the real API yet.
