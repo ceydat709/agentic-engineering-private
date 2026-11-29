@@ -52,7 +52,15 @@ class Claim:
     claim_id: str
     dataset: str
     claim: str
-    claim_date: str | None = None
+    claim_date: str | None = None  # ISO date
+    exclude_urls: tuple[str, ...] = ()  # e.g. the claim's own fact-check article (AVeriTeC)
+
+    @property
+    def date(self) -> datetime | None:
+        if not self.claim_date:
+            return None
+        d = datetime.fromisoformat(self.claim_date)
+        return d if d.tzinfo else d.replace(tzinfo=UTC)
 
 
 @dataclass(frozen=True)
@@ -75,7 +83,8 @@ def load_claims(path: Path) -> list[Claim]:
         leaked = {"label", "gold", "evidence", "verdict"} & set(d)
         if leaked:
             raise ValueError(f"claims file must not contain gold fields {leaked} (claim {d.get('claim_id')})")
-        claims.append(Claim(d["claim_id"], d["dataset"], d["claim"], d.get("claim_date")))
+        claims.append(Claim(str(d["claim_id"]), d["dataset"], d["claim"], d.get("claim_date"),
+                            tuple(d.get("exclude_urls") or ())))
     return claims
 
 
@@ -205,6 +214,7 @@ async def run_benchmark(
             res = await run_investigation(
                 job.claim.claim, run_config, retrieval, llm_factory(), store,
                 investigation_id=inv_id, cost_meter=meter, claim_id=job.claim.claim_id,
+                claim_date=job.claim.date,
             )
             # The run's own usage (charged call by call through the shared meter);
             # not a before/after meter difference, which would include concurrent runs.
@@ -249,7 +259,7 @@ def _retrieval_factory(kind: str) -> Callable[[Claim], RetrievalAdapter]:
     if kind == "averitec":
         from rumor_mill.retrieval.averitec import AveritecRetrieval  # Part 3 (Ceyda)
 
-        return lambda claim: AveritecRetrieval(claim.claim_id)
+        return lambda claim: AveritecRetrieval(claim.claim_id, exclude_urls=claim.exclude_urls)
     raise SystemExit(f"unknown retrieval {kind!r}; benchmark runs never use 'web'")
 
 

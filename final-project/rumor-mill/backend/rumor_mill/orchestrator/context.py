@@ -54,6 +54,7 @@ class RunContext:
     retrieval: RetrievalAdapter
     cost_meter: CostMeter | None = None
     claim_id: str | None = None  # benchmark claim ID, scopes per-claim stores
+    claim_date: datetime | None = None  # when the claim was made, if known (recency, FR-12)
     started: float = field(default_factory=time.monotonic)
     usage: Usage = field(default_factory=Usage)
 

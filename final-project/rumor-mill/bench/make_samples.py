@@ -1,0 +1,135 @@
+"""Freeze the dev and held-out samples (FR-32, NFR-5).
+
+    backend/.venv/bin/python -m bench.make_samples --dev 10 --heldout 20
+
+Reads the downloaded labelled sets (gitignored under data/):
+    data/fever/shared_task_dev.jsonl        FEVER shared-task dev (labelled)
+    data/averitec/dev.json                  AVeriTeC dev (labelled)
+and writes, per dataset and split, two files under bench/samples/:
+    <dataset>_<split>_claims.jsonl   what the harness reads: no labels, no evidence
+    <dataset>_<split>_gold.jsonl     what only the scorer reads
+
+Sampling is stratified by label (as even as each label's supply allows),
+seeded, and dev and held-out never share a claim. Same inputs + same seed =
+same files, so anyone can regenerate them.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import random
+from collections import defaultdict
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+OUT = Path(__file__).resolve().parent / "samples"
+
+
+def stratified(items: list[dict], label_of, sizes: dict[str, int], seed: int) -> dict[str, list[dict]]:
+    """Split items into disjoint samples of the given sizes, each as evenly
+    spread over labels as supply allows."""
+    by_label: dict[str, list[dict]] = defaultdict(list)
+    for it in items:
+        by_label[label_of(it)].append(it)
+    rng = random.Random(seed)
+    for lab in sorted(by_label):
+        rng.shuffle(by_label[lab])
+    pools = {lab: list(v) for lab, v in sorted(by_label.items())}
+    out = {}
+    for split, n in sizes.items():
+        picked: list[dict] = []
+        labels = sorted(pools)
+        i = 0
+        while len(picked) < n and any(pools[lab] for lab in labels):
+            lab = labels[i % len(labels)]
+            if pools[lab]:
+                picked.append(pools[lab].pop())
+            i += 1
+        out[split] = picked
+    return out
+
+
+def fever(sizes: dict[str, int], seed: int) -> dict[str, tuple[list[dict], list[dict]]]:
+    rows = [json.loads(line) for line in (DATA / "fever" / "shared_task_dev.jsonl").read_text().splitlines() if line.strip()]
+    samples = stratified(rows, lambda r: r["label"], sizes, seed)
+    out = {}
+    for split, picked in samples.items():
+        claims, gold = [], []
+        for r in picked:
+            cid = str(r["id"])
+            claims.append({"claim_id": cid, "dataset": "fever", "claim": r["claim"]})
+            groups = []
+            for evset in r.get("evidence") or []:
+                group = sorted({(e[2], e[3]) for e in evset if e[2] is not None})
+                if group and [list(g) for g in group] not in groups:
+                    groups.append([list(g) for g in group])
+            gold.append({"claim_id": cid, "dataset": "fever", "label": r["label"], "evidence": groups})
+        out[split] = (claims, gold)
+    return out
+
+
+def _iso(date: str | None) -> str | None:
+    if not date or date == "None":
+        return None
+    for fmt in ("%d-%m-%Y", "%Y-%m-%d"):
+        try:
+            return datetime.strptime(date, fmt).date().isoformat()
+        except ValueError:
+            pass
+    return None
+
+
+def averitec(sizes: dict[str, int], seed: int, store: Path | None) -> dict[str, tuple[list[dict], list[dict]]]:
+    rows = json.loads((DATA / "averitec" / "dev.json").read_text())
+    for i, r in enumerate(rows):
+        r["_id"] = str(i)  # AVeriTeC claim IDs are positions in the split file
+    if store is not None:  # only claims whose knowledge store we actually have
+        rows = [r for r in rows if (store / f"{r['_id']}.json").exists()]
+    samples = stratified(rows, lambda r: r["label"], sizes, seed)
+    out = {}
+    for split, picked in samples.items():
+        claims, gold = [], []
+        for r in picked:
+            claims.append({
+                "claim_id": r["_id"], "dataset": "averitec", "claim": r["claim"], "claim_date": _iso(r.get("claim_date")),
+                # Not gold: the fact-check article is metadata the adapter uses to keep the verdict out of reach.
+                "exclude_urls": [u for u in (r.get("fact_checking_article"),) if u and u != "None"],
+            })
+            gold.append({"claim_id": r["_id"], "dataset": "averitec", "label": r["label"]})
+        out[split] = (claims, gold)
+    return out
+
+
+def write(dataset: str, result: dict[str, tuple[list[dict], list[dict]]]) -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    for split, (claims, gold) in result.items():
+        for kind, rows in (("claims", claims), ("gold", gold)):
+            path = OUT / f"{dataset}_{split}_{kind}.jsonl"
+            path.write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in rows))
+        labels = defaultdict(int)
+        for g in gold:
+            labels[g["label"]] += 1
+        print(f"{dataset} {split}: {len(claims)} claims {dict(labels)}")
+
+
+def main(argv: list[str] | None = None) -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--dev", type=int, default=10, help="dev claims per dataset (smoke test)")
+    ap.add_argument("--heldout", type=int, default=20, help="held-out claims per dataset (minimum 20)")
+    ap.add_argument("--seed", type=int, default=4995)
+    ap.add_argument("--datasets", nargs="+", default=["fever", "averitec"])
+    ap.add_argument("--averitec-store", type=Path, default=None,
+                    help="only sample AVeriTeC claims that have a knowledge store file here")
+    args = ap.parse_args(argv)
+    sizes = {"dev": args.dev, "heldout": args.heldout}
+    if "fever" in args.datasets:
+        write("fever", fever(sizes, args.seed))
+    if "averitec" in args.datasets:
+        write("averitec", averitec(sizes, args.seed, args.averitec_store))
+
+
+if __name__ == "__main__":
+    main()

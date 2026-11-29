@@ -1,0 +1,10 @@
+{"claim_id": "143", "dataset": "averitec", "label": "Conflicting Evidence/Cherrypicking"}
+{"claim_id": "483", "dataset": "averitec", "label": "Not Enough Evidence"}
+{"claim_id": "386", "dataset": "averitec", "label": "Refuted"}
+{"claim_id": "104", "dataset": "averitec", "label": "Supported"}
+{"claim_id": "288", "dataset": "averitec", "label": "Conflicting Evidence/Cherrypicking"}
+{"claim_id": "210", "dataset": "averitec", "label": "Not Enough Evidence"}
+{"claim_id": "177", "dataset": "averitec", "label": "Refuted"}
+{"claim_id": "221", "dataset": "averitec", "label": "Supported"}
+{"claim_id": "353", "dataset": "averitec", "label": "Conflicting Evidence/Cherrypicking"}
+{"claim_id": "233", "dataset": "averitec", "label": "Not Enough Evidence"}

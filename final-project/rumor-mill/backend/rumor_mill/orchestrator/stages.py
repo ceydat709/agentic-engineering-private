@@ -198,6 +198,7 @@ async def evaluate(ctx: RunContext, round: int | None = None) -> None:
             r = EvidenceRatings()
             if ctx.config.source_evaluator:
                 r.warnings.append("Not rated by the Source Evaluator.")
+        _apply_recency(ctx, e, r)
         e.ratings = r
         ctx.store.save_evidence(ctx.investigation_id, e)
 
@@ -215,6 +216,21 @@ async def evaluate(ctx: RunContext, round: int | None = None) -> None:
                  EvidenceRated(evidence_id=e.id, ratings=e.ratings))
     ctx.evaluated_ids.update(e.id for e in new)
     _finished(ctx, Stage.EVALUATION, "completed", round)
+
+
+def _apply_recency(ctx: RunContext, e: Evidence, r: EvidenceRatings) -> None:
+    """Recency is derived by code from dates (FR-12): days between the source's
+    publication and the claim. Sources published after the claim get a warning,
+    since they may be reporting on the claim itself."""
+    if ctx.claim_date is None:
+        return
+    found = ctx.store.get_source(ctx.investigation_id, e.source_id)
+    published = found[0].published_at if found else None
+    if published is None:
+        return
+    r.recency_days = (ctx.claim_date - published).days
+    if r.recency_days < 0:
+        r.warnings.append("Published after the claim was made.")
 
 
 # ---------------------------------------------------------------------------

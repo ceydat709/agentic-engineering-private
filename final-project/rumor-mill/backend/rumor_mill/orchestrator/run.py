@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import asyncio
 import uuid
+from datetime import datetime
 from dataclasses import dataclass
 from typing import TypedDict
 
@@ -110,12 +111,14 @@ async def run_investigation(
     cost_meter: CostMeter | None = None,
     claim_id: str | None = None,
     original_url: str | None = None,
+    claim_date: datetime | None = None,
 ) -> InvestigationResult:
     """Run one investigation to a lifecycle status. Never leaves it `running`:
     timeouts end inconclusive, cancellation ends cancelled, errors end failed."""
     inv_id = investigation_id or f"inv_{uuid.uuid4().hex[:12]}"
     store.create_investigation(inv_id, claim, config, original_url)
-    ctx = RunContext(inv_id, claim, config, store, llm, retrieval, cost_meter=cost_meter, claim_id=claim_id)
+    ctx = RunContext(inv_id, claim, config, store, llm, retrieval, cost_meter=cost_meter, claim_id=claim_id,
+                     claim_date=claim_date)
     ctx.emit(EventType.INVESTIGATION_STARTED, AgentRole.ORCHESTRATOR,
              InvestigationStarted(claim=claim, config=config, original_url=original_url))
     ctx.emit(EventType.STATUS_CHANGED, AgentRole.ORCHESTRATOR, {"status": InvestigationStatus.RUNNING})

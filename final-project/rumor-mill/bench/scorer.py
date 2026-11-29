@@ -33,7 +33,7 @@ LABEL_MAP = {
         "supported": "Supported",
         "refuted": "Refuted",
         "insufficient_evidence": "Not Enough Evidence",
-        "conflicting_evidence": "Conflicting Evidence/Cherry-picking",
+        "conflicting_evidence": "Conflicting Evidence/Cherrypicking",  # spelled as in the dataset
     },
 }
 LABELS = {ds: sorted(set(m.values())) for ds, m in LABEL_MAP.items()}
