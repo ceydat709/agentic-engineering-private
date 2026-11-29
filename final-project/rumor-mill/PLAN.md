@@ -6,6 +6,17 @@ Requirements: [spec](../design/spec-template.md). Design: [design](../design/des
 
 > The course README still lists demos on December 11. Confirm the date with staff.
 
+## Status (Sun 11/29, early morning)
+
+Everything that doesn't need an API key is built, tested, and on `main`: backend, API, frontend, web/FEVER/AVeriTeC retrieval, harness, scorer, frozen samples. 96 backend tests, 3 frontend unit tests, and the AC-6 browser test pass, all on fakes.
+
+**Blocked, in order of urgency:**
+1. **OpenAI key:** the team key returns `401 Incorrect API key` (likely revoked or rotated after Studio 10). Ask staff for a working one. Every real run waits on this.
+2. **Tavily key** for live web search in the app demo: free at app.tavily.com.
+3. **AVeriTeC knowledge store:** gated on Hugging Face; someone has to request access (see Part 3).
+
+Per-person remaining work is in each part's file. The setup walkthrough checklist (AC-11) is [plan/ac11-setup-walkthrough.md](plan/ac11-setup-walkthrough.md).
+
 ## Scope: the full spec, nothing cut
 
 We build everything in the spec, stretch goals included. To fit that into six days, we front-load: the backend core and contracts get done **Saturday night and Sunday**, so the rest of the week goes to real runs, the benchmark, and polish.

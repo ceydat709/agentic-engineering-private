@@ -1,51 +1,26 @@
-# Part 3: Retrieval adapters and evaluation (Ceyda)
+# Part 3: Retrieval and evaluation (Ceyda)
 
 Shared plan: [PLAN.md](../PLAN.md). Demo: Friday, December 4.
 
-Part 3 builds the real evidence sources and the benchmark. It needs two things from Part 1: the `RetrievalAdapter` interface with its fake (tonight), and `run_investigation` (Sunday). Hard checks and the citation validator moved to Part 1, so the orchestrator doesn't wait on this part.
+**Status (Sun 11/29):** the retrieval adapters, harness, scorer, and samples are built and on `main` (Nicole, over the weekend). What's left is the part that needs a person: getting AVeriTeC access, checking the scorers against the official ones, running the benchmark, and the analysis.
 
-**Update Sat night:** both hand-offs are on `main`: `retrieval/base.py` (interface; `fake.py` is a working example) and `run_investigation` (usage in the README). The web adapter goes in `retrieval/web.py` as a class `WebRetrieval()`; the API loads it when `RUMOR_MILL_RETRIEVAL=web`.
+## Done
 
-**Update Sun 11/29:** the harness and scorer are also done (`bench/harness.py`, `bench/scorer.py`, tests in `backend/tests/test_bench.py`; usage in the README). What's left for this part is the data: the corpora, the FEVER and AVeriTeC adapters, the claim/gold sample files, and running the benchmark. The harness loads `FeverRetrieval()` from `retrieval/fever.py` and `AveritecRetrieval(claim_id)` from `retrieval/averitec.py`; both must follow the one-sentence-per-line contract in `retrieval/base.py`.
+- [x] Web adapter (`retrieval/web.py`): Tavily + Trafilatura, private-address guard, offline tests.
+- [x] FEVER: downloaded `wiki-pages.zip` and `shared_task_dev.jsonl` to `data/fever/` (gitignored). Index built on Nicole's machine: 5,396,106 pages in 8 minutes, 6.8 GB. **On your machine, download and build it again** (`python -m rumor_mill.retrieval.fever build`, see the module docstring).
+- [x] FEVER adapter (`retrieval/fever.py`): exact titles, then title BM25, then all-terms text; median 1 ms per search; gold page in the top 5 for 18/19 sample claims. Documents are one sentence per line, so citations carry FEVER (page, sentence) IDs.
+- [x] AVeriTeC adapter (`retrieval/averitec.py`): BM25 over one claim's knowledge store; drops the claim's own fact-check article, including archived copies. Tested on a fake store only.
+- [x] Claims `data/averitec/dev.json` (500 claims, from the authors' GitHub repo).
+- [x] Samples frozen (`bench/make_samples.py`, seed 4995): 10 dev and 20 held-out claims per dataset, label-stratified, disjoint; claims and gold in separate files.
+- [x] Harness (`bench/harness.py`) and scorer (`bench/scorer.py`), with tests for leakage (AC-8), regeneration (AC-9), and spend caps (AC-10).
+- [x] Claim dates: evidence recency in days, with a warning when a source was published after the claim.
 
-The biggest time risk is the corpora, so start the downloads first.
+## Left for you
 
-## Folders
-
-```text
-backend/rumor_mill/retrieval/fever.py, averitec.py   (web.py is done)
-bench/
-```
-
-## Sat 11/28 – Sun 11/29
-
-- [ ] Start downloading the FEVER pre-processed Wikipedia pages and the AVeriTeC data + knowledge store, outside git.
-- [ ] Build the FEVER index: SQLite FTS5 over the full dump (it takes hours; run it in the background). No subset from gold evidence pages.
-- [ ] Check the AVeriTeC date rules and that the knowledge store can't surface the claim's own fact-check.
-- [x] Web adapter: Tavily search + Trafilatura extraction, implementing `RetrievalAdapter`. HTTP(S) GET only, block localhost and private addresses. **Done by Nicole (Sun 11/29)** in `retrieval/web.py`, with offline tests in `tests/test_web_retrieval.py`. Not yet run against live Tavily (no key).
-
-## Mon 11/30
-
-- [ ] FEVER adapter: passages keep page ID and sentence ID.
-- [ ] AVeriTeC adapter: per-claim knowledge store only.
-- [x] `bench/harness.py`: `--config B0..B3 --dataset fever|averitec --split dev|heldout --cap-usd --concurrency`. Concurrent, saves each run as it finishes, stops at the cap.
-- [x] `bench/scorer.py`: label mapping (FR-30), accuracy, macro-F1, citation validity, pre/post-debate change, harmful revisions, cost per accepted run.
-- [x] Gold labels in a separate file only the scorer reads.
-- [x] Tests: AC-8 leakage, AC-10 spend cap.
-- [ ] Run the smoke test with Nicole once the model and budget are confirmed.
-
-## Tue 12/1
-
-- [ ] Freeze dev and held-out samples (stratified by label; 20 FEVER + 20 AVeriTeC minimum, more if the smoke test shows it fits).
-- [ ] Start the held-out benchmark ($13 cap).
-- [ ] FEVER official evidence score.
-
-## Wed 12/2
-
-- [ ] Finish the benchmark; reliability repeats (5 claims × 3 runs × B0 and B3).
-- [ ] Official AVeriTeC score.
-- [x] Results-table regeneration script (`bench.scorer --check`). Commit the real table once the benchmark has run (AC-9).
-
-## Thu 12/3
-
-- [ ] Analysis for the demo: what communication helped or harmed, with sample sizes. Rehearse.
+- [ ] **AVeriTeC knowledge store.** It's on the gated Hugging Face dataset `chenxwh/AVeriTeC`: sign in, accept the terms, download the **dev** knowledge store, and unpack it so each claim is `<store>/<claim_id>.json`. Set `RUMOR_MILL_AVERITEC_STORE` to that folder and run one claim through the adapter. If the files' format differs from the adapter's docstring, fix the loader.
+- [ ] **AVeriTeC date rule:** check whether the store can contain pages published after the claim date, and what the task allows. Today such sources get a warning but stay citable.
+- [ ] **FEVER scorer:** `bench/scorer.py::fever_score` is a simplified FEVER score. Compare it with the official `fever-scorer` on a few records before reporting it.
+- [ ] **Official AVeriTeC score** (stretch). Our output has no question-answer pairs; check whether the FAQ's question-less format can be scored.
+- [ ] **Smoke test** (once the key works): `bench.harness` on `*_dev_claims.jsonl`, B3 on all 20, B0–B2 on 5 each, `--cap-usd` set. Then set the token cap and the held-out size from the measured cost.
+- [ ] **Held-out benchmark** (Tue–Wed): all four configs on both datasets, then reliability repeats (5 claims × 3 runs × B0 and B3). Commit `runs.jsonl` and the scorer's results; `bench.scorer --check` must pass.
+- [ ] **Analysis for the demo:** what communication helped or harmed (pre/post-debate accuracy, harmful revisions), with sample sizes. Note next to the results that the FEVER search tuning was checked on dev *and* held-out claims (see `fever.py`).
