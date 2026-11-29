@@ -15,6 +15,51 @@ uv pip install -e ".[dev]"
 
 No API keys are needed for tests: they run on `FakeLLM` and `FakeRetrieval`.
 
+## Run the API
+
+Keyless demo mode (fake agents over a tiny fake corpus; the default, so the frontend can develop against a real server):
+
+```bash
+cd final-project/rumor-mill/backend
+.venv/bin/uvicorn --factory rumor_mill.api.app:create_app --host 127.0.0.1 --port 8000
+```
+
+Then try the claim "The Great Wall of China is visible from space with the naked eye."
+
+| Env var | Values | Default |
+|---|---|---|
+| `RUMOR_MILL_LLM` | `fake`, `openai` | `fake` |
+| `RUMOR_MILL_RETRIEVAL` | `fake`, `web` | `fake` |
+| `RUMOR_MILL_DB` | SQLite URL | `sqlite:///rumor_mill.sqlite` (gitignored) |
+| `RUMOR_MILL_FAKE_DELAY` | seconds per fake model call | `0.4` |
+| `OPENAI_API_KEY` | only with `RUMOR_MILL_LLM=openai` | unset |
+| `RUMOR_MILL_PRICE_INPUT_PER_MTOK`, `RUMOR_MILL_PRICE_OUTPUT_PER_MTOK` | USD per million tokens, for spend caps | unset |
+
+**Do not set `RUMOR_MILL_LLM=openai` until the team has confirmed the model and budget.** That client has not been run against the real API yet.
+
+## API
+
+| Endpoint | Purpose |
+|---|---|
+| `POST /api/investigations` `{"claim": "..."}` | Start; `409` if one is already running |
+| `GET /api/investigations` | Past investigations, newest first |
+| `GET /api/investigations/{id}` | Status and summary |
+| `GET /api/investigations/{id}/events` | SSE; resumes after `Last-Event-ID` (or `?after=N`); closes after the final status |
+| `GET /api/investigations/{id}/graph` | `{nodes, edges}` rebuilt from events |
+| `GET /api/investigations/{id}/report` | Verdict, resolved citations, positions, excluded evidence |
+| `POST /api/investigations/{id}/cancel` | Cancel a running investigation |
+| `POST /api/claims/extract` `{"url": "..."}` | Propose one claim from an article (needs `RUMOR_MILL_RETRIEVAL=web`) |
+
+## Calling the orchestrator directly (benchmark harness)
+
+```python
+from rumor_mill.orchestrator import run_investigation
+from rumor_mill.schemas import RunConfig
+result = await run_investigation(claim, RunConfig(config_id="B2"), retrieval, llm, store,
+                                 claim_id="fever-123", cost_meter=meter)
+# result.status, result.verdict, result.usage
+```
+
 ## Shared contracts
 
 - `backend/rumor_mill/events.py`: event envelope, event types, payloads, and how each event maps onto the graph.

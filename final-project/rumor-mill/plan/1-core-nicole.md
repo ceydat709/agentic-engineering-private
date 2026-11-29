@@ -23,21 +23,23 @@ README.md
 - [x] `llm/`: `LLMClient` interface, scriptable `FakeLLM` that records every input, `CostMeter` with caps
 - [x] `store/`: SQLite tables, event writer with gap-free sequence numbers, persist-before-notify, fail-on-restart
 - [x] `tests/fixtures/sample_run.jsonl`: one full B3 run covering every event type, generated through the real store
-- [ ] `retrieval/base.py` + `fake.py`: `RetrievalAdapter` interface (`search`, `open`) and a scriptable fake → **push tonight for Ceyda**
-- [ ] `checks/`: quote match, canonical URL + hash dedupe, availability, dates, citation validator, corroboration count
+- [x] `retrieval/base.py` + `fake.py`: `RetrievalAdapter` interface (`search`, `open`) and a scriptable fake → **push tonight for Ceyda**
+- [x] `checks/`: quote match, canonical URL + hash dedupe, availability, dates, citation validator, corroboration count
 
-## Sun 11/29: the whole backend on fakes
+## Sun 11/29: the whole backend on fakes (done early, Sat night)
 
-- [ ] Agents: step loop for Research, Skeptic, and Single (B0); Source Evaluator; Adjudicator. One repair attempt on invalid output.
-- [ ] Orchestrator: parallel isolated first pass, evaluation, bounded debate with early stop, adjudication with one recheck, 20% token reserve, time limits, cancel. B0–B3 via flags. Exposed as `run_investigation(claim, config, retrieval, llm, store)`.
-- [ ] API: all routes from the design, SSE resuming from `Last-Event-ID`, conflict on a second run, localhost only, `fail_unfinished` on startup.
-- [ ] `POST /api/claims/extract` (FR-2): fetch a URL through the web adapter, extract one candidate claim for the user to confirm.
-- [ ] Tests: AC-2 isolation, AC-3 citations, AC-4 limits, AC-5 statuses (including a process kill), AC-7 injection fixtures.
-- [ ] Push and tell Jenna and Ceyda that `run_investigation` and the API are live.
+- [x] Agents: step loop for Research, Skeptic, and Single (B0); Source Evaluator; Adjudicator. One repair attempt on invalid output.
+- [x] Orchestrator: parallel isolated first pass, evaluation, bounded debate with early stop, adjudication with one recheck, 20% token reserve, time limits, cancel. B0–B3 via flags. Exposed as `run_investigation(claim, config, retrieval, llm, store)`.
+- [x] API: all routes from the design, SSE resuming from `Last-Event-ID`, conflict on a second run, localhost only, `fail_unfinished` on startup.
+- [x] `POST /api/claims/extract` (FR-2): fetch a URL through the web adapter, extract one candidate claim for the user to confirm.
+- [x] Tests: AC-2 isolation, AC-3 citations, AC-4 limits, AC-5 statuses (including a process kill), AC-7 injection fixtures.
+- [x] Push and tell Jenna and Ceyda that `run_investigation` and the API are live.
 
 ## Mon 11/30: real model
 
-- [ ] OpenAI client (structured output, transport retries only), real prompts for all roles, retrieved text in delimited data blocks.
+- [x] OpenAI client written (`llm/openai_client.py`); not yet run against the real API.
+
+- [ ] First prompts are in `agents/prompts.py` (v1). Tune them on smoke-test output.
 - [ ] **Before any real call:** the team confirms `gpt-5.6-luna`, its prices, and the remaining budget.
 - [ ] Smoke test with Ceyda's harness: 20 dev claims in B3, 5 each in B0–B2, $7 cap.
 

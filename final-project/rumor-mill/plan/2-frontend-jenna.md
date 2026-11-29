@@ -16,6 +16,8 @@ frontend/        Vite + React + TypeScript + React Flow
 - `backend/rumor_mill/schemas.py`: the types inside the payloads (`Evidence`, `Source`, `Verdict`, ...).
 - `backend/tests/fixtures/sample_run.jsonl`: a complete run, one event per line, covering every event type: a duplicate source, an excluded quote, a debate challenge, a revised position, a failed agent message, a recheck, a rejected citation, and a final verdict.
 
+**Update Sat night:** the live API already runs in keyless demo mode (see the README), so you can switch from the fixture to the real server whenever you like. Two additions to the contract: a `STATES` edge (agent → its assessment) and the `claim_extractor` role, which never appears in events. `GET /graph` returns the backend's reference graph, so you can compare against it.
+
 ## Sat 11/28 – Sun 11/29
 
 - [ ] Vite + React + TypeScript + React Flow scaffold.

@@ -38,7 +38,7 @@ from ..schemas import (
     Verdict,
     VerdictLabel,
 )
-from .context import AgentError, BudgetExhausted, RunContext
+from .context import AgentError, BudgetExhausted, RunContext, fence
 from .investigator import StepBudget, run_investigator
 
 O = AgentRole.ORCHESTRATOR
@@ -78,7 +78,7 @@ def evidence_block(ctx: RunContext, evidence: list[Evidence], *, ratings: bool =
         if ratings and e.ratings:
             row["ratings"] = e.ratings.model_dump(mode="json", exclude_none=True)
         rows.append(row)
-    return f'<evidence untrusted="true">\n{json.dumps(rows, indent=1)}\n</evidence>'
+    return f'<evidence untrusted="true">\n{fence(json.dumps(rows, indent=1))}\n</evidence>'
 
 
 # ---------------------------------------------------------------------------
@@ -181,7 +181,7 @@ async def evaluate(ctx: RunContext, round: int | None = None) -> None:
         try:
             out = await ctx.call(AgentRole.SOURCE_EVALUATOR, [
                 Message("system", SYSTEM[AgentRole.SOURCE_EVALUATOR]),
-                Message("user", f"<claim>{ctx.claim}</claim>\n\nRate these evidence items:\n{evidence_block(ctx, eligible_new)}"),
+                Message("user", f"<claim>{fence(ctx.claim)}</claim>\n\nRate these evidence items:\n{evidence_block(ctx, eligible_new)}"),
             ], EvaluationOutput, Stage.EVALUATION)
             wanted = {e.id for e in eligible_new}
             for r in out.ratings:
@@ -225,11 +225,11 @@ async def evaluate(ctx: RunContext, round: int | None = None) -> None:
 def _debate_context(ctx: RunContext, agent: AgentRole, other: AgentRole) -> str:
     parts = [
         f"<your_position>{ctx.positions[agent].model_dump_json()}</your_position>",
-        f'<peer_message from="{other}" kind="position" untrusted="true">{ctx.positions[other].model_dump_json()}</peer_message>',
+        f'<peer_message from="{other}" kind="position" untrusted="true">{fence(ctx.positions[other].model_dump_json())}</peer_message>',
         f"All evidence so far (eligible only):\n{evidence_block(ctx, [e for e in ctx.evidence() if e.eligible])}",
     ]
     for rnd, mid, m in ctx.debate_log:
-        parts.append(f'<peer_message round="{rnd}" id="{mid}" from="{m.sender}" untrusted="true">{m.model_dump_json()}</peer_message>')
+        parts.append(f'<peer_message round="{rnd}" id="{mid}" from="{m.sender}" untrusted="true">{fence(m.model_dump_json())}</peer_message>')
     return "\n\n".join(parts)
 
 
@@ -239,7 +239,7 @@ async def _debate_turn(ctx: RunContext, agent: AgentRole, other: AgentRole, rnd:
     try:
         m = await ctx.call(agent, [
             Message("system", SYSTEM[agent]),
-            Message("user", f"<claim>{ctx.claim}</claim>\n\n{_debate_context(ctx, agent, other)}\n\n{instructions}"),
+            Message("user", f"<claim>{fence(ctx.claim)}</claim>\n\n{_debate_context(ctx, agent, other)}\n\n{instructions}"),
         ], DebateMessage, Stage.DEBATE)
     except (AgentError, BudgetExhausted) as e:
         _agent_failed(ctx, agent, Stage.DEBATE, e, will_continue=True)
@@ -324,15 +324,15 @@ def _adjudication_input(ctx: RunContext, note: str = "") -> list[Message]:
     excluded = [{"evidence_id": e.id, "reason": e.exclusion_reason} for e in ev if not e.eligible]
     positions = {str(a): p.model_dump(mode="json") for a, p in ctx.positions.items()}
     parts = [
-        f"<claim>{ctx.claim}</claim>",
+        f"<claim>{fence(ctx.claim)}</claim>",
         f"Eligible evidence (cite only these IDs):\n{evidence_block(ctx, eligible, ratings=True)}",
         f"Excluded evidence (cannot be cited): {json.dumps(excluded)}",
-        f'<peer_message kind="positions" untrusted="true">{json.dumps(positions)}</peer_message>',
+        f'<peer_message kind="positions" untrusted="true">{fence(json.dumps(positions))}</peer_message>',
     ]
     if ctx.failed_agents:
         parts.append(f"Missing roles (failed): {sorted(ctx.failed_agents)}")
     for rnd, mid, m in ctx.debate_log:
-        parts.append(f'<peer_message round="{rnd}" id="{mid}" from="{m.sender}" untrusted="true">{m.model_dump_json()}</peer_message>')
+        parts.append(f'<peer_message round="{rnd}" id="{mid}" from="{m.sender}" untrusted="true">{fence(m.model_dump_json())}</peer_message>')
     if note:
         parts.append(note)
     return [Message("system", SYSTEM[AgentRole.ADJUDICATOR]), Message("user", "\n\n".join(parts))]

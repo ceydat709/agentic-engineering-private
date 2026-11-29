@@ -8,6 +8,7 @@ writes events through RunContext.emit().
 from __future__ import annotations
 
 import itertools
+import re
 import time
 from datetime import UTC, datetime
 from dataclasses import dataclass, field
@@ -25,6 +26,14 @@ from ..store import Store
 T = TypeVar("T", bound=BaseModel)
 
 DOC_CHARS_FOR_MODEL = 12_000  # model sees at most this much of a document; checks use all of it
+
+_BLOCK_TAG = re.compile(r"<(/?)(retrieved_document|evidence|peer_message|search_results|claim|your_position)\b", re.I)
+
+
+def fence(untrusted: str) -> str:
+    """Escape our own block tags inside untrusted text, so a page can't close
+    its data block early and pose as instructions (AC-7)."""
+    return _BLOCK_TAG.sub(lambda m: f"&lt;{m.group(1)}{m.group(2)}", untrusted)
 
 
 class AgentError(RuntimeError):

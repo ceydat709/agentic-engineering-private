@@ -15,12 +15,17 @@ Graph mapping (FR-22), for the frontend:
                             SUPPORTS / REFUTES edge evidence -> claim (by stance)
   hard_check_result      -> mark evidence eligible or excluded (keep it visible)
   evidence_rated         -> ratings + warnings on the evidence node
-  position_stated        -> Assessment node for that agent; CITES edges to evidence
+  position_stated        -> Assessment node for that agent; STATES edge agent -> assessment;
+                            CITES edges to evidence
   debate_message         -> CHALLENGES edge sender -> each evidence_id
                             (when requested_action is challenge)
   position_revised       -> new Assessment node; REVISES edge new -> previous
-  verdict_issued         -> Assessment node for the adjudicator; CITES edges
+  verdict_issued         -> Assessment node "verdict"; STATES edge from the adjudicator; CITES edges
   citation_rejected      -> mark that citation as rejected in the report
+
+STATES is not in FR-22's edge list; it links an agent to its own assessments
+so they don't float unattached. rumor_mill/graph.py is the reference builder
+(GET /api/investigations/{id}/graph returns its output).
 """
 
 from __future__ import annotations

@@ -32,8 +32,8 @@ Each part depends on the others in as few places as possible:
 | Hand-off | From → To | Status |
 |---|---|---|
 | `events.py`, `schemas.py`, `sample_run.jsonl` | Part 1 → Parts 2, 3 | **Done (Sat 11/28)** |
-| `RetrievalAdapter` interface + `FakeRetrieval` | Part 1 → Part 3 | Sat 11/28 (tonight) |
-| `run_investigation(...)` on fakes + REST/SSE API | Part 1 → Parts 2, 3 | Sun 11/29 |
+| `RetrievalAdapter` interface + `FakeRetrieval` | Part 1 → Part 3 | **Done (Sat 11/28)** |
+| `run_investigation(...)` on fakes + REST/SSE API | Part 1 → Parts 2, 3 | **Done (Sat 11/28)**. See README |
 
 The parts:
 

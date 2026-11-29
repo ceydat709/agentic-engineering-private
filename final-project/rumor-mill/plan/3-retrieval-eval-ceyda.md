@@ -4,6 +4,8 @@ Shared plan: [PLAN.md](../PLAN.md). Demo: Friday, December 4.
 
 Part 3 builds the real evidence sources and the benchmark. It needs two things from Part 1: the `RetrievalAdapter` interface with its fake (tonight), and `run_investigation` (Sunday). Hard checks and the citation validator moved to Part 1, so the orchestrator doesn't wait on this part.
 
+**Update Sat night:** both hand-offs are on `main`: `retrieval/base.py` (interface; `fake.py` is a working example) and `run_investigation` (usage in the README). The web adapter goes in `retrieval/web.py` as a class `WebRetrieval()`; the API loads it when `RUMOR_MILL_RETRIEVAL=web`.
+
 The biggest time risk is the corpora, so start the downloads first.
 
 ## Folders

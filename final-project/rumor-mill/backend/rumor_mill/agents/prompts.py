@@ -62,6 +62,12 @@ SYSTEM: dict[AgentRole, str] = {
         "report real disagreement as unresolved. Describe uncertainty in words; never give a "
         "probability or confidence number." + _DATA_RULES
     ),
+    AgentRole.CLAIM_EXTRACTOR: (
+        "Extract the single most central, checkable factual claim from the article. Rewrite it as one "
+        "self-contained sentence (resolve pronouns, keep the original meaning, add no new facts). "
+        "Copy the source sentence exactly into quote. If there is no checkable factual claim, set claim "
+        "to null and explain why." + _DATA_RULES
+    ),
 }
 
 DEBATE_INSTRUCTIONS = (

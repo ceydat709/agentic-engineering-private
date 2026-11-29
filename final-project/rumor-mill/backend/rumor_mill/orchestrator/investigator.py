@@ -27,7 +27,7 @@ from ..schemas import (
     SearchStep,
     Stage,
 )
-from .context import DOC_CHARS_FOR_MODEL, AgentError, RunContext
+from .context import DOC_CHARS_FOR_MODEL, AgentError, RunContext, fence
 
 
 @dataclass
@@ -51,7 +51,7 @@ def _hits_block(query: str, results: list[SearchResult]) -> str:
         {"result_id": r.result_id, "title": r.title, "url": r.url or r.benchmark_doc_id, "snippet": r.snippet}
         for r in results
     ]
-    return f'<search_results query={json.dumps(query)}>\n{json.dumps(rows, indent=1)}\n</search_results>'
+    return f'<search_results query={json.dumps(fence(query))}>\n{fence(json.dumps(rows, indent=1))}\n</search_results>'
 
 
 async def _search(ctx: RunContext, agent: AgentRole, stage: Stage, query: str, st: InvestigatorState) -> str:
@@ -88,8 +88,8 @@ async def _open(ctx: RunContext, agent: AgentRole, stage: Stage, result_id: str,
     text = doc.text[:DOC_CHARS_FOR_MODEL]
     more = "\n[document truncated for length]" if len(doc.text) > DOC_CHARS_FOR_MODEL else ""
     return (
-        f'<retrieved_document source_id="{source.id}" title={json.dumps(doc.title or "")} untrusted="true">\n'
-        f"{text}{more}\n</retrieved_document>"
+        f'<retrieved_document source_id="{source.id}" title={json.dumps(fence(doc.title or ""))} untrusted="true">\n'
+        f"{fence(text)}{more}\n</retrieved_document>"
     )
 
 
@@ -136,7 +136,7 @@ async def run_investigator(
     filled in by code) and the IDs of the evidence it added."""
     st = InvestigatorState()
     searches, documents = budget.searches, budget.documents
-    user = [f"<claim>{ctx.claim}</claim>", task]
+    user = [f"<claim>{fence(ctx.claim)}</claim>", task]
     if shared_context:
         user.append(shared_context)
     # Follow-up queries requested in debate are run by code, within the cap.

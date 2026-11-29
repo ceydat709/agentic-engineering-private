@@ -38,6 +38,7 @@ class AgentRole(StrEnum):
     ADJUDICATOR = "adjudicator"
     SINGLE = "single"  # B0 baseline agent
     ORCHESTRATOR = "orchestrator"  # code, not a model
+    CLAIM_EXTRACTOR = "claim_extractor"  # FR-2: pulls one claim from a URL; never in events
 
 
 class VerdictLabel(StrEnum):
@@ -313,6 +314,14 @@ class RecheckDecision(_Model):
 
 class AdjudicatorOutput(_Model):
     output: Annotated[VerdictDecision | RecheckDecision, Field(discriminator="decision")]
+
+
+class ClaimExtraction(_Model):
+    """FR-2: one candidate claim from an article, for the user to confirm."""
+
+    claim: str | None  # None if the page has no checkable factual claim
+    quote: str | None = None  # the sentence the claim came from
+    reason: str
 
 
 # ---------------------------------------------------------------------------
