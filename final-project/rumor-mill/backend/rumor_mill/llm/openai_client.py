@@ -1,14 +1,17 @@
-"""OpenAI client using structured outputs.
+"""OpenAI client using structured outputs (strict JSON schema).
 
-NOT YET RUN against the real API: the course requires the team to confirm the
-model provider before any real call. The first smoke test will exercise it.
+The model gets a strict-mode-compatible copy of each response schema; the
+reply is then validated with the full Pydantic model (discriminators and all),
+so a malformed reply raises ValidationError and the orchestrator's one repair
+attempt handles it.
+
 Reads OPENAI_API_KEY from the environment; the key is never put in a prompt.
 """
 
 from __future__ import annotations
 
-import asyncio
-from typing import TypeVar
+import copy
+from typing import Any, TypeVar
 
 from pydantic import BaseModel
 
@@ -18,32 +21,61 @@ from .base import LLMRequest, LLMResponse
 T = TypeVar("T", bound=BaseModel)
 
 
+def strict_schema(model: type[BaseModel]) -> dict[str, Any]:
+    """Pydantic schema -> OpenAI strict mode: every property required,
+    no additionalProperties, anyOf instead of oneOf, no defaults or
+    discriminators, enum instead of const."""
+    from openai.lib._pydantic import to_strict_json_schema
+
+    schema = copy.deepcopy(to_strict_json_schema(model))
+
+    def clean(o: Any) -> Any:
+        if isinstance(o, dict):
+            o.pop("default", None)
+            o.pop("discriminator", None)
+            if "oneOf" in o:
+                o["anyOf"] = o.pop("oneOf")
+            if "const" in o:
+                o["enum"] = [o.pop("const")]
+            if "properties" in o:
+                o["required"] = list(o["properties"])
+                o["additionalProperties"] = False
+            for v in o.values():
+                clean(v)
+        elif isinstance(o, list):
+            for v in o:
+                clean(v)
+        return o
+
+    return clean(schema)
+
+
 class OpenAIClient:
-    def __init__(self, model: str = "gpt-5.6-luna", max_retries: int = 2, timeout: float = 60.0) -> None:
+    def __init__(self, model: str = "gpt-5.6-luna", max_retries: int = 2, timeout: float = 120.0) -> None:
         from openai import AsyncOpenAI
 
         # Transport retries live here and only here (design: no other layer retries).
         self._client = AsyncOpenAI(max_retries=max_retries, timeout=timeout)
         self.model = model
         self.calls: list[LLMRequest] = []  # recorded inputs, for AC-7/AC-8 scans on real runs
+        self._schemas: dict[type[BaseModel], dict[str, Any]] = {}
+
+    def _format(self, model: type[BaseModel]) -> dict[str, Any]:
+        if model not in self._schemas:
+            self._schemas[model] = {"type": "json_schema", "name": model.__name__,
+                                    "schema": strict_schema(model), "strict": True}
+        return self._schemas[model]
 
     async def complete(self, request: LLMRequest, response_model: type[T]) -> LLMResponse[T]:
         self.calls.append(request)
-        resp = await self._client.responses.parse(
+        resp = await self._client.responses.create(
             model=self.model,
             input=[{"role": m.role, "content": m.content} for m in request.messages],
-            text_format=response_model,
+            text={"format": self._format(response_model)},
         )
-        parsed = resp.output_parsed
-        if parsed is None:
-            # Refusal or empty output: surface as invalid output so the
-            # orchestrator's single repair attempt handles it.
-            response_model.model_validate({})  # raises ValidationError
-        usage = Usage(
-            input_tokens=getattr(resp.usage, "input_tokens", 0) or 0,
-            output_tokens=getattr(resp.usage, "output_tokens", 0) or 0,
-        )
+        u = resp.usage
+        usage = Usage(input_tokens=getattr(u, "input_tokens", 0) or 0,
+                      output_tokens=getattr(u, "output_tokens", 0) or 0)
+        # Raises ValidationError on refusal/empty/malformed output -> repair path.
+        parsed = response_model.model_validate_json(resp.output_text or "{}")
         return LLMResponse(parsed=parsed, usage=usage)
-
-
-_ = asyncio
