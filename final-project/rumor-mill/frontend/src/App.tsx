@@ -28,7 +28,12 @@ export default function App() {
   const [filters, setFilters] = useState<Filters>({
     agents: new Set(ALL_AGENTS), stances: new Set(ALL_STANCES), showExcluded: true, showSources: true,
   });
-  const stopStream = useRef<(() => void) | null>(null);
+  const stream = useRef<{ close: () => void; drop: () => void } | null>(null);
+  const reconnects = useRef(0);
+  const onConn = useCallback((s: "open" | "reconnecting" | "closed") => {
+    if (s === "reconnecting") reconnects.current += 1;
+    setConn(s);
+  }, []);
 
   // ---- data --------------------------------------------------------------
   const addEvent = useCallback((ev: RumorEvent) => {
@@ -42,17 +47,18 @@ export default function App() {
   }, []);
 
   const open = useCallback((id: string) => {
-    stopStream.current?.();
+    stream.current?.close();
     setEvents([]); setSelected(null); setCursor(null); setPlaying(false); setError(null);
     setInvId(id);
-    stopStream.current = streamEvents(id, addEvent, setConn);
-  }, [addEvent]);
+    reconnects.current = 0;
+    stream.current = streamEvents(id, addEvent, onConn);
+  }, [addEvent, onConn]);
 
   const refreshPast = useCallback(() => { api.list().then(setPast).catch(() => setPast([])); }, []);
-  useEffect(() => { refreshPast(); return () => stopStream.current?.(); }, [refreshPast]);
+  useEffect(() => { refreshPast(); return () => stream.current?.close(); }, [refreshPast]);
 
   const loadFixture = () => {
-    stopStream.current?.();
+    stream.current?.close();
     setInvId(null); setConn("idle"); setSelected(null); setError(null);
     setEvents(parseJsonl(fixtureText));
     setCursor(0); setPlaying(true); // play it back as if live
@@ -73,6 +79,14 @@ export default function App() {
   const report = useMemo(() => deriveReport(shown, graph), [shown, graph]);
   const running = report.status === "running";
   useEffect(() => { if (report.status && TERMINAL.includes(report.status)) refreshPast(); }, [report.status, refreshPast]);
+
+  // Test hook for the AC-6 browser test: what the UI currently shows.
+  useEffect(() => {
+    (window as any).__rumorMill = {
+      invId, graph, status: report.status, events: shown.length, reconnects: reconnects.current,
+      drop: () => stream.current?.drop(),
+    };
+  }, [invId, graph, report.status, shown.length, conn]);
 
   const select = (kind: "node" | "edge", id: string) => { setSelected({ kind, id }); setTab("inspector"); };
 

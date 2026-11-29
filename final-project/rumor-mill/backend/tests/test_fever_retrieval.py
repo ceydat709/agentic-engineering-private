@@ -55,6 +55,12 @@ async def test_search_ranks_title_and_opens_sentence_per_line(db):
     assert doc.benchmark_doc_id == "Great_Wall_of_China" and doc.title == "Great Wall of China"
 
 
+async def test_title_lookup_handles_possessives_and_disambiguation(db):
+    r = FeverRetrieval(db)
+    assert (await r.search("Great Wall of China's length"))[0].benchmark_doc_id == "Great_Wall_of_China"
+    assert (await r.search("Nikolaj Coster-Waldau acts."))[0].benchmark_doc_id == "Nikolaj_Coster-Waldau"
+
+
 async def test_missing_page_and_empty_query(db):
     r = FeverRetrieval(db)
     from rumor_mill.retrieval import SearchResult

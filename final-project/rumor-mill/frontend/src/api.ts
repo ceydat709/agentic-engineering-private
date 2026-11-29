@@ -36,31 +36,47 @@ export const api = {
     }).then((r) => json<{ url: string; title: string | null; claim: string | null; quote: string | null; reason: string }>(r)),
 };
 
-/** Stream an investigation's events. The browser's EventSource reconnects on
- *  its own and sends Last-Event-ID, so the server resumes after the last event
- *  received; the caller dedupes by sequence. Closes after the final status. */
+/** Stream an investigation's events. On any connection error the stream is
+ *  reopened after the last event received (`?after=N`), so nothing is missed
+ *  or repeated; the caller still dedupes by sequence. Closes after the final
+ *  status. `drop()` cuts the connection on purpose (used by the AC-6 test). */
 export function streamEvents(
   id: string,
   onEvent: (e: RumorEvent) => void,
   onState: (s: "open" | "reconnecting" | "closed") => void,
-): () => void {
-  const es = new EventSource(`/api/investigations/${id}/events`);
+): { close: () => void; drop: () => void } {
+  let es: EventSource | null = null;
+  let lastSeq = 0;
   let closed = false;
+  let retry: ReturnType<typeof setTimeout> | null = null;
+
   const close = () => {
-    if (!closed) {
-      closed = true;
-      es.close();
-      onState("closed");
-    }
+    if (closed) return;
+    closed = true;
+    if (retry) clearTimeout(retry);
+    es?.close();
+    onState("closed");
   };
-  es.onopen = () => onState("open");
-  es.onerror = () => { if (!closed) onState("reconnecting"); };
-  for (const t of EVENT_TYPES) {
-    es.addEventListener(t, (msg) => {
-      const ev = JSON.parse((msg as MessageEvent).data) as RumorEvent;
-      onEvent(ev);
-      if (ev.event_type === "status_changed" && TERMINAL.includes(ev.payload.status)) close();
-    });
+  const reconnect = () => {
+    if (closed) return;
+    es?.close();
+    onState("reconnecting");
+    retry = setTimeout(connect, 1000);
+  };
+  function connect() {
+    if (closed) return;
+    es = new EventSource(`/api/investigations/${id}/events?after=${lastSeq}`);
+    es.onopen = () => onState("open");
+    es.onerror = reconnect; // our own retry, so resume always uses the last sequence we processed
+    for (const t of EVENT_TYPES) {
+      es.addEventListener(t, (msg) => {
+        const ev = JSON.parse((msg as MessageEvent).data) as RumorEvent;
+        lastSeq = Math.max(lastSeq, ev.sequence);
+        onEvent(ev);
+        if (ev.event_type === "status_changed" && TERMINAL.includes(ev.payload.status)) close();
+      });
+    }
   }
-  return close;
+  connect();
+  return { close, drop: reconnect };
 }

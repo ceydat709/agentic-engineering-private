@@ -10,3 +10,5 @@ node_modules/
 dist/
 .pytest_cache/
 *.tsbuildinfo
+test-results/
+playwright-report/
