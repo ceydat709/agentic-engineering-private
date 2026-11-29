@@ -29,8 +29,24 @@ test("live graph survives a reconnect and matches the replayed graph", async ({ 
 
   // Reopening the run from saved events gives the same graph again (FR-23).
   await page.reload();
-  await page.locator("select").nth(1).selectOption(ui.invId);
+  await page.getByLabel("Past investigations").selectOption(ui.invId);
   await expect.poll(async () => page.evaluate(() => (window as any).__rumorMill?.status)).toBe("completed");
   const reopened = await page.evaluate(() => (window as any).__rumorMill.graph);
   expect(byId(reopened.nodes)).toEqual(byId(saved.nodes));
+});
+
+test("the sample run presents its verdict and inspectable citations without the API", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.route("**/api/**", (route) => route.abort());
+  await page.goto("/");
+  await page.getByLabel("Replay speed").selectOption("16");
+  await page.getByRole("button", { name: "Sample run" }).click();
+
+  await expect(page.getByRole("heading", { name: "Investigation verdict" })).toBeVisible();
+  await expect(page.locator(".verdict-card .verdict")).toHaveText("Refuted");
+  await expect(page.getByLabel("Evidence stance legend")).toBeVisible();
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+
+  await page.getByRole("button", { name: "Inspect passage" }).first().click();
+  await expect(page.getByRole("button", { name: "inspector" })).toHaveAttribute("aria-pressed", "true");
 });
