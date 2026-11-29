@@ -28,24 +28,30 @@ const EDGE_STYLE: Record<string, { stroke: string; dash?: string; animated?: boo
 };
 
 const COLUMN: Record<GraphNode["type"], number> = { agent: 0, source: 1, evidence: 2, claim: 3, assessment: 4 };
-const X = [0, 260, 540, 880, 1140];
-const ROW = 92;
+const X = [0, 210, 440, 740, 980];
+const ROW = 100;
+const GROUP_GAP = 24;
+const EVIDENCE_ORDER = ["supports", "refutes", "context", "excluded"];
+
+function evidenceGroup(n: GraphNode) {
+  return EVIDENCE_ORDER.indexOf(n.data.eligible === false ? "excluded" : n.data.stance);
+}
 
 function nodeLabel(n: GraphNode) {
   const d = n.data;
   switch (n.type) {
     case "claim":
-      return <div className="n-claim">{d.text}</div>;
+      return <div className="n-claim">{truncate(d.text, 120)}</div>;
     case "agent":
       return <div className="n-agent" style={{ borderColor: AGENT_COLOR[d.role] }}>{AGENT_TEXT[d.role] ?? d.role}</div>;
     case "source":
       return <div className="n-source"><div className="n-title">{d.title ?? d.url ?? d.benchmark_doc_id}</div>
-        <div className="n-sub">{d.url ? new URL(d.url).hostname : d.benchmark_doc_id}</div></div>;
+        <div className="n-sub">{d.url ?? d.benchmark_doc_id}</div></div>;
     case "evidence": {
       const warn = d.ratings?.warnings?.length > 0;
       return <div className={`n-evidence ${d.eligible === false ? "excluded" : ""}`}
         style={{ borderLeftColor: STANCE_COLOR[d.stance] }}>
-        <div className="n-sub">{n.id} · {d.stance}{warn ? " · ⚠" : ""}{d.eligible === false ? " · excluded" : ""}</div>
+        <div className="n-sub">{n.id} · {d.stance}{warn ? " · flagged" : ""}{d.eligible === false ? " · excluded" : ""}</div>
         <div className="n-quote">“{truncate(d.quote, 90)}”</div></div>;
     }
     case "assessment":
@@ -90,28 +96,35 @@ function GraphInner(props: GraphProps) {
   const { graph, filters, selected, onSelect } = props;
   const { nodes, edges } = useMemo(() => {
     const g = visibleGraph(graph, filters);
-    const rows = [0, 0, 0, 0, 0];
-    const counts = [0, 0, 0, 0, 0];
-    for (const n of g.nodes) counts[COLUMN[n.type]]++;
-    const tallest = Math.max(...counts, 1);
-    const sorted = [...g.nodes].sort((a, b) => a.sequence - b.sequence);
-    const rfNodes: Node[] = sorted.map((n) => {
-      const col = COLUMN[n.type];
-      const offset = ((tallest - counts[col]) * ROW) / 2; // centre short columns
-      const y = offset + rows[col]++ * ROW;
+    const columns = X.map((_, column) => g.nodes.filter((n) => COLUMN[n.type] === column)
+      .sort((a, b) => (a.type === "evidence" ? evidenceGroup(a) - evidenceGroup(b) : 0) || a.sequence - b.sequence));
+    const layouts = columns.map((column) => {
+      let y = 0;
+      return column.map((node, index) => {
+        if (node.type === "evidence" && index > 0 && evidenceGroup(node) !== evidenceGroup(column[index - 1])) {
+          y += GROUP_GAP;
+        }
+        const position = y;
+        y += ROW;
+        return { node, y: position };
+      });
+    });
+    const tallest = Math.max(0, ...layouts.map((column) => column.at(-1)?.y ?? 0));
+    const rfNodes: Node[] = layouts.flatMap((column, col) => column.map(({ node: n, y }) => {
+      const offset = (tallest - (column.at(-1)?.y ?? 0)) / 2;
       return {
-        id: n.id, position: { x: X[col], y }, data: { label: nodeLabel(n) },
+        id: n.id, position: { x: X[col], y: y + offset }, data: { label: nodeLabel(n) },
         className: `rf-${n.type} ${selected === n.id ? "selected" : ""}`,
-        style: { width: n.type === "claim" ? 220 : 200, padding: 0, border: "none", background: "transparent" },
+        style: { width: n.type === "evidence" ? 240 : 174, padding: 0, border: "none", background: "transparent" },
         draggable: true, connectable: false,
       };
-    });
+    }));
     const rfEdges: Edge[] = g.edges.map((e) => {
       const s = EDGE_STYLE[e.type];
       return {
         id: e.id, source: e.source, target: e.target, animated: !!s.animated,
         label: ["SUPPORTS", "REFUTES", "CHALLENGES", "REVISES"].includes(e.type) ? e.type.toLowerCase() : undefined,
-        labelStyle: { fontSize: 10, fill: s.stroke },
+        labelStyle: { fontSize: 12, fill: s.stroke },
         style: { stroke: s.stroke, strokeDasharray: s.dash, strokeWidth: selected === e.id ? 3 : 1.5 },
         markerEnd: { type: MarkerType.ArrowClosed, color: s.stroke, width: 14, height: 14 },
       };
@@ -126,7 +139,13 @@ function GraphInner(props: GraphProps) {
         <Background gap={24} />
         <Controls showInteractive={false} />
       </ReactFlow>
-      {graph.nodes.length === 0 && <div className="graph-empty">Submit a claim to start an investigation.</div>}
+      {graph.nodes.length === 0
+        ? <div className="graph-empty">Investigate a claim or play the sample run to see how the evidence connects.</div>
+        : <div className="graph-legend" aria-label="Evidence stance legend">
+            {Object.entries(STANCE_COLOR).map(([stance, color]) => (
+              <span key={stance}><i style={{ background: color }} />{stance}</span>
+            ))}
+          </div>}
     </div>
   );
 }

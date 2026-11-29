@@ -48,7 +48,7 @@ export default function App() {
 
   const open = useCallback((id: string) => {
     stream.current?.close();
-    setEvents([]); setSelected(null); setCursor(null); setPlaying(false); setError(null);
+    setEvents([]); setTab("timeline"); setSelected(null); setCursor(null); setPlaying(false); setError(null);
     setInvId(id);
     reconnects.current = 0;
     stream.current = streamEvents(id, addEvent, onConn);
@@ -59,7 +59,7 @@ export default function App() {
 
   const loadFixture = () => {
     stream.current?.close();
-    setInvId(null); setConn("idle"); setSelected(null); setError(null);
+    setInvId(null); setTab("timeline"); setConn("idle"); setSelected(null); setError(null);
     setEvents(parseJsonl(fixtureText));
     setCursor(0); setPlaying(true); // play it back as if live
   };
@@ -77,7 +77,11 @@ export default function App() {
 
   const graph = useMemo(() => buildGraph(shown), [shown]);
   const report = useMemo(() => deriveReport(shown, graph), [shown, graph]);
-  const running = report.status === "running";
+  const lastEvent = events.at(-1);
+  const finished = lastEvent?.event_type === "status_changed" && TERMINAL.includes(lastEvent.payload.status);
+  const running = Boolean(invId) && !finished;
+  const hasVerdict = Boolean(report.verdict);
+  useEffect(() => { if (hasVerdict) setTab("report"); }, [hasVerdict]);
   useEffect(() => { if (report.status && TERMINAL.includes(report.status)) refreshPast(); }, [report.status, refreshPast]);
 
   // Test hook for the AC-6 browser test: what the UI currently shows.
@@ -104,7 +108,7 @@ export default function App() {
           try { open((await api.start(claim, url)).id); } catch (e) { setError(String((e as Error).message)); }
         }} onError={setError} />
         <div className="header-right">
-          <select value={invId ?? ""} onChange={(e) => e.target.value && open(e.target.value)} onFocus={refreshPast}>
+          <select aria-label="Past investigations" value={invId ?? ""} onChange={(e) => e.target.value && open(e.target.value)} onFocus={refreshPast}>
             <option value="">Past investigations…</option>
             {past.map((s) => (
               <option key={s.id} value={s.id}>
@@ -122,6 +126,10 @@ export default function App() {
 
       <main>
         <section className="graph-col">
+          <div className="workspace-heading">
+            <h2>Evidence graph</h2>
+            {graph.nodes.length > 0 && <span className="muted">{graph.nodes.filter((node) => node.type === "evidence").length} evidence items</span>}
+          </div>
           <div className="filters">
             <span>Evidence from:</span>
             {ALL_AGENTS.map((a) => <label key={a}><input type="checkbox" checked={filters.agents.has(a)} onChange={() => toggle("agents", a)} />{AGENT_TEXT[a]}</label>)}
@@ -135,10 +143,10 @@ export default function App() {
             <button disabled={!maxSeq} onClick={() => { if (cursor !== null && cursor >= maxSeq) setCursor(0); setPlaying((p) => !p); if (cursor === null) setCursor(0); }}>
               {playing ? "Pause" : "Play"}
             </button>
-            <input type="range" min={0} max={maxSeq} value={shownSeq} disabled={!maxSeq}
+            <input aria-label="Replay position" type="range" min={0} max={maxSeq} value={shownSeq} disabled={!maxSeq}
               onChange={(e) => { setPlaying(false); const v = Number(e.target.value); setCursor(v >= maxSeq ? null : v); }} />
             <span className="muted">{shownSeq}/{maxSeq}</span>
-            <select value={speed} onChange={(e) => setSpeed(Number(e.target.value))}>
+            <select aria-label="Replay speed" value={speed} onChange={(e) => setSpeed(Number(e.target.value))}>
               {[1, 2, 4, 8, 16].map((s) => <option key={s} value={s}>{s}×</option>)}
             </select>
             <button disabled={cursor === null} onClick={() => { setPlaying(false); setCursor(null); }}>Latest</button>
@@ -147,7 +155,7 @@ export default function App() {
         <aside>
           <nav>
             {(["timeline", "inspector", "report"] as Tab[]).map((t) => (
-              <button key={t} className={tab === t ? "active" : ""} onClick={() => setTab(t)}>{t}</button>
+              <button key={t} aria-pressed={tab === t} className={tab === t ? "active" : ""} onClick={() => setTab(t)}>{t}</button>
             ))}
           </nav>
           <div className="panel">
@@ -181,7 +189,7 @@ function ClaimBar(props: { disabled: boolean; onStart: (claim: string, url?: str
     return (
       <div className="claimbar">
         <span className="muted">Proposed claim from the article. Edit if needed, then confirm:</span>
-        <input value={proposal.claim} onChange={(e) => setProposal({ ...proposal, claim: e.target.value })} />
+        <input aria-label="Proposed claim" value={proposal.claim} onChange={(e) => setProposal({ ...proposal, claim: e.target.value })} />
         <button onClick={() => { props.onStart(proposal.claim, proposal.url); setProposal(null); setText(""); }}>Confirm and investigate</button>
         <button onClick={() => setProposal(null)}>Cancel</button>
       </div>
@@ -189,11 +197,11 @@ function ClaimBar(props: { disabled: boolean; onStart: (claim: string, url?: str
   }
   return (
     <form className="claimbar" onSubmit={(e) => { e.preventDefault(); if (mode === "text") { props.onStart(text); setText(""); } else extract(); }}>
-      <select value={mode} onChange={(e) => setMode(e.target.value as "text" | "url")}>
+      <select aria-label="Input type" value={mode} onChange={(e) => setMode(e.target.value as "text" | "url")}>
         <option value="text">Claim</option>
         <option value="url">Article URL</option>
       </select>
-      <input value={text} onChange={(e) => setText(e.target.value)} disabled={props.disabled || busy}
+      <input aria-label={mode === "text" ? "Factual claim" : "Article URL"} value={text} onChange={(e) => setText(e.target.value)} disabled={props.disabled || busy}
         placeholder={mode === "text" ? "Enter one factual claim…" : "https://…"} />
       <button type="submit" disabled={props.disabled || busy || text.trim().length < 3}>
         {mode === "text" ? "Investigate" : busy ? "Reading…" : "Extract claim"}
@@ -203,11 +211,11 @@ function ClaimBar(props: { disabled: boolean; onStart: (claim: string, url?: str
 }
 
 function StatusBanner(props: { status: string | null; reason: string | null; conn: string; onCancel?: () => void }) {
-  if (!props.status) return null;
+  if (!props.status && !props.onCancel) return null;
   const cls = props.status === "completed" ? "good" : props.status === "running" ? "info" : "bad";
   return (
     <div className={`banner ${cls}`}>
-      <b>{props.status}</b>{props.reason ? `: ${props.reason}` : ""}
+      <b>{props.status ?? "connecting"}</b>{props.reason ? `: ${props.reason}` : ""}
       {props.conn === "reconnecting" && <span> · reconnecting…</span>}
       {props.onCancel && <button onClick={props.onCancel}>Cancel</button>}
     </div>

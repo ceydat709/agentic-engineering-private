@@ -153,18 +153,22 @@ function SourceMeta({ s }: { s: any }) {
 export function ReportView({ r, onSelect }: { r: DerivedReport; onSelect: (id: string) => void }) {
   return (
     <div className="report">
-      {r.claim && <p className="claim-text">“{r.claim}”</p>}
+      <div className="verdict-card">
+        <h3>Investigation verdict</h3>
+        {r.verdict && <div className={`verdict verdict-${r.verdict.label}`}>{label(r.verdict.label)}</div>}
+        {r.claim && <p className="claim-text">“{r.claim}”</p>}
+      </div>
       {r.verdict ? (
         <>
-          <div className={`verdict verdict-${r.verdict.label}`}>{label(r.verdict.label)}</div>
           <p><b>Uncertainty:</b> {r.verdict.uncertainty}</p>
           {r.verdict.qualifications.length > 0 && <><h4>Qualifications</h4><ul>{r.verdict.qualifications.map((q) => <li key={q}>{q}</li>)}</ul></>}
           {r.verdict.unresolved_disagreements.length > 0 && <><h4>Unresolved disagreements</h4><ul>{r.verdict.unresolved_disagreements.map((q) => <li key={q}>{q}</li>)}</ul></>}
           <h4>Citations</h4>
           {r.citations.length === 0 && <p className="muted">None.</p>}
           {r.citations.map((c) => (
-            <div key={c.evidenceId} className="citation" onClick={() => onSelect(c.evidenceId)}>
+            <div key={c.evidenceId} className="citation">
               <blockquote>“{c.quote}”</blockquote>
+              <button onClick={() => onSelect(c.evidenceId)}>Inspect passage</button>
               <p className="muted">
                 {c.evidenceId} · {c.stance} · {c.source?.title ?? c.source?.benchmark_doc_id}
                 {c.source?.url && <> · <a href={c.source.url} target="_blank" rel="noreferrer noopener">{new URL(c.source.url).hostname}</a></>}
