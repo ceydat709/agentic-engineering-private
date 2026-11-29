@@ -1,121 +1,98 @@
 # Rumor Mill: Implementation Plan
 
 Team: Nicole Pi, Jenna Cai, Ceyda Topcu (`gigglers-jnc`)
-Written: November 28, 2026. Demo: **Friday, December 4, 2026** (6 days away).
+Written: November 28, 2026. Demo: **Friday, December 4, 2026**.
 Requirements: [spec](../design/spec-template.md). Design: [design](../design/design-template.md).
 
-> The course README still lists demos on December 11. Confirm the date with staff. If it's really the 11th, the extra week goes back to the cuts listed below, in reverse order.
+> The course README still lists demos on December 11. Confirm the date with staff.
 
-## How we build it
+## Scope: the full spec, nothing cut
 
-There are three tracks that run in parallel: backend core (Nicole), frontend (Jenna), and retrieval/evaluation (Ceyda). With only six days, they stay parallel only if the **contracts are frozen on day 1**. Tomorrow we push schemas, the event envelope, and fake model and retrieval clients. After that, each track builds and tests against fakes, and nobody waits for anyone else's real code.
+We build everything in the spec, stretch goals included. To fit that into six days, we front-load: the backend core and contracts get done **Saturday night and Sunday**, so the rest of the week goes to real runs, the benchmark, and polish.
 
-No money is spent until the system runs end to end on fakes (**Tue 12/1**). Real API calls start with the smoke test, and only after the team confirms the model provider (`gpt-5.6-luna`) and how much of the $25 budget is left.
+| Formerly cut item | Owner | Target |
+|---|---|---|
+| Reliability repeats (FR-32 step 4) | Ceyda | Wed 12/2 |
+| AC-7 injection fixture suite | Nicole | Sun 11/29 |
+| AC-6 Playwright live-vs-replay test | Jenna | Tue 12/1 |
+| Graph filtering and grouping | Jenna | Mon 11/30 |
+| AVeriTeC adapter and benchmark | Ceyda | Mon 11/30 – Wed 12/2 |
+| Official AVeriTeC score (stretch) | Ceyda | Wed 12/2 |
+| FR-24 replay scrubbing (stretch) | Jenna | Tue 12/1 |
+| FR-2 URL claim extraction (stretch) | Nicole (endpoint), Jenna (UI) | Mon 11/30 |
 
-## Scope for December 4
+## Fewer hand-offs
 
-**Keep (these are the product guarantees and the core of the demo)**
+Each part depends on the others in as few places as possible:
 
-- The full pipeline: parallel isolated first pass, hard checks + Source Evaluator, up to 2 debate rounds, Adjudicator with one recheck, citation validation, code-enforced limits, budget reserve.
-- FastAPI + SSE, cancel, lifecycle statuses, mark-failed on restart.
-- Live evidence graph, activity timeline, report with validated citations, reopening a past run.
-- Benchmark on **FEVER only**, all four configurations (B0–B3).
-- Tests: AC-2 (isolation), AC-3 (citations), AC-4 (limits), AC-5 (failure statuses), AC-8 (leakage), AC-10 (spend cap).
+- **Part 1 (Nicole)** owns everything inside the backend that the orchestrator calls: contracts, the retrieval *interface* and its fake, the hard checks, the citation validator, agents, orchestrator, and API. Nothing in Part 1 waits on anyone.
+- **Part 2 (Jenna)** consumes only the event stream and the REST API. She builds from the fixture now, and switches to the live API once it exists. **One hand-off.**
+- **Part 3 (Ceyda)** implements real retrieval adapters against Part 1's interface, and the benchmark against `run_investigation`. **Two hand-offs, both from Part 1, both by Sunday.**
 
-**Cut (in the order we'd add them back if time appears)**
+| Hand-off | From → To | Status |
+|---|---|---|
+| `events.py`, `schemas.py`, `sample_run.jsonl` | Part 1 → Parts 2, 3 | **Done (Sat 11/28)** |
+| `RetrievalAdapter` interface + `FakeRetrieval` | Part 1 → Part 3 | Sat 11/28 (tonight) |
+| `run_investigation(...)` on fakes + REST/SSE API | Part 1 → Parts 2, 3 | Sun 11/29 |
 
-1. Reliability repeats (FR-32 step 4)
-2. AC-7 injection fixtures as a full suite. The SSRF guard and the "content is data" prompt framing stay in, and we keep one injection fixture if time allows.
-3. AC-6 Playwright live-vs-replay test. Replay still works; the automated comparison is skipped.
-4. Graph filtering and grouping beyond the basics
-5. AVeriTeC adapter and benchmark
-6. Official AVeriTeC score (stretch)
-7. FR-24 replay scrubbing (stretch)
-8. FR-2 URL claim extraction (stretch)
+The parts:
 
-**Spec deviations to state next to the results:** FEVER only, not FEVER + AVeriTeC; held-out size is whatever fits (target 40 FEVER claims); no reliability repeats.
-
-## Repository layout
-
-```text
-final-project/rumor-mill/
-  PLAN.md                     this file
-  README.md                   setup and run steps
-  .gitignore                  *.sqlite, data/, corpora, run logs
-  backend/
-    pyproject.toml
-    rumor_mill/
-      schemas.py              Pydantic: Source, Evidence, AgentOutput, DebateMessage, Verdict, Limits
-      events.py               event envelope + EventType enum (the contract with the frontend)
-      store/                  SQLAlchemy models; orchestrator is the sole writer
-      llm/                    OpenAI client, FakeLLM, cost meter, transport retries
-      retrieval/              RetrievalAdapter interface; web (Tavily+Trafilatura), FEVER, fake
-      checks/                 hard checks: quote match, dedupe, dates, citation validator
-      agents/                 prompts + role wrappers: research, skeptic, evaluator, adjudicator, single (B0)
-      orchestrator/           LangGraph graph, limits, budget reserve, B0-B3 config flags
-      api/                    FastAPI routes + SSE
-    tests/                    one test file per acceptance criterion (test_ac03_citations.py, ...)
-  frontend/                   Vite + React + TypeScript + React Flow
-  bench/
-    adapters/                 FEVER sample loader (gold kept in a separate file)
-    harness.py                CLI: --config B0..B3 --split dev|heldout --cap-usd --concurrency
-    scorer.py                 label mapping (FR-30), metrics (FR-31)
-    results/                  committed results table + run records (no raw logs)
-```
-
-## Day 1 contracts (on `main` by end of Sun 11/29)
-
-These four things block everyone else:
-
-1. **`events.py`**: the envelope (`sequence`, `investigation_id`, `event_type`, `agent_id`, `timestamp`, `payload`) and the complete list of event types with payload schemas. Proposed types: `investigation_started`, `stage_started`, `stage_finished`, `search_issued`, `document_retrieved`, `evidence_added`, `hard_check_result`, `evidence_rated`, `position_stated`, `debate_message`, `position_revised`, `recheck_requested`, `limit_reached`, `verdict_issued`, `citation_rejected`, `agent_failed`, `status_changed`.
-2. **`schemas.py`**: the agent output types from the delegation contracts, plus `Limits` with the starting values from the spec.
-3. **`RetrievalAdapter` and `LLMClient` interfaces, with scriptable fakes** ("always request more searches", "return a fabricated quote"). AC-2, AC-3, and AC-4 depend on them.
-4. **A recorded fixture event stream** (`tests/fixtures/sample_run.jsonl`) so that Jenna can build the graph and timeline before the backend runs.
-
-Owner: Nicole drafts 1, 2, and 4. Ceyda drafts the retrieval half of 3. Nicole pushes them to `main`, and all three read them before building on them.
-
-## The three parts
-
-Each part has its own day-by-day checklist, the folders it owns, and what it hands to and needs from the other two:
-
-1. [Backend core: Nicole](plan/1-core-nicole.md): contracts, orchestrator, agents, API.
-2. [Frontend: Jenna](plan/2-frontend-jenna.md): live graph, timeline, report.
-3. [Retrieval and evaluation: Ceyda](plan/3-retrieval-eval-ceyda.md): corpus, hard checks, benchmark harness, results.
+1. [Backend core: Nicole](plan/1-core-nicole.md)
+2. [Frontend: Jenna](plan/2-frontend-jenna.md)
+3. [Retrieval and evaluation: Ceyda](plan/3-retrieval-eval-ceyda.md)
 
 ## Team checkpoints
 
 | Date | Everyone should have |
 |---|---|
-| **Sun 11/29** | Contracts on `main`; Jenna rendering the fixture stream; FEVER index building |
-| **Mon 11/30** | Orchestrator running on fakes; hard checks in |
-| **Tue 12/1 (evening)** | **Full app end to end on fakes** |
-| **Wed 12/2** | Model and budget confirmed; smoke test done; token cap and held-out size set |
-| **Thu 12/3** | Held-out benchmark finished; results table committed; demo claims chosen; README setup steps |
-| **Fri 12/4** | Rehearsal in the morning, then the **demo** |
+| **Sat 11/28 (tonight)** | Contracts and retrieval interface on `main`; frontend scaffold rendering the fixture; FEVER and AVeriTeC downloads started |
+| **Sun 11/29** | **Full backend on fakes:** orchestrator, API, SSE; AC-2, 3, 4, 5, 7 tests passing; FEVER index building |
+| **Mon 11/30** | Frontend on the live API; real web adapter; **smoke test** (once model and budget are confirmed) |
+| **Tue 12/1** | Token cap and held-out size set; held-out samples frozen; held-out benchmark started |
+| **Wed 12/2** | Benchmark finished (both datasets), reliability repeats, results table committed |
+| **Thu 12/3** | Analysis, demo claims chosen, README setup walkthrough by a teammate (AC-11), full rehearsal |
+| **Fri 12/4** | **Demo** |
 
-## Critical path
+## Repository layout
 
-Contracts on `main` (Sun) → orchestrator on fakes (Mon) → real prompts + smoke test (Wed) → held-out run (Thu) → results.
+```text
+final-project/rumor-mill/
+  PLAN.md, plan/              this plan
+  README.md                   setup and run steps (AC-11)
+  backend/
+    pyproject.toml
+    rumor_mill/
+      schemas.py, events.py   shared contracts                         (Part 1)
+      store/                  SQLite; orchestrator is the sole writer  (Part 1)
+      llm/                    LLMClient, FakeLLM, OpenAI client, cost  (Part 1)
+      retrieval/base.py, fake.py   interface + fake                    (Part 1)
+      retrieval/web.py, fever.py, averitec.py   real adapters          (Part 3)
+      checks/                 hard checks, citation validator          (Part 1)
+      agents/                 prompts + role wrappers                  (Part 1)
+      orchestrator/           graph, limits, budget reserve, B0-B3     (Part 1)
+      api/                    FastAPI + SSE                            (Part 1)
+    tests/                    one test file per acceptance criterion
+  frontend/                   Vite + React + TypeScript + React Flow   (Part 2)
+  bench/                      harness, scorer, results                 (Part 3)
+```
 
-**The orchestrator is the bottleneck,** because both the API and the harness call it. If it isn't running on fakes by Monday night, Ceyda builds the harness against a stubbed orchestrator, and Jenna keeps working from the fixture stream, so neither track stalls.
+## Benchmark budget and time
 
-**The benchmark takes time, not just money.** 40 claims × 4 configs = 160 runs. At 2–3 minutes each, that's 5–8 hours in sequence, so the harness must run claims concurrently (the one-investigation limit applies to the app, not the harness) and save each finished run immediately, so a crash loses nothing. Start it Thursday morning. If it isn't finished by Thursday evening, report what completed and state the shortfall next to the table (AC-9 allows this).
+40 held-out claims (20 FEVER, 20 AVeriTeC) × 4 configs = 160 runs, plus 30 reliability repeats (5 claims × 3 × B0 and B3). At 2–3 minutes each that's 6–10 hours in sequence, so the harness runs claims concurrently and saves each finished run immediately. It starts Tuesday so a rerun still fits before Wednesday night.
 
-**Fallback if the benchmark can't run at all:** demo the app live, and present the smoke-test numbers, clearly labeled as a development sample.
-
-## Open decisions (resolve by Wednesday morning, before money is spent)
+## Open decisions (resolve by Monday morning, before money is spent)
 
 - [ ] **Demo date:** confirm December 4 with staff (the README says December 11).
 - [ ] **Budget:** how much of the $25 is left after the studios? Check the OpenAI usage page.
-- [ ] **Model provider:** confirm `gpt-5.6-luna` for all roles (course rule: confirm before any real API calls).
+- [ ] **Model provider:** confirm `gpt-5.6-luna` for all roles (course rule: confirm before any real API calls), and its per-token prices (set as env vars).
 - [ ] **Tavily:** someone creates a free-tier key. Keys stay in env vars only.
-- [ ] **FEVER corpus (decide Sunday):** the full Wikipedia dump is about 5.4M pages. Use SQLite FTS5 over the full dump (`rank_bm25` is too slow at this size). A subset built from gold evidence pages would leak answers, so it's not an option.
-- [ ] **FEVER scorer:** confirm how the official evidence metric works before relying on it.
+- [ ] **FEVER corpus:** SQLite FTS5 over the full dump (about 5.4M pages). A subset built from gold evidence pages would leak answers.
+- [ ] **AVeriTeC:** date rules for the knowledge store, and the official scorer's input format.
 
 ## Working agreements
 
-- Everyone commits straight to `main`. No feature branches, no PRs. Run `git pull --rebase` before you push, so the history stays linear.
-- Stay inside your own track's folders, which keeps conflicts rare. Before changing a shared contract (`events.py`, `schemas.py`), tell the group chat, because the other two tracks depend on it.
-- Run the tests before you push. Don't push a broken `main`.
-- Every acceptance criterion gets a test file named after it, so progress can be checked by running the tests.
+- Everyone commits straight to `main`. No feature branches, no PRs. Run `git pull --rebase` before you push.
+- Stay inside your own part's folders. Before changing `events.py` or `schemas.py`, tell the group chat.
+- Run the tests before you push (`cd backend && .venv/bin/pytest -q`). Don't push a broken `main`.
+- Every acceptance criterion gets a test file named after it (`test_ac03_citations.py`).
 - Never commit API keys, `.env`, SQLite files, corpora, or raw run logs.
