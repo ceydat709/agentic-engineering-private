@@ -1,0 +1,219 @@
+"""Benchmark harness and scorer (target: fake): AC-8 leakage, AC-9 regeneration,
+AC-10 spend caps, plus resume and scoring rules."""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+RUMOR_MILL = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(RUMOR_MILL))
+
+from bench import harness, scorer  # noqa: E402
+from rumor_mill.llm import Prices  # noqa: E402
+from rumor_mill.llm.fake import always  # noqa: E402
+from rumor_mill.schemas import AgentRole, ConfigId  # noqa: E402
+from tests.fakes import default_corpus, default_llm  # noqa: E402
+
+SAMPLES = RUMOR_MILL / "bench" / "samples"
+CLAIMS = harness.load_claims(SAMPLES / "example_claims.jsonl")
+GOLD = SAMPLES / "example_gold.jsonl"
+ALL = [ConfigId.B0, ConfigId.B1, ConfigId.B2, ConfigId.B3]
+
+
+async def bench(tmp_path, llms=None, configs=ALL, **kw):
+    made = llms if llms is not None else []
+
+    def llm_factory():
+        llm = default_llm()
+        made.append(llm)
+        return llm
+
+    defaults = dict(out_dir=tmp_path, llm_factory=llm_factory, retrieval_factory=lambda c: default_corpus(),
+                    prices=Prices(0.0, 0.0), cap_usd=None, split="dev", log=lambda s: None)
+    defaults.update(kw)
+    summary = await harness.run_benchmark(CLAIMS, configs, **defaults)
+    return summary, harness.load_records(tmp_path / "runs.jsonl"), made
+
+
+async def test_every_job_recorded_with_required_fields(tmp_path):
+    summary, records, _ = await bench(tmp_path, repeats=2)
+    assert summary["finished"] == len(CLAIMS) * 4 * 2 == len(records)
+    r = records[0]
+    for field in ("model", "prompt_version", "retrieval", "seed", "usage", "latency_seconds", "label",
+                  "first_pass_positions", "final_positions", "citations", "status", "split"):
+        assert field in r, field
+    assert {rec["config_id"] for rec in records} == {"B0", "B1", "B2", "B3"}
+
+
+# -- AC-8: no answer leakage ------------------------------------------------------
+
+
+async def test_gold_never_reaches_a_model(tmp_path):
+    llms = []
+    await bench(tmp_path, llms=llms)
+    markers = [json.loads(line)["note"].split()[-1] for line in GOLD.read_text().splitlines()]
+    assert all(m.startswith("GOLD-MARKER") for m in markers)
+    texts = [c.text() for llm in llms for c in llm.calls]
+    assert texts
+    for m in markers:
+        assert not any(m in t for t in texts)
+    gold_labels = {"REFUTES", "SUPPORTS", "NOT ENOUGH INFO"}
+    assert not any(lab in t for lab in gold_labels for t in texts)  # benchmark label strings never appear
+
+
+def test_claims_file_with_gold_fields_is_refused(tmp_path):
+    bad = tmp_path / "claims.jsonl"
+    bad.write_text('{"claim_id": "x", "dataset": "fever", "claim": "c", "label": "SUPPORTS"}\n')
+    with pytest.raises(ValueError, match="gold"):
+        harness.load_claims(bad)
+
+
+async def test_live_retrieval_is_refused(tmp_path):
+    with pytest.raises(RuntimeError, match="live"):
+        await bench(tmp_path, retrieval_factory=lambda c: _live())
+
+
+def _live():
+    r = default_corpus()
+    r.live = True
+    return r
+
+
+def test_harness_and_scorer_split():
+    """Only the scorer opens gold; the harness has no way to receive it."""
+    src = (RUMOR_MILL / "bench" / "harness.py").read_text()
+    assert "gold" not in harness.run_benchmark.__code__.co_varnames
+    imports = [line for line in src.splitlines() if line.lstrip().startswith(("import ", "from "))]
+    assert not any("scorer" in line for line in imports)  # harness code never imports the scorer
+
+
+# -- AC-10: spend caps --------------------------------------------------------------
+
+
+async def test_cap_stops_new_runs_and_spend_stays_under_it(tmp_path):
+    # FakeLLM: 100 in + 50 out tokens per call. At $1000/M in, $2000/M out that's $0.20 a call.
+    prices = Prices(1000.0, 2000.0)
+    summary, records, _ = await bench(tmp_path, prices=prices, cap_usd=3.0, safety_margin_usd=0.2 * 4, concurrency=4)
+    spent = sum(r["usage"]["cost_usd"] for r in records)
+    assert summary["not_started_cap_reached"] > 0
+    assert spent <= 3.0
+    assert abs(summary["spent_usd"] - spent) < 1e-9
+    # Rerunning with the same cap starts nothing new: earlier spend counts.
+    summary2, records2, _ = await bench(tmp_path, prices=prices, cap_usd=3.0, safety_margin_usd=0.8, concurrency=4)
+    assert len(records2) == len(records) and summary2["spent_usd"] == summary["spent_usd"]
+
+
+# -- resume -------------------------------------------------------------------------
+
+
+async def test_failed_runs_rerun_and_their_cost_still_counts(tmp_path):
+    prices = Prices(1000.0, 2000.0)
+    broken = lambda: default_llm(**{AgentRole.ADJUDICATOR: always({"bad": 1}),  # noqa: E731
+                                    AgentRole.SINGLE: always({"bad": 1})})
+    await bench(tmp_path, llm_factory=broken, configs=[ConfigId.B0], prices=prices)
+    first = harness.load_records(tmp_path / "runs.jsonl")
+    assert all(r["status"] in ("failed", "inconclusive") for r in first)
+    # inconclusive is a finished outcome and is kept; nothing reruns for it
+    summary, records, _ = await bench(tmp_path, configs=[ConfigId.B0], prices=prices)
+    assert len(records) == len(first)
+
+    # A failed (crashed) run does rerun as attempt 2, and attempt 1's cost stays in the total.
+    crashed = dict(first[0], status="failed", key="fever:ex-1:B0:1", attempt=1)
+    path = tmp_path / "runs.jsonl"
+    rows = [r for r in first if r["key"] != "fever:ex-1:B0:1"] + [crashed]
+    path.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    summary, records, _ = await bench(tmp_path, configs=[ConfigId.B0], prices=prices)
+    again = [r for r in records if r["key"] == "fever:ex-1:B0:1"]
+    assert [r["attempt"] for r in again] == [1, 2]
+    assert summary["spent_usd"] == pytest.approx(sum(r["usage"]["cost_usd"] for r in records))
+
+
+# -- scorer and AC-9 -----------------------------------------------------------------
+
+
+async def test_scorer_and_regeneration(tmp_path):
+    await bench(tmp_path)
+    runs = tmp_path / "runs.jsonl"
+    out = tmp_path / "results"
+    scorer.main(["--runs", str(runs), "--gold", str(GOLD), "--out", str(out)])
+    with pytest.raises(SystemExit) as ok:
+        scorer.main(["--runs", str(runs), "--gold", str(GOLD), "--out", str(out), "--check"])
+    assert ok.value.code == 0
+    (out / "results.md").write_text((out / "results.md").read_text().replace("1.000", "0.999", 1))
+    with pytest.raises(SystemExit) as bad:
+        scorer.main(["--runs", str(runs), "--gold", str(GOLD), "--out", str(out), "--check"])
+    assert bad.value.code != 0
+
+
+def rec(claim_id, label, cfg="B3", status="completed", dataset="fever", attempt=1, **kw):
+    base = dict(key=f"{dataset}:{claim_id}:{cfg}:1", claim_id=claim_id, dataset=dataset, config_id=cfg, attempt=attempt,
+                status=status, label=label, citations=[], proposed_citations=0, rejected_citations=0,
+                first_pass_positions={}, final_positions={}, latency_seconds=1.0,
+                usage={"input_tokens": 10, "output_tokens": 5, "searches": 1, "cost_usd": 0.01})
+    base.update(kw)
+    return base
+
+
+def test_scoring_rules():
+    gold = [
+        {"claim_id": "a", "dataset": "fever", "label": "REFUTES", "evidence": [[["P", 1], ["Q", 2]]]},
+        {"claim_id": "b", "dataset": "fever", "label": "NOT ENOUGH INFO"},
+        {"claim_id": "c", "dataset": "fever", "label": "SUPPORTS", "evidence": [[["P", 3]]]},
+    ]
+    runs = [
+        rec("a", "refuted", citations=[{"page_id": "P", "sentence_id": 1}, {"page_id": "Q", "sentence_id": 2}],
+            first_pass_positions={"research": "refuted", "skeptic": "supported"},
+            final_positions={"research": "supported", "skeptic": "refuted"}),
+        rec("b", "conflicting_evidence"),  # maps to NOT ENOUGH INFO -> correct
+        rec("c", None, status="failed", attempt=1),
+        rec("c", None, status="inconclusive", attempt=2),  # no verdict counts as wrong, not dropped
+    ]
+    row = scorer.score(runs, gold)["rows"][0]
+    assert row["n"] == 3 and row["accuracy"] == pytest.approx(2 / 3, abs=1e-4)
+    assert row["fever_score"] == pytest.approx(2 / 3, abs=1e-4)  # a has full evidence group; b is NEI
+    assert row["label_mapping_applied"] == 1
+    assert row["harmful_revisions"] == 1 and row["helpful_revisions"] == 1
+    assert row["pre_debate_position_accuracy"] == 0.5 and row["post_debate_position_accuracy"] == 0.5
+    assert row["cost_usd_total_incl_failed"] == pytest.approx(0.04)  # both attempts at c count
+    assert row["cost_per_accepted_run"] == pytest.approx(0.04 / 2)  # a and b had verdicts
+
+
+def test_partial_evidence_does_not_earn_fever_score():
+    gold = [{"claim_id": "a", "dataset": "fever", "label": "REFUTES", "evidence": [[["P", 1], ["Q", 2]]]}]
+    runs = [rec("a", "refuted", citations=[{"page_id": "P", "sentence_id": 1}])]
+    row = scorer.score(runs, gold)["rows"][0]
+    assert row["accuracy"] == 1.0 and row["fever_score"] == 0.0
+
+
+def test_missing_gold_is_an_error():
+    with pytest.raises(ValueError, match="no gold"):
+        scorer.score([rec("zzz", "refuted")], [])
+
+
+async def test_benchmark_documents_get_page_and_sentence_ids(tmp_path):
+    """Adapter contract: one sentence per line -> cited evidence carries (page, sentence)."""
+    from rumor_mill.retrieval import Document, SearchResult
+
+    class FakeFever:
+        name, live = "fever-fake", False
+
+        async def search(self, query, *, claim_id=None):
+            return [SearchResult(result_id="p1", title="Great_Wall_of_China", benchmark_doc_id="Great_Wall_of_China")]
+
+        async def open(self, result):
+            lines = ["The Great Wall is a series of fortifications.", "", "It is not visible to the naked eye from orbit."]
+            return Document(result_id=result.result_id, text="\n".join(lines), title=result.title,
+                            benchmark_doc_id=result.benchmark_doc_id)
+
+    from tests.fakes import agent, investigator
+    llm = lambda: default_llm(**{  # noqa: E731
+        AgentRole.RESEARCH: agent(investigator("x", "refutes", "refuted", quote="It is not visible to the naked eye from orbit.")),
+        AgentRole.SKEPTIC: agent(investigator("x", "refutes", "refuted", quote="It is not visible to the naked eye from orbit.")),
+    })
+    _, records, _ = await bench(tmp_path, llm_factory=llm, retrieval_factory=lambda c: FakeFever(), configs=[ConfigId.B3])
+    cited = records[0]["citations"]
+    assert cited and all(c["page_id"] == "Great_Wall_of_China" and c["sentence_id"] == 2 for c in cited)

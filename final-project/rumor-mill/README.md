@@ -67,3 +67,19 @@ result = await run_investigation(claim, RunConfig(config_id="B2"), retrieval, ll
 - `backend/rumor_mill/schemas.py`: records and agent outputs.
 - `backend/rumor_mill/retrieval/base.py`: the `RetrievalAdapter` interface real adapters implement.
 - `backend/tests/fixtures/sample_run.jsonl`: a complete recorded run. Regenerate with `python -m tests.fixtures.make_sample_run` from `backend/`.
+
+## Benchmark
+
+Run from `final-project/rumor-mill/`. Claims files have no labels; gold labels live in a separate file that only the scorer reads.
+
+```bash
+backend/.venv/bin/python -m bench.harness --claims bench/samples/example_claims.jsonl --split dev --out bench/runs/example --repeats 2
+backend/.venv/bin/python -m bench.scorer --runs bench/runs/example/runs.jsonl --gold bench/samples/example_gold.jsonl --out bench/results/example
+```
+
+- `--configs B0 B1 B2 B3`, `--retrieval fake|fever|averitec` (never `web`), `--llm fake|openai`, `--concurrency N`, `--repeats N`.
+- `--cap-usd` is required with `--llm openai`; the harness stops starting work `--safety-margin-usd` (default $0.25) below it. Prices come from `--price-in/--price-out` or the `RUMOR_MILL_PRICE_*` env vars.
+- Each finished run is appended to `runs.jsonl` immediately. Rerunning the same command resumes: finished jobs are skipped, failed ones rerun, and earlier cost still counts.
+- `bench.scorer --check` fails if committed results differ from what the recorded runs produce (AC-9).
+
+Benchmark retrieval adapters must return one sentence per line and set `benchmark_doc_id` (see `retrieval/base.py`), so cited evidence carries the page and sentence IDs that the FEVER score needs.

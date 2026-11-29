@@ -93,6 +93,22 @@ async def _open(ctx: RunContext, agent: AgentRole, stage: Stage, result_id: str,
     )
 
 
+def locate(content: str, quote: str, source_row) -> PassageLocation:
+    """Where the quote sits, computed by code (agents' own location claims are
+    ignored). Benchmark documents are one sentence per line (the adapter
+    contract in retrieval/base.py), so the line number is the sentence ID that
+    the FEVER evidence score needs."""
+    source = source_row[0] if source_row else None
+    page_id = source.benchmark_doc_id if source else None
+    start = content.find(quote)
+    if start < 0:
+        # Not found verbatim (whitespace differences, or a fabricated quote the
+        # hard checks will exclude): offsets unknown.
+        return PassageLocation(page_id=page_id)
+    sentence_id = content.count("\n", 0, start) if page_id else None
+    return PassageLocation(page_id=page_id, sentence_id=sentence_id, char_start=start, char_end=start + len(quote))
+
+
 def record_candidates(
     ctx: RunContext, agent: AgentRole, stage: Stage, candidates: list[EvidenceCandidate], opened: set[str]
 ) -> tuple[list[str], int]:
@@ -104,12 +120,8 @@ def record_candidates(
         if c.source_id not in opened:
             dropped += 1
             continue
-        loc = c.location
         content = ctx.content(c.source_id) or ""
-        if loc.char_start is None and loc.sentence_id is None:
-            start = content.find(c.quote)
-            if start >= 0:
-                loc = PassageLocation(page_id=loc.page_id, char_start=start, char_end=start + len(c.quote))
+        loc = locate(content, c.quote, ctx.store.get_source(ctx.investigation_id, c.source_id))
         ev = Evidence(
             id=ctx.new_evidence_id(), source_id=c.source_id, quote=c.quote, location=loc,
             stance=c.stance, retrieved_by=agent, stage=stage, note=c.note,

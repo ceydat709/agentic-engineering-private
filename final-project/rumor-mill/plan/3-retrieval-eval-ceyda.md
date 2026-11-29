@@ -6,6 +6,8 @@ Part 3 builds the real evidence sources and the benchmark. It needs two things f
 
 **Update Sat night:** both hand-offs are on `main`: `retrieval/base.py` (interface; `fake.py` is a working example) and `run_investigation` (usage in the README). The web adapter goes in `retrieval/web.py` as a class `WebRetrieval()`; the API loads it when `RUMOR_MILL_RETRIEVAL=web`.
 
+**Update Sun 11/29:** the harness and scorer are also done (`bench/harness.py`, `bench/scorer.py`, tests in `backend/tests/test_bench.py`; usage in the README). What's left for this part is the data: the corpora, the FEVER and AVeriTeC adapters, the claim/gold sample files, and running the benchmark. The harness loads `FeverRetrieval()` from `retrieval/fever.py` and `AveritecRetrieval(claim_id)` from `retrieval/averitec.py`; both must follow the one-sentence-per-line contract in `retrieval/base.py`.
+
 The biggest time risk is the corpora, so start the downloads first.
 
 ## Folders
@@ -26,10 +28,10 @@ bench/
 
 - [ ] FEVER adapter: passages keep page ID and sentence ID.
 - [ ] AVeriTeC adapter: per-claim knowledge store only.
-- [ ] `bench/harness.py`: `--config B0..B3 --dataset fever|averitec --split dev|heldout --cap-usd --concurrency`. Concurrent, saves each run as it finishes, stops at the cap.
-- [ ] `bench/scorer.py`: label mapping (FR-30), accuracy, macro-F1, citation validity, pre/post-debate change, harmful revisions, cost per accepted run.
-- [ ] Gold labels in a separate file only the scorer reads.
-- [ ] Tests: AC-8 leakage, AC-10 spend cap.
+- [x] `bench/harness.py`: `--config B0..B3 --dataset fever|averitec --split dev|heldout --cap-usd --concurrency`. Concurrent, saves each run as it finishes, stops at the cap.
+- [x] `bench/scorer.py`: label mapping (FR-30), accuracy, macro-F1, citation validity, pre/post-debate change, harmful revisions, cost per accepted run.
+- [x] Gold labels in a separate file only the scorer reads.
+- [x] Tests: AC-8 leakage, AC-10 spend cap.
 - [ ] Run the smoke test with Nicole once the model and budget are confirmed.
 
 ## Tue 12/1
@@ -42,7 +44,7 @@ bench/
 
 - [ ] Finish the benchmark; reliability repeats (5 claims × 3 runs × B0 and B3).
 - [ ] Official AVeriTeC score.
-- [ ] Results-table regeneration script and committed table (AC-9).
+- [x] Results-table regeneration script (`bench.scorer --check`). Commit the real table once the benchmark has run (AC-9).
 
 ## Thu 12/3
 

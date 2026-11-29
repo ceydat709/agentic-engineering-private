@@ -6,6 +6,14 @@ adapters never call live search (FR-28, AC-8).
 
 Agents never get document text from a search snippet: they must `open` a
 result, and only opened text can become evidence (FR-5).
+
+Benchmark adapters (FEVER, AVeriTeC) MUST:
+- set Document.benchmark_doc_id (FEVER: the Wikipedia page ID), and
+- return Document.text with exactly one sentence per line, line N being
+  sentence N (use an empty line for a missing sentence number).
+The orchestrator derives each quote's page and sentence ID from that, which
+the FEVER evidence score needs. Quotes spanning lines are recorded with the
+first line's sentence ID.
 """
 
 from __future__ import annotations
