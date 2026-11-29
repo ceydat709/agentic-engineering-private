@@ -8,7 +8,7 @@ Requirements: [spec](../design/spec-template.md). Design: [design](../design/des
 
 ## How we build it
 
-There are three tracks that run in parallel: backend core (Nicole), frontend (Jenna), and retrieval/evaluation (Ceyda). With only six days, they stay parallel only if the **contracts are frozen on day 1**. Tomorrow we merge schemas, the event envelope, and fake model and retrieval clients. After that, each track builds and tests against fakes, and nobody waits for anyone else's real code.
+There are three tracks that run in parallel: backend core (Nicole), frontend (Jenna), and retrieval/evaluation (Ceyda). With only six days, they stay parallel only if the **contracts are frozen on day 1**. Tomorrow we push schemas, the event envelope, and fake model and retrieval clients. After that, each track builds and tests against fakes, and nobody waits for anyone else's real code.
 
 No money is spent until the system runs end to end on fakes (**Tue 12/1**). Real API calls start with the smoke test, and only after the team confirms the model provider (`gpt-5.6-luna`) and how much of the $25 budget is left.
 
@@ -63,7 +63,7 @@ final-project/rumor-mill/
     results/                  committed results table + run records (no raw logs)
 ```
 
-## Day 1 contracts (merge by end of Sun 11/29)
+## Day 1 contracts (on `main` by end of Sun 11/29)
 
 These four things block everyone else:
 
@@ -72,13 +72,13 @@ These four things block everyone else:
 3. **`RetrievalAdapter` and `LLMClient` interfaces, with scriptable fakes** ("always request more searches", "return a fabricated quote"). AC-2, AC-3, and AC-4 depend on them.
 4. **A recorded fixture event stream** (`tests/fixtures/sample_run.jsonl`) so that Jenna can build the graph and timeline before the backend runs.
 
-Owner: Nicole drafts 1, 2, and 4. Ceyda drafts the retrieval half of 3. All three review in one PR.
+Owner: Nicole drafts 1, 2, and 4. Ceyda drafts the retrieval half of 3. Nicole pushes them to `main`, and all three read them before building on them.
 
 ## Schedule
 
 | Date | Nicole (core) | Jenna (frontend) | Ceyda (retrieval + eval) | Checkpoint |
 |---|---|---|---|---|
-| **Sat 11/28 – Sun 11/29** | Contracts PR; store models; event writer with sequence numbers; start LangGraph first pass | Vite scaffold; event types in TS; timeline from fixture stream | Retrieval interface + fake; FEVER download; choose and start building the FEVER index | **Contracts merged Sunday** |
+| **Sat 11/28 – Sun 11/29** | Contracts; store models; event writer with sequence numbers; start LangGraph first pass | Vite scaffold; event types in TS; timeline from fixture stream | Retrieval interface + fake; FEVER download; choose and start building the FEVER index | **Contracts on `main` Sunday** |
 | **Mon 11/30** | Graph: evaluation stage, bounded debate, adjudication + recheck, budget reserve; AC-2, AC-4 tests | React Flow graph with FR-22 node/edge types; detail inspector | Hard checks (quote match, URL + hash dedupe, dates); citation validator; AC-3 test | Orchestrator runs on fakes |
 | **Tue 12/1** | FastAPI routes, SSE with reconnect, cancel, restart handling; AC-5 tests | Wire to live SSE; report view with citations (FR-25) | Web adapter (Tavily + Trafilatura, SSRF guard); FEVER adapter keeping sentence IDs; B0 config | **Full app end to end on fakes (evening)** |
 | **Wed 12/2** | Real prompts for all four roles; repair-once; token and cost metering. **Confirm model + budget, then smoke test** (10 dev claims in B3, 3 each in B0–B2) | Reopen past runs (FR-23); failed/cancelled/inconclusive UI states | Harness with spend cap + concurrency (AC-10); scorer + label mapping; leakage scan (AC-8) | Smoke test done; token cap and held-out size set by evening |
@@ -87,7 +87,7 @@ Owner: Nicole drafts 1, 2, and 4. Ceyda drafts the retrieval half of 3. All thre
 
 ## Critical path
 
-Contracts (Sun) → orchestrator on fakes (Mon) → real prompts + smoke test (Wed) → held-out run (Thu) → results.
+Contracts on `main` (Sun) → orchestrator on fakes (Mon) → real prompts + smoke test (Wed) → held-out run (Thu) → results.
 
 **The orchestrator is the bottleneck,** because both the API and the harness call it. If it isn't running on fakes by Monday night, Ceyda builds the harness against a stubbed orchestrator, and Jenna keeps working from the fixture stream, so neither track stalls.
 
@@ -106,7 +106,8 @@ Contracts (Sun) → orchestrator on fakes (Mon) → real prompts + smoke test (W
 
 ## Working agreements
 
-- One branch per person per feature, branched from `main`, merged by PR with one reviewer. Review within a few hours; nothing sits overnight.
-- Contract changes (`events.py`, `schemas.py`) need a PR that all three people see.
+- Everyone commits straight to `main`. No feature branches, no PRs. Run `git pull --rebase` before you push, so the history stays linear.
+- Stay inside your own track's folders, which keeps conflicts rare. Before changing a shared contract (`events.py`, `schemas.py`), tell the group chat, because the other two tracks depend on it.
+- Run the tests before you push. Don't push a broken `main`.
 - Every acceptance criterion gets a test file named after it, so progress can be checked by running the tests.
 - Never commit API keys, `.env`, SQLite files, corpora, or raw run logs.
