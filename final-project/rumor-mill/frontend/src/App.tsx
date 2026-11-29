@@ -1,0 +1,201 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import fixtureText from "../../backend/tests/fixtures/sample_run.jsonl?raw";
+import { api, streamEvents } from "./api";
+import { GraphView, type Filters } from "./components/GraphView";
+import { Inspector, ReportView, Timeline } from "./components/Panels";
+import { buildGraph, parseJsonl } from "./graph";
+import { deriveReport } from "./report";
+import type { RumorEvent, Summary } from "./types";
+import { AGENT_TEXT, LABEL_TEXT, TERMINAL } from "./types";
+
+type Tab = "timeline" | "inspector" | "report";
+type Selection = { kind: "node" | "edge"; id: string } | null;
+
+const ALL_AGENTS = ["research", "skeptic", "single"];
+const ALL_STANCES = ["supports", "refutes", "context"];
+
+export default function App() {
+  const [events, setEvents] = useState<RumorEvent[]>([]);
+  const [invId, setInvId] = useState<string | null>(null);
+  const [conn, setConn] = useState<"idle" | "open" | "reconnecting" | "closed">("idle");
+  const [cursor, setCursor] = useState<number | null>(null); // null = follow the latest event
+  const [playing, setPlaying] = useState(false);
+  const [speed, setSpeed] = useState(4); // events per second during playback
+  const [selected, setSelected] = useState<Selection>(null);
+  const [tab, setTab] = useState<Tab>("timeline");
+  const [error, setError] = useState<string | null>(null);
+  const [past, setPast] = useState<Summary[]>([]);
+  const [filters, setFilters] = useState<Filters>({
+    agents: new Set(ALL_AGENTS), stances: new Set(ALL_STANCES), showExcluded: true, showSources: true,
+  });
+  const stopStream = useRef<(() => void) | null>(null);
+
+  // ---- data --------------------------------------------------------------
+  const addEvent = useCallback((ev: RumorEvent) => {
+    setEvents((prev) => {
+      if (prev.length && ev.sequence <= prev[prev.length - 1].sequence) {
+        if (prev.some((p) => p.sequence === ev.sequence)) return prev; // duplicate after reconnect
+        return [...prev, ev].sort((a, b) => a.sequence - b.sequence);
+      }
+      return [...prev, ev];
+    });
+  }, []);
+
+  const open = useCallback((id: string) => {
+    stopStream.current?.();
+    setEvents([]); setSelected(null); setCursor(null); setPlaying(false); setError(null);
+    setInvId(id);
+    stopStream.current = streamEvents(id, addEvent, setConn);
+  }, [addEvent]);
+
+  const refreshPast = useCallback(() => { api.list().then(setPast).catch(() => setPast([])); }, []);
+  useEffect(() => { refreshPast(); return () => stopStream.current?.(); }, [refreshPast]);
+
+  const loadFixture = () => {
+    stopStream.current?.();
+    setInvId(null); setConn("idle"); setSelected(null); setError(null);
+    setEvents(parseJsonl(fixtureText));
+    setCursor(0); setPlaying(true); // play it back as if live
+  };
+
+  // ---- replay ------------------------------------------------------------
+  const maxSeq = events.length ? events[events.length - 1].sequence : 0;
+  const shownSeq = cursor ?? maxSeq;
+  const shown = useMemo(() => events.filter((e) => e.sequence <= shownSeq), [events, shownSeq]);
+  useEffect(() => {
+    if (!playing) return;
+    if (cursor !== null && cursor >= maxSeq) { setPlaying(false); setCursor(null); return; }
+    const t = setTimeout(() => setCursor((c) => (c ?? 0) + 1), 1000 / speed);
+    return () => clearTimeout(t);
+  }, [playing, cursor, maxSeq, speed]);
+
+  const graph = useMemo(() => buildGraph(shown), [shown]);
+  const report = useMemo(() => deriveReport(shown, graph), [shown, graph]);
+  const running = report.status === "running";
+  useEffect(() => { if (report.status && TERMINAL.includes(report.status)) refreshPast(); }, [report.status, refreshPast]);
+
+  const select = (kind: "node" | "edge", id: string) => { setSelected({ kind, id }); setTab("inspector"); };
+
+  const toggle = (key: "agents" | "stances", value: string) => setFilters((f) => {
+    const next = new Set(f[key]);
+    if (next.has(value)) next.delete(value); else next.add(value);
+    return { ...f, [key]: next };
+  });
+
+  return (
+    <div className="app">
+      <header>
+        <h1>Rumor Mill</h1>
+        <ClaimBar disabled={running} onStart={async (claim, url) => {
+          try { open((await api.start(claim, url)).id); } catch (e) { setError(String((e as Error).message)); }
+        }} onError={setError} />
+        <div className="header-right">
+          <select value={invId ?? ""} onChange={(e) => e.target.value && open(e.target.value)} onFocus={refreshPast}>
+            <option value="">Past investigations…</option>
+            {past.map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.status === "completed" && s.verdict_label ? LABEL_TEXT[s.verdict_label] : s.status} · {s.claim.slice(0, 60)}
+              </option>
+            ))}
+          </select>
+          <button onClick={loadFixture} title="Play the recorded sample run (no backend needed)">Sample run</button>
+        </div>
+      </header>
+
+      {error && <div className="banner bad" onClick={() => setError(null)}>{error} (click to dismiss)</div>}
+      <StatusBanner status={report.status} reason={report.statusReason} conn={conn}
+        onCancel={invId && running ? async () => { try { await api.cancel(invId); } catch (e) { setError(String((e as Error).message)); } } : undefined} />
+
+      <main>
+        <section className="graph-col">
+          <div className="filters">
+            <span>Evidence from:</span>
+            {ALL_AGENTS.map((a) => <label key={a}><input type="checkbox" checked={filters.agents.has(a)} onChange={() => toggle("agents", a)} />{AGENT_TEXT[a]}</label>)}
+            <span>Stance:</span>
+            {ALL_STANCES.map((s) => <label key={s}><input type="checkbox" checked={filters.stances.has(s)} onChange={() => toggle("stances", s)} />{s}</label>)}
+            <label><input type="checkbox" checked={filters.showExcluded} onChange={() => setFilters((f) => ({ ...f, showExcluded: !f.showExcluded }))} />excluded</label>
+            <label><input type="checkbox" checked={filters.showSources} onChange={() => setFilters((f) => ({ ...f, showSources: !f.showSources }))} />sources</label>
+          </div>
+          <GraphView graph={graph} filters={filters} selected={selected?.id ?? null} onSelect={select} />
+          <div className="replay">
+            <button disabled={!maxSeq} onClick={() => { if (cursor !== null && cursor >= maxSeq) setCursor(0); setPlaying((p) => !p); if (cursor === null) setCursor(0); }}>
+              {playing ? "Pause" : "Play"}
+            </button>
+            <input type="range" min={0} max={maxSeq} value={shownSeq} disabled={!maxSeq}
+              onChange={(e) => { setPlaying(false); const v = Number(e.target.value); setCursor(v >= maxSeq ? null : v); }} />
+            <span className="muted">{shownSeq}/{maxSeq}</span>
+            <select value={speed} onChange={(e) => setSpeed(Number(e.target.value))}>
+              {[1, 2, 4, 8, 16].map((s) => <option key={s} value={s}>{s}×</option>)}
+            </select>
+            <button disabled={cursor === null} onClick={() => { setPlaying(false); setCursor(null); }}>Latest</button>
+          </div>
+        </section>
+        <aside>
+          <nav>
+            {(["timeline", "inspector", "report"] as Tab[]).map((t) => (
+              <button key={t} className={tab === t ? "active" : ""} onClick={() => setTab(t)}>{t}</button>
+            ))}
+          </nav>
+          <div className="panel">
+            {tab === "timeline" && <Timeline events={shown} onSelect={(id) => select("node", id)} />}
+            {tab === "inspector" && <Inspector graph={graph} selected={selected} events={shown} />}
+            {tab === "report" && <ReportView r={report} onSelect={(id) => select("node", id)} />}
+          </div>
+        </aside>
+      </main>
+    </div>
+  );
+}
+
+function ClaimBar(props: { disabled: boolean; onStart: (claim: string, url?: string) => void; onError: (e: string) => void }) {
+  const [mode, setMode] = useState<"text" | "url">("text");
+  const [text, setText] = useState("");
+  const [proposal, setProposal] = useState<{ url: string; claim: string } | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const extract = async () => {
+    setBusy(true);
+    try {
+      const r = await api.extract(text);
+      if (!r.claim) props.onError(`No checkable claim found: ${r.reason}`);
+      else setProposal({ url: r.url, claim: r.claim });
+    } catch (e) { props.onError(String((e as Error).message)); }
+    setBusy(false);
+  };
+
+  if (proposal) {
+    return (
+      <div className="claimbar">
+        <span className="muted">Proposed claim from the article. Edit if needed, then confirm:</span>
+        <input value={proposal.claim} onChange={(e) => setProposal({ ...proposal, claim: e.target.value })} />
+        <button onClick={() => { props.onStart(proposal.claim, proposal.url); setProposal(null); setText(""); }}>Confirm and investigate</button>
+        <button onClick={() => setProposal(null)}>Cancel</button>
+      </div>
+    );
+  }
+  return (
+    <form className="claimbar" onSubmit={(e) => { e.preventDefault(); if (mode === "text") { props.onStart(text); setText(""); } else extract(); }}>
+      <select value={mode} onChange={(e) => setMode(e.target.value as "text" | "url")}>
+        <option value="text">Claim</option>
+        <option value="url">Article URL</option>
+      </select>
+      <input value={text} onChange={(e) => setText(e.target.value)} disabled={props.disabled || busy}
+        placeholder={mode === "text" ? "Enter one factual claim…" : "https://…"} />
+      <button type="submit" disabled={props.disabled || busy || text.trim().length < 3}>
+        {mode === "text" ? "Investigate" : busy ? "Reading…" : "Extract claim"}
+      </button>
+    </form>
+  );
+}
+
+function StatusBanner(props: { status: string | null; reason: string | null; conn: string; onCancel?: () => void }) {
+  if (!props.status) return null;
+  const cls = props.status === "completed" ? "good" : props.status === "running" ? "info" : "bad";
+  return (
+    <div className={`banner ${cls}`}>
+      <b>{props.status}</b>{props.reason ? `: ${props.reason}` : ""}
+      {props.conn === "reconnecting" && <span> · reconnecting…</span>}
+      {props.onCancel && <button onClick={props.onCancel}>Cancel</button>}
+    </div>
+  );
+}

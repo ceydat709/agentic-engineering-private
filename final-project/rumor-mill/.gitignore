@@ -9,3 +9,4 @@ bench/runs/raw/
 node_modules/
 dist/
 .pytest_cache/
+*.tsbuildinfo

@@ -59,6 +59,7 @@ from rumor_mill.schemas import (
 from rumor_mill.store import Store, make_engine
 
 OUT = Path(__file__).with_name("sample_run.jsonl")
+GRAPH_OUT = Path(__file__).with_name("sample_graph.json")  # backend graph for the frontend parity test
 INV = "inv_fixture_001"
 CLAIM = "The Great Wall of China is visible from space with the naked eye."
 T0 = datetime(2026, 12, 1, 15, 0, 0, tzinfo=UTC)
@@ -246,10 +247,18 @@ def build() -> list[dict]:
     return out
 
 
+def graph_json(events: list[dict]) -> str:
+    from rumor_mill.events import Event
+    from rumor_mill.graph import build_graph
+
+    return json.dumps(build_graph([Event.model_validate(e) for e in events]), indent=1, sort_keys=True) + "\n"
+
+
 def main() -> None:
     events = build()
     OUT.write_text("".join(json.dumps(e, sort_keys=True) + "\n" for e in events))
-    print(f"wrote {len(events)} events to {OUT}")
+    GRAPH_OUT.write_text(graph_json(events))
+    print(f"wrote {len(events)} events to {OUT} and the graph to {GRAPH_OUT}")
 
 
 if __name__ == "__main__":

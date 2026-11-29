@@ -40,10 +40,12 @@ def test_fixture_is_valid_and_covers_every_event_type():
 
 
 def test_fixture_is_up_to_date():
-    from tests.fixtures.make_sample_run import build
+    from tests.fixtures.make_sample_run import GRAPH_OUT, build, graph_json
 
-    regenerated = "".join(json.dumps(e, sort_keys=True) + "\n" for e in build())
+    events = build()
+    regenerated = "".join(json.dumps(e, sort_keys=True) + "\n" for e in events)
     assert regenerated == FIXTURE.read_text(), "run: python -m tests.fixtures.make_sample_run"
+    assert graph_json(events) == GRAPH_OUT.read_text(), "run: python -m tests.fixtures.make_sample_run"
 
 
 def test_every_event_type_has_a_payload():

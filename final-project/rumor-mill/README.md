@@ -15,6 +15,20 @@ uv pip install -e ".[dev]"
 
 No API keys are needed for tests: they run on `FakeLLM` and `FakeRetrieval`.
 
+## Run the app
+
+Two terminals. The backend runs in keyless demo mode by default (fake agents over a tiny corpus), so the whole UI works without API keys.
+
+```bash
+cd final-project/rumor-mill/backend && .venv/bin/uvicorn --factory rumor_mill.api.app:create_app --host 127.0.0.1 --port 8000
+```
+
+```bash
+cd final-project/rumor-mill/frontend && npm install && npm run dev
+```
+
+Open http://127.0.0.1:5173. The Vite dev server proxies `/api` to the backend. **Sample run** plays the recorded fixture without a backend. Frontend tests: `npm test` (includes a check that the frontend graph builder matches the backend's on the fixture).
+
 ## Run the API
 
 Keyless demo mode (fake agents over a tiny fake corpus; the default, so the frontend can develop against a real server):
