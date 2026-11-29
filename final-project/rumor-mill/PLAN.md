@@ -74,16 +74,24 @@ These four things block everyone else:
 
 Owner: Nicole drafts 1, 2, and 4. Ceyda drafts the retrieval half of 3. Nicole pushes them to `main`, and all three read them before building on them.
 
-## Schedule
+## The three parts
 
-| Date | Nicole (core) | Jenna (frontend) | Ceyda (retrieval + eval) | Checkpoint |
-|---|---|---|---|---|
-| **Sat 11/28 – Sun 11/29** | Contracts; store models; event writer with sequence numbers; start LangGraph first pass | Vite scaffold; event types in TS; timeline from fixture stream | Retrieval interface + fake; FEVER download; choose and start building the FEVER index | **Contracts on `main` Sunday** |
-| **Mon 11/30** | Graph: evaluation stage, bounded debate, adjudication + recheck, budget reserve; AC-2, AC-4 tests | React Flow graph with FR-22 node/edge types; detail inspector | Hard checks (quote match, URL + hash dedupe, dates); citation validator; AC-3 test | Orchestrator runs on fakes |
-| **Tue 12/1** | FastAPI routes, SSE with reconnect, cancel, restart handling; AC-5 tests | Wire to live SSE; report view with citations (FR-25) | Web adapter (Tavily + Trafilatura, SSRF guard); FEVER adapter keeping sentence IDs; B0 config | **Full app end to end on fakes (evening)** |
-| **Wed 12/2** | Real prompts for all four roles; repair-once; token and cost metering. **Confirm model + budget, then smoke test** (10 dev claims in B3, 3 each in B0–B2) | Reopen past runs (FR-23); failed/cancelled/inconclusive UI states | Harness with spend cap + concurrency (AC-10); scorer + label mapping; leakage scan (AC-8) | Smoke test done; token cap and held-out size set by evening |
-| **Thu 12/3** | Fix issues from real runs; pick 2–3 demo claims and run them live | Demo polish; bug fixes | **Held-out benchmark run, morning start**; results table + regeneration script; short analysis (pre/post-debate accuracy, harmful revisions) | Results table committed; README setup steps |
-| **Fri 12/4** | Rehearsal in the morning | | | **Demo** |
+Each part has its own day-by-day checklist, the folders it owns, and what it hands to and needs from the other two:
+
+1. [Backend core: Nicole](plan/1-core-nicole.md): contracts, orchestrator, agents, API.
+2. [Frontend: Jenna](plan/2-frontend-jenna.md): live graph, timeline, report.
+3. [Retrieval and evaluation: Ceyda](plan/3-retrieval-eval-ceyda.md): corpus, hard checks, benchmark harness, results.
+
+## Team checkpoints
+
+| Date | Everyone should have |
+|---|---|
+| **Sun 11/29** | Contracts on `main`; Jenna rendering the fixture stream; FEVER index building |
+| **Mon 11/30** | Orchestrator running on fakes; hard checks in |
+| **Tue 12/1 (evening)** | **Full app end to end on fakes** |
+| **Wed 12/2** | Model and budget confirmed; smoke test done; token cap and held-out size set |
+| **Thu 12/3** | Held-out benchmark finished; results table committed; demo claims chosen; README setup steps |
+| **Fri 12/4** | Rehearsal in the morning, then the **demo** |
 
 ## Critical path
 
