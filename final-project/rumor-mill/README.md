@@ -2,9 +2,11 @@
 
 Multi-agent fact-checking with a live, inspectable evidence graph. Plan: [PLAN.md](PLAN.md).
 
-## Backend setup
+## Requirements
 
-Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/).
+Python 3.11+, [uv](https://docs.astral.sh/uv/), Node 20+ (frontend), and Google Chrome (the browser test uses the installed Chrome; Playwright downloads no browser).
+
+## Backend setup
 
 ```bash
 cd final-project/rumor-mill/backend
@@ -27,7 +29,11 @@ cd final-project/rumor-mill/backend && .venv/bin/uvicorn --factory rumor_mill.ap
 cd final-project/rumor-mill/frontend && npm install && npm run dev
 ```
 
-Open http://127.0.0.1:5173. The Vite dev server proxies `/api` to the backend. **Sample run** plays the recorded fixture without a backend. Frontend tests: `npm test` (includes a check that the frontend graph builder matches the backend's on the fixture).
+Open http://127.0.0.1:5173. The Vite dev server proxies `/api` to the backend. **Sample run** plays the recorded fixture without a backend.
+
+Frontend tests, from `frontend/`:
+- `npm test`: unit tests, including a check that the frontend graph builder matches the backend's on the fixture.
+- `npm run e2e`: the AC-6 browser test. It starts its own backend (port 8001) and frontend (port 5174) with a throwaway database, runs a live investigation, cuts the stream mid-run, and checks the live, saved, and reopened graphs are identical.
 
 ## Run the API
 
@@ -48,9 +54,20 @@ Then try the claim "The Great Wall of China is visible from space with the naked
 | `RUMOR_MILL_FAKE_DELAY` | seconds per fake model call | `0.4` |
 | `OPENAI_API_KEY` | only with `RUMOR_MILL_LLM=openai` | unset |
 | `TAVILY_API_KEY` | only with `RUMOR_MILL_RETRIEVAL=web` | unset |
+| `RUMOR_MILL_MODEL` | model for `openai` runs | `gpt-5.6-luna` |
 | `RUMOR_MILL_PRICE_INPUT_PER_MTOK`, `RUMOR_MILL_PRICE_OUTPUT_PER_MTOK` | USD per million tokens, for spend caps | unset |
+| `RUMOR_MILL_FEVER_DB` | FEVER index path | `data/fever/fever.sqlite` |
+| `RUMOR_MILL_AVERITEC_STORE` | AVeriTeC knowledge store folder (one `<claim_id>.json` per claim) | `data/averitec/knowledge_store/dev` |
 
-**Do not set `RUMOR_MILL_LLM=openai` until the team has confirmed the model and budget.** That client has not been run against the real API yet.
+The OpenAI client has not run against the real API yet: the team key currently returns 401 (see PLAN.md). Keep keys out of files where you can: the course asks that the class key be read into the shell without echoing it, for example
+
+```bash
+read -rs "OPENAI_API_KEY?OpenAI key: " && export OPENAI_API_KEY
+```
+
+That's zsh (the macOS default); in bash it's `read -rsp "OpenAI key: " OPENAI_API_KEY && export OPENAI_API_KEY`.
+
+then start the backend from that same shell. To check the model path on one claim before anything else: `backend/.venv/bin/python backend/scripts/try_real.py` (add `--web` to use live search).
 
 ## API
 
@@ -86,9 +103,29 @@ result = await run_investigation(claim, RunConfig(config_id="B2"), retrieval, ll
 
 Run from `final-project/rumor-mill/`. Claims files have no labels; gold labels live in a separate file that only the scorer reads.
 
+### Data (once per machine; everything lands in the gitignored `data/`)
+
+```bash
+mkdir -p data/fever data/averitec
+curl -L -o data/fever/wiki-pages.zip https://fever.ai/download/fever/wiki-pages.zip
+curl -L -o data/fever/shared_task_dev.jsonl https://fever.ai/download/fever/shared_task_dev.jsonl
+curl -L -o data/averitec/dev.json https://raw.githubusercontent.com/MichSchli/AVeriTeC/main/data/dev.json
+backend/.venv/bin/python -m rumor_mill.retrieval.fever build --zip data/fever/wiki-pages.zip --db data/fever/fever.sqlite
+```
+
+The Wikipedia dump is 1.7 GB; the index build takes about 8 minutes and makes a 6.8 GB file. The AVeriTeC knowledge store is on the gated Hugging Face dataset `chenxwh/AVeriTeC` (sign in and accept its terms); unpack the dev split so each claim is `data/averitec/knowledge_store/dev/<claim_id>.json`.
+
+### Samples
+
+The frozen samples in `bench/samples/` (`<dataset>_<split>_claims.jsonl` and `_gold.jsonl`: 10 dev and 20 held-out claims per dataset) come from `bench.make_samples` with seed 4995. Regenerating with the same seed and data gives the same files. Once the AVeriTeC store is in place, add `--averitec-store <folder>` so only claims with a store file are sampled.
+
+### Running
+
 ```bash
 backend/.venv/bin/python -m bench.harness --claims bench/samples/example_claims.jsonl --split dev --out bench/runs/example --repeats 2
 backend/.venv/bin/python -m bench.scorer --runs bench/runs/example/runs.jsonl --gold bench/samples/example_gold.jsonl --out bench/results/example
+# a real FEVER pass on the dev sample (fake model): --retrieval fever
+backend/.venv/bin/python -m bench.harness --claims bench/samples/fever_dev_claims.jsonl --split dev --out bench/runs/fever-dev-fake --retrieval fever
 ```
 
 - `--configs B0 B1 B2 B3`, `--retrieval fake|fever|averitec` (never `web`), `--llm fake|openai`, `--concurrency N`, `--repeats N`.

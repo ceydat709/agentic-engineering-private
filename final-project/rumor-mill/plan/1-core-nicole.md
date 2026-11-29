@@ -2,7 +2,7 @@
 
 Shared plan: [PLAN.md](../PLAN.md). Demo: Friday, December 4.
 
-Part 1 owns everything inside the backend that the orchestrator calls, so nothing here waits on anyone. It hands Parts 2 and 3 exactly two things: the contracts (done) and a working `run_investigation` + API (Sunday).
+Part 1 owns everything inside the backend that the orchestrator calls, so nothing here waits on anyone. Everything that doesn't need an API key is done; the rest is blocked on a working OpenAI key.
 
 ## Folders
 
@@ -10,41 +10,52 @@ Part 1 owns everything inside the backend that the orchestrator calls, so nothin
 backend/pyproject.toml
 backend/rumor_mill/schemas.py, events.py
 backend/rumor_mill/store/, llm/, checks/, agents/, orchestrator/, api/
-backend/rumor_mill/retrieval/base.py, fake.py     (interface; Ceyda writes the real adapters)
-backend/tests/
+backend/rumor_mill/retrieval/base.py, fake.py
+backend/rumor_mill/graph.py, report.py, devfakes.py
+backend/scripts/, backend/tests/
 README.md
 ```
 
-## Sat 11/28 (tonight)
+## Sat 11/28
 
 - [x] `pyproject.toml`; `.gitignore`
 - [x] `schemas.py`: records, agent outputs (step-based agents), `Limits`, `RunConfig` with B0–B3 flags
 - [x] `events.py`: envelope, 17 event types, a payload model per type, graph mapping for the frontend
 - [x] `llm/`: `LLMClient` interface, scriptable `FakeLLM` that records every input, `CostMeter` with caps
-- [x] `store/`: SQLite tables, event writer with gap-free sequence numbers, persist-before-notify, fail-on-restart
-- [x] `tests/fixtures/sample_run.jsonl`: one full B3 run covering every event type, generated through the real store
-- [x] `retrieval/base.py` + `fake.py`: `RetrievalAdapter` interface (`search`, `open`) and a scriptable fake → **push tonight for Ceyda**
-- [x] `checks/`: quote match, canonical URL + hash dedupe, availability, dates, citation validator, corroboration count
+- [x] `store/`: SQLite tables, event writer with gap-free sequence numbers, persist-before-notify, fail-on-restart, UTC timestamps
+- [x] `tests/fixtures/sample_run.jsonl`: one full B3 run covering every event type, generated through the real store (plus `sample_graph.json` for the frontend parity test)
+- [x] `retrieval/base.py` + `fake.py`: `RetrievalAdapter` interface and a scriptable fake; benchmark contract (one sentence per line)
+- [x] `checks/`: quote match, canonical URL + hash dedupe, availability, citation validator, corroboration count
 
-## Sun 11/29: the whole backend on fakes (done early, Sat night)
+## Backend on fakes (planned Sun 11/29; done Sat night)
 
-- [x] Agents: step loop for Research, Skeptic, and Single (B0); Source Evaluator; Adjudicator. One repair attempt on invalid output.
-- [x] Orchestrator: parallel isolated first pass, evaluation, bounded debate with early stop, adjudication with one recheck, 20% token reserve, time limits, cancel. B0–B3 via flags. Exposed as `run_investigation(claim, config, retrieval, llm, store)`.
-- [x] API: all routes from the design, SSE resuming from `Last-Event-ID`, conflict on a second run, localhost only, `fail_unfinished` on startup.
+- [x] Agents: step loop for Research, Skeptic, and Single (B0); Source Evaluator; Adjudicator; claim extractor (FR-2). One repair attempt on invalid output.
+- [x] Orchestrator: parallel isolated first pass, evaluation, bounded debate with early stop, adjudication with one recheck, 20% token reserve, time limits, cancel; B0–B3 via flags; `run_investigation(...)`. An agent that runs out of budget ends with "insufficient evidence" instead of failing, so the run still reaches the Adjudicator.
+- [x] Untrusted text fenced: a page can't close its data block early.
+- [x] Claim dates: recency in days; warning when a source was published after the claim.
+- [x] API: all routes from the design, SSE resuming after `Last-Event-ID` or `?after=N`, conflict on a second run, localhost only, `fail_unfinished` on startup, keyless demo mode.
 - [x] `POST /api/claims/extract` (FR-2): fetch a URL through the web adapter, extract one candidate claim for the user to confirm.
-- [x] Tests: AC-2 isolation, AC-3 citations, AC-4 limits, AC-5 statuses (including a process kill), AC-7 injection fixtures.
-- [x] Push and tell Jenna and Ceyda that `run_investigation` and the API are live.
+- [x] Tests: AC-1 per config, AC-2 isolation, AC-3 citations, AC-4 limits, AC-5 statuses (including a process kill), AC-7 injection.
+- [ ] **Tell Jenna and Ceyda** that everything is on `main` and what's left for them (message drafted; not sent yet).
 
-## Mon 11/30: real model
+## Also built over the weekend (outside Part 1, to keep things moving)
 
-- [x] OpenAI client written (`llm/openai_client.py`); not yet run against the real API.
+- [x] Web adapter (Tavily + Trafilatura) with private-address guard: Part 3
+- [x] FEVER download, index (5.4M pages), and adapter; AVeriTeC adapter; frozen samples: Part 3
+- [x] Benchmark harness and scorer (AC-8, AC-9, AC-10 tests): Part 3
+- [x] Frontend, including replay, URL claims, and the AC-6 browser test: Part 2
 
-- [ ] First prompts are in `agents/prompts.py` (v1). Tune them on smoke-test output.
-- [ ] **Before any real call:** the team confirms `gpt-5.6-luna`, its prices, and the remaining budget.
-- [ ] Smoke test with Ceyda's harness: 20 dev claims in B3, 5 each in B0–B2, $7 cap.
+## Real model (blocked)
 
-## Tue 12/1 – Thu 12/3
+- [x] OpenAI client (`llm/openai_client.py`) sends strict-mode schemas; offline tests check every response model converts.
+- [x] Model confirmed: `gpt-5.6-luna` for all roles (Nov 29).
+- [ ] **Working key.** The team key returns `401 Incorrect API key` (checked twice with a free model-list call, Nov 29). Ask staff; delete the dead key's `backend/.env` (gitignored).
+- [ ] First real investigation with `scripts/try_real.py` (fake corpus first, then `--web` once there's a Tavily key).
+- [ ] Prompts are v1 in `agents/prompts.py`; tune on smoke-test output and bump `PROMPT_VERSION`.
+- [ ] Set the `RUMOR_MILL_PRICE_*` env vars, then the smoke test with Ceyda (`bench.harness` on the dev samples, capped).
+- [ ] Set `Limits.token_cap` from smoke-test cost; fix issues from real runs.
 
-- [ ] Set the token cap from smoke-test cost; fix issues from real runs.
-- [ ] README setup steps; teammate walkthrough (AC-11).
-- [ ] Choose 2–3 demo claims; rehearse Thursday with the $5 demo reserve.
+## Thu 12/3
+
+- [ ] AC-11 walkthrough by Jenna or Ceyda ([checklist](ac11-setup-walkthrough.md)); fix whatever README gaps it finds.
+- [ ] Choose 2–3 demo claims; rehearse with the demo reserve.
