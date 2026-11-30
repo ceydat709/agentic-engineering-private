@@ -1,0 +1,26 @@
+task_id,title,commit,log,start_line,end_line,claim_line,fix_turns,fix_ranges
+t01,Write the implementation plan,a1b5b27,s1,3,163,163,,
+t02,Team rule: commit straight to main,9552db9,s1,168,278,278,168,
+t03,Split the plan into three per-person parts,fdeab6c,s1,283,341,341,,
+t04,Shared contracts store fakes fixture,3c4e229,s1,346,533,533,,
+t05,Orchestrator checks and agents on fakes,9460d4c,s1,534,718,715,,
+t06,API with SSE graph report claim extraction,b43dcb3,s1,719,887,887,,
+t07,OpenAI strict-schema client and first real run,0788f51,s1,1022,1242,1242,,1064-1080
+t08,Live web retrieval adapter,e030efc,s1,1252,1345,1345,,
+t09,Benchmark harness and scorer,fe395f2,s1,1350,1474,1474,,
+t10,FEVER and AVeriTeC adapters and samples,7f21198,s1,1484,1672,1670,,
+t11,Frontend live graph timeline report replay,c2cc732,s1,1673,1934,1932,,
+t12,AC-6 browser test resumable SSE fast FEVER search,f747669,s1,1935,2038,2038,,1950-1959
+t13,Plan status and AC-11 walkthrough,c57679d,s1,2039,2086,2086,,
+t14,Double-check work and update plan,b98e7f4,s1,2091,2201,2201,,
+t15,Fetch AVeriTeC knowledge store and fix JSONL reading,daebc35,s1,2206,2389,2389,2206,2343-2353
+t16,Fix quote locate and FEVER sentence credit,8bb3cd1,s2,17,274,274,110 137,
+t17,New key and first real B3 run,ba9211e,s2,279,341,341,,
+t18,Dev smoke test and two bug fixes,ea16074,s2,351,710,710,,470-601
+t19,Prompts v2 from the smoke test,a7d1a8d,s2,715,832,832,,
+t20,Held-out benchmark and reliability repeats,aa1ad89,s2,837,930,930,,
+t21,Bring plan up to date after the benchmark,da30f1b,s2,935,985,985,,
+t22,Commit backend uv.lock,a92f934,s2,990,1043,1043,,
+t23,First live web run and configurable User-Agent,5ab59b6,s2,1048,1349,1349,,1116-1189
+t24,User-Agent carries the team repo URL,82557fc,s2,1359,1398,1398,,
+t25,Demo date settled,88aab6c,s2,1403,1511,1511,1469,
