@@ -39,12 +39,23 @@ class LLMResponse(Generic[T]):
     usage: Usage = field(default_factory=Usage)
 
 
+class InvalidOutput(Exception):
+    """The model replied, but the reply doesn't validate. Carries the call's
+    usage so the tokens still count toward the caps and the spend."""
+
+    def __init__(self, error: Exception, usage: Usage) -> None:
+        super().__init__(str(error))
+        self.error = error
+        self.usage = usage
+
+
 class LLMClient(Protocol):
     async def complete(self, request: LLMRequest, response_model: type[T]) -> LLMResponse[T]:
         """Return one response that validates against response_model.
 
         Clients retry transport failures (up to 2, with backoff) but never
         retry invalid output: one repair attempt is the orchestrator's job.
-        Raises pydantic.ValidationError if the output doesn't validate.
+        Raises InvalidOutput (with the call's usage) or pydantic.ValidationError
+        if the output doesn't validate.
         """
         ...

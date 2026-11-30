@@ -11,14 +11,29 @@ Reads OPENAI_API_KEY from the environment; the key is never put in a prompt.
 from __future__ import annotations
 
 import copy
+import json
 from typing import Any, TypeVar
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError
 
 from ..schemas import Usage
-from .base import LLMRequest, LLMResponse
+from .base import InvalidOutput, LLMRequest, LLMResponse
 
 T = TypeVar("T", bound=BaseModel)
+
+
+def first_json_object(text: str) -> str:
+    """The first complete JSON object in the reply. The model sometimes writes
+    several steps back to back ('{"step":...}{"step":...}'); agents take one
+    step per call, so only the first counts and the rest are ignored. It is
+    still validated in full. Text that doesn't start with an object is
+    returned as is, so validation reports the real problem."""
+    text = text.strip()
+    try:
+        _, end = json.JSONDecoder().raw_decode(text)
+    except json.JSONDecodeError:
+        return text or "{}"
+    return text[:end]
 
 
 def strict_schema(model: type[BaseModel]) -> dict[str, Any]:
@@ -76,6 +91,8 @@ class OpenAIClient:
         u = resp.usage
         usage = Usage(input_tokens=getattr(u, "input_tokens", 0) or 0,
                       output_tokens=getattr(u, "output_tokens", 0) or 0)
-        # Raises ValidationError on refusal/empty/malformed output -> repair path.
-        parsed = response_model.model_validate_json(resp.output_text or "{}")
+        try:
+            parsed = response_model.model_validate_json(first_json_object(resp.output_text or ""))
+        except ValidationError as e:  # refusal, empty or malformed -> the orchestrator's repair path
+            raise InvalidOutput(e, usage) from e
         return LLMResponse(parsed=parsed, usage=usage)

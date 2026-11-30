@@ -18,7 +18,7 @@ from pydantic import BaseModel, ValidationError
 
 from ..checks import canonical_url, content_hash
 from ..events import EventType, LimitReached, _Payload
-from ..llm import CostMeter, LLMClient, LLMRequest, Message
+from ..llm import CostMeter, InvalidOutput, LLMClient, LLMRequest, Message
 from ..retrieval import Document, RetrievalAdapter
 from ..schemas import AgentRole, DebateMessage, Evidence, Position, Verdict, RunConfig, Source, Stage, Usage
 from ..store import Store
@@ -133,20 +133,27 @@ class RunContext:
             req = LLMRequest(agent, self.investigation_id, tuple(attempt), response_model)
             try:
                 resp = await self.llm.complete(req, response_model)
-            except ValidationError as e:
+            except (InvalidOutput, ValidationError) as e:
+                if isinstance(e, InvalidOutput):  # the call was made: its tokens count
+                    self._charge(e.usage)
                 if tries == 1:
-                    raise AgentError(f"{agent} returned invalid {response_model.__name__} twice") from e
+                    ve = e.error if isinstance(e, InvalidOutput) else e
+                    errs = ve.errors() if isinstance(ve, ValidationError) else []
+                    detail = (f"{'.'.join(map(str, errs[0]['loc']))}: {errs[0]['msg']}" if errs else str(ve))[:200]
+                    raise AgentError(f"{agent} returned invalid {response_model.__name__} twice: {detail}") from e
                 attempt = attempt + [
                     Message("user", f"Your last output did not match the required schema:\n{e}\nReturn valid output only.")
                 ]
                 continue
-            u = resp.usage
-            cost = u.cost_usd
-            if self.cost_meter is not None:
-                cost = self.cost_meter.charge(u.input_tokens, u.output_tokens)
-            self.usage = self.usage + Usage(input_tokens=u.input_tokens, output_tokens=u.output_tokens, cost_usd=cost)
+            self._charge(resp.usage)
             return resp.parsed
         raise AssertionError("unreachable")
+
+    def _charge(self, u: Usage) -> None:
+        cost = u.cost_usd
+        if self.cost_meter is not None:
+            cost = self.cost_meter.charge(u.input_tokens, u.output_tokens)
+        self.usage = self.usage + Usage(input_tokens=u.input_tokens, output_tokens=u.output_tokens, cost_usd=cost)
 
     # -- sources and evidence ---------------------------------------------------
 

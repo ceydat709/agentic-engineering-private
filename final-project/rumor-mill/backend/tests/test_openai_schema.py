@@ -42,3 +42,51 @@ def test_strict_shaped_replies_validate():
     adj = AdjudicatorOutput.model_validate_json(
         '{"output": {"decision": "recheck", "recheck": {"queries": ["a"], "reason": "b"}}}')
     assert adj.output.decision == "recheck"
+
+
+# --- Found in the Nov 29 smoke test: the model sometimes writes several steps
+# back to back, and calls with invalid replies didn't count toward spend.
+
+import asyncio
+from types import SimpleNamespace
+
+from rumor_mill.llm import InvalidOutput
+from rumor_mill.llm.openai_client import OpenAIClient, first_json_object
+
+
+def test_first_json_object_takes_one_step():
+    two = '{"step":{"action":"search","query":"a"}}{"step":{"action":"open","result_id":"r1"}}'
+    assert first_json_object(two) == '{"step":{"action":"search","query":"a"}}'
+    assert first_json_object('  {"a": "}{"}\n') == '{"a": "}{"}'  # braces inside strings
+    assert first_json_object("") == "{}"
+    assert first_json_object("not json") == "not json"
+
+
+def _client(output_text: str) -> OpenAIClient:
+    c = OpenAIClient.__new__(OpenAIClient)
+    c.model, c.calls, c._schemas = "m", [], {}
+
+    async def create(**_):
+        return SimpleNamespace(output_text=output_text, usage=SimpleNamespace(input_tokens=100, output_tokens=7))
+
+    c._client = SimpleNamespace(responses=SimpleNamespace(create=create))
+    return c
+
+
+def _req():
+    from rumor_mill.llm import LLMRequest, Message
+    from rumor_mill.schemas import AgentRole
+    return LLMRequest(AgentRole.SINGLE, "inv", (Message("user", "x"),), AgentStepOutput)
+
+
+def test_back_to_back_steps_parse_as_the_first():
+    c = _client('{"step":{"action":"search","query":"a"}}{"step":{"action":"search","query":"b"}}')
+    resp = asyncio.run(c.complete(_req(), AgentStepOutput))
+    assert resp.parsed.step.query == "a" and resp.usage.input_tokens == 100
+
+
+def test_invalid_reply_carries_its_usage():
+    c = _client('{"step":{"action":"fly"}}')
+    with pytest.raises(InvalidOutput) as info:
+        asyncio.run(c.complete(_req(), AgentStepOutput))
+    assert info.value.usage.input_tokens == 100 and info.value.usage.output_tokens == 7

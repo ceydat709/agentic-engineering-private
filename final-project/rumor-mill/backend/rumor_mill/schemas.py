@@ -111,7 +111,10 @@ class Limits(_Model):
     recheck_searches: int = 2
     wall_clock_seconds: int = 300
     retrieval_cutoff_seconds: int = 240  # no new retrieval after this
-    token_cap: int | None = None  # set from smoke-test measurements
+    # Smoke test (Nov 29, 50 runs): largest run 200,446 tokens (AVeriTeC B0),
+    # B3 median 65k (FEVER) and 128k (AVeriTeC). 1.5x the largest bounds a
+    # runaway run (~$0.07 at gpt-5.6-luna prices) without cutting normal ones.
+    token_cap: int | None = 300_000
     adjudication_reserve_fraction: float = 0.20
 
 
