@@ -183,3 +183,15 @@ async def test_full_investigation_over_web_adapter():
     sources = {e.payload["source"]["url"] for e in store.events(res.investigation_id) if e.event_type == "document_retrieved"}
     assert sources == {"https://example.org/a"}
     assert all(e.eligible for e in store.list_evidence(res.investigation_id))
+
+
+def test_user_agent_is_configurable(monkeypatch):
+    """Wikipedia refuses clients with no contact in the User-Agent (found in
+    the first live run, Nov 29); the team sets one without editing code."""
+    from rumor_mill.retrieval import web
+
+    monkeypatch.delenv("RUMOR_MILL_USER_AGENT", raising=False)
+    assert web.user_agent() == web.DEFAULT_USER_AGENT
+    monkeypatch.setenv("RUMOR_MILL_USER_AGENT", "RumorMill/0.1 (https://team.example)")
+    w = web.WebRetrieval(api_key="x")
+    assert w._client.headers["User-Agent"] == "RumorMill/0.1 (https://team.example)"

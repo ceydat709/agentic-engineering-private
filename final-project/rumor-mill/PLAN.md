@@ -15,7 +15,7 @@ Requirements: [spec](../design/spec-template.md). Design: [design](../design/des
 - **Spend so far:** about $5.70 of the $25 allocation (smoke tests, prompt tuning, benchmark), leaving plenty for demo runs.
 
 **Left before the demo:**
-1. **Tavily key** for live web search in the app demo (free at app.tavily.com); then a `--web` run with `scripts/try_real.py`.
+1. **Wikipedia User-Agent contact:** decide what contact (team page URL or team email) to put in `RUMOR_MILL_USER_AGENT`; Wikipedia refuses fetches without one. Live web search otherwise works (Tavily key in hand, first live run Nov 29).
 2. **Analysis and slides** (Ceyda): starting points are in her file.
 3. **Demo look and feel, graph grouping, fixes from real runs** (Jenna).
 4. **AC-11 setup walkthrough** by Jenna or Ceyda; choose 2-3 demo claims; rehearse Thursday.
@@ -40,7 +40,7 @@ We build everything in the spec, stretch goals included. To fit that into six da
 
 ## Fewer hand-offs
 
-Each part depends on the others in as few places as possible. All the hand-offs below are done, so nobody is waiting on another part; the only external blocker left is the Tavily key.
+Each part depends on the others in as few places as possible. All the hand-offs below are done, so nobody is waiting on another part; no external blockers are left.
 
 - **Part 1 (Nicole)** owns everything inside the backend that the orchestrator calls: contracts, the retrieval interface and its fake, the hard checks, the citation validator, agents, orchestrator, and API.
 - **Part 2 (Jenna)** consumes only the event stream and the REST API.
@@ -108,7 +108,8 @@ final-project/rumor-mill/
 - [x] **Working OpenAI key:** new key from staff (Nov 29), $25 allocation; works with `gpt-5.6-luna`. Keep it out of files: read it into the shell. Still warn staff about the benchmark's usage spike.
 - [x] **Model provider:** `gpt-5.6-luna` for all roles (confirmed by Nicole, Nov 29). Prices: $0.20 / $1.20 per 1M input / output tokens (`RUMOR_MILL_PRICE_INPUT_PER_MTOK=0.20`, `RUMOR_MILL_PRICE_OUTPUT_PER_MTOK=1.20`).
 - [x] **Budget:** the new key has a $25 allocation; about $5.70 spent by Nov 29 evening (benchmark included).
-- [ ] **Tavily:** someone creates a free-tier key. Keys stay in env vars only.
+- [x] **Tavily:** team key with 1,000 free credits (Nov 29). Keys stay in env vars only.
+- [ ] **Web User-Agent contact** for Wikipedia's robot policy (`RUMOR_MILL_USER_AGENT`).
 - [x] **FEVER corpus:** SQLite FTS5 over the full dump (5,396,106 pages). No subset from gold pages.
 - [x] **AVeriTeC knowledge store:** public on the Hugging Face model repo `chenxwh/AVeriTeC`; sampled claims downloaded.
 - [x] **AVeriTeC:** date rules checked (the organisers' knowledge store already applies the pre-claim-date cutoff; no code change) and the official score built (Ceyda, Nov 29).

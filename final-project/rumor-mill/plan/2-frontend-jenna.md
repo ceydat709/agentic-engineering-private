@@ -18,8 +18,8 @@ Shared plan: [PLAN.md](../PLAN.md). Demo: Friday, December 4.
 
 ## Left for you
 
-- [ ] **Look and feel for the demo.** The layout is a plain column layout (agents → sources → evidence → claim → positions). Make it readable on the projector: node sizes, spacing, colors, legend, a clear verdict card.
+- [ ] **Look and feel for the demo.** Checked Nov 29 on a real held-out B3 run (AVeriTeC claim 354, 14 evidence items): it renders with no console errors and the report reads well, but the evidence column gets so tall that zoom-to-fit makes node text unreadable. That is the main thing to fix for the projector. The layout is a plain column layout (agents → sources → evidence → claim → positions). Make it readable on the projector: node sizes, spacing, colors, legend, a clear verdict card.
 - [ ] **Grouping beyond filters:** collapse duplicate sources, group evidence by stance, or anything that keeps a 40-node graph readable.
-- [ ] **Bug fixes from real runs** (the key works now): real agents produce longer quotes and more nodes than the fakes.
+- [ ] **Bug fixes from real runs** (the key works now): real agents produce longer quotes and more nodes than the fakes. To browse real runs without spending anything, point the API at a benchmark database in keyless mode: `RUMOR_MILL_DB=sqlite:///<copy of bench/runs/raw/heldout/averitec/runs.sqlite>` (ask Nicole for the file; work on a copy, since startup marks unfinished runs failed). "Past investigations" lists the newest 50 (`Store.list_investigations`).
 - [ ] **AC-11 walkthrough:** follow [ac11-setup-walkthrough.md](ac11-setup-walkthrough.md) on a clean checkout (you or Ceyda, not Nicole).
 - [ ] Run the demo claims end to end; rehearse Thursday.

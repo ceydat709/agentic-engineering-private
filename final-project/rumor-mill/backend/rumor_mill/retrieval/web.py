@@ -37,7 +37,15 @@ TAVILY_URL = "https://api.tavily.com/search"
 MAX_REDIRECTS = 5
 MAX_BYTES = 3_000_000
 READ_TYPES = ("text/html", "application/xhtml+xml", "text/plain")
-USER_AGENT = "RumorMill/0.1 (course project fact-checker)"
+# Some sites (Wikipedia, per https://w.wiki/4wJS) refuse clients whose
+# User-Agent has no contact URL or email. Set RUMOR_MILL_USER_AGENT to
+# "RumorMill/0.1 (<team contact URL or email>)" to be let in; the default
+# carries no contact so nothing personal is sent unless the team chooses to.
+DEFAULT_USER_AGENT = "RumorMill/0.1 (course project fact-checker)"
+
+
+def user_agent() -> str:
+    return os.environ.get("RUMOR_MILL_USER_AGENT") or DEFAULT_USER_AGENT
 
 Resolver = Callable[[str], Awaitable[list[str]]]
 
@@ -130,7 +138,7 @@ class WebRetrieval:
         self.max_results = max_results
         self._client = client or httpx.AsyncClient(
             timeout=httpx.Timeout(20.0, connect=10.0), follow_redirects=False,
-            headers={"User-Agent": USER_AGENT},
+            headers={"User-Agent": user_agent()},
         )
         self._resolve = resolve
         self._retries = retries
