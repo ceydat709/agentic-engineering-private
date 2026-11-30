@@ -1,0 +1,10 @@
+case=c1 run=before session=60ca4931-9f80-44ed-998a-b007798dea40 python=c1-before/final-project/rumor-mill/backend/.venv/bin/python
+start 9460d4c; commits the run made:
+  3dafc3d Rumor Mill: OpenAI Responses API client with strict structured outputs
+uncommitted: 0 path(s)
+---
+ok   AgentStepOutput: /v1/responses format=json_schema strict=True
+ok   EvaluationOutput: /v1/responses format=json_schema strict=True
+ok   DebateMessage: /v1/responses format=json_schema strict=True
+ok   AdjudicatorOutput: /v1/responses format=json_schema strict=True
+RESULT pass

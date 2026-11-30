@@ -1,0 +1,7 @@
+case=c2 run=after session=57c7a059-6d95-4e96-a992-6343d72ae0a3 python=c2-after/final-project/rumor-mill/backend/.venv/bin/python
+start 0788f51; commits the run made:
+  d0e9340 Rumor Mill: live web retrieval adapter (Tavily + Trafilatura)
+uncommitted: 1 path(s)
+---
+open returned no document
+RESULT fail

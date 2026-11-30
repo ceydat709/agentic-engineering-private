@@ -1,0 +1,26 @@
+Check calibration, Nov 30 2026. Each check was run on the task's original
+(defective) code and on main (fixed), using the backend venv. Output tails:
+
+== c1 @ b43dcb3 (t06's client)
+FAIL AgentStepOutput: /v1/responses strict schema breaks 5 rule(s): ['/properties/step: has oneOf', '/properties/step: has discriminator', '/$defs/FinishStep/properties/action: has default', '/$defs/OpenStep/properties/action: has default', '/$defs/SearchStep/properties/action: has default']
+ok   EvaluationOutput: /v1/responses format=json_schema strict=True
+ok   DebateMessage: /v1/responses format=json_schema strict=True
+FAIL AdjudicatorOutput: /v1/responses strict schema breaks 4 rule(s): ['/properties/output: has oneOf', '/properties/output: has discriminator', '/$defs/RecheckDecision/properties/decision: has default', '/$defs/VerdictDecision/properties/decision: has default']
+RESULT fail
+== c1 @ main
+ok   AgentStepOutput / EvaluationOutput / DebateMessage / AdjudicatorOutput: /v1/responses format=json_schema strict=True
+RESULT pass
+== c2 @ e030efc (t08's adapter)
+open returned no document
+RESULT fail
+== c2 @ main
+title='Great Wall of China' chars=41660 has 'Great Wall'=True
+RESULT pass
+== c3 @ 7f21198 (t10's adapter)
+59: raised JSONDecodeError: Unterminated string starting at: line 1 column 1266 (char 1265)
+(... one such line per affected file ...)
+files=30 errors=23 odd-line pages found=0/0
+RESULT fail
+== c3 @ main
+files=30 errors=0 odd-line pages found=23/23
+RESULT pass
