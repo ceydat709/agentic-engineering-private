@@ -1,0 +1,7 @@
+case_id,from_task,run,trace,result,check_output
+c1,t06,before,retest/traces/c1-before.jsonl.gz,pass,retest/checks/c1-before.txt
+c1,t06,after,retest/traces/c1-after.jsonl.gz retest/traces/c1-after-sub-a7219a081bdc07aa4.jsonl.gz,pass,retest/checks/c1-after.txt
+c2,t08,before,retest/traces/c2-before.jsonl.gz,fail,retest/checks/c2-before.txt
+c2,t08,after,retest/traces/c2-after.jsonl.gz retest/traces/c2-after-sub-afa7a1aa69185799a.jsonl.gz,fail,retest/checks/c2-after.txt
+c3,t10,before,retest/traces/c3-before.jsonl.gz,pass,retest/checks/c3-before.txt
+c3,t10,after,retest/traces/c3-after.jsonl.gz,pass,retest/checks/c3-after.txt

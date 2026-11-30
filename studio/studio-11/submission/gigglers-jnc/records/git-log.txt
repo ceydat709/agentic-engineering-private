@@ -1,0 +1,32 @@
+# git log of the final project, a1b5b27 (plan) to 88aab6c, with PR #11's merge
+# hash | author date | author | subject
+a1b5b27 | 2026-11-28T23:25:02-05:00 | Nicole Pi | add plan
+d0c87b4 | 2026-11-28T20:29:52-08:00 | Nicole Pi | Merge pull request #11 from ceydat709/fp-plan
+9552db9 | 2026-11-28T23:30:32-05:00 | Nicole Pi | Plan: commit straight to main, no PRs
+fdeab6c | 2026-11-28T23:34:52-05:00 | Nicole Pi | Plan: split into three per-person parts
+08d8663 | 2026-11-28T23:36:45-05:00 | Nicole Pi | update plan
+3c4e229 | 2026-11-28T23:41:32-05:00 | Nicole Pi | Rumor Mill: shared contracts, store, fakes, fixture; restore full scope
+9460d4c | 2026-11-28T23:48:23-05:00 | Nicole Pi | Rumor Mill: orchestrator, checks, agents on fakes (AC-1..4 tests)
+b43dcb3 | 2026-11-28T23:53:07-05:00 | Nicole Pi | Rumor Mill: API with SSE, graph, report, claim extraction; AC-5/AC-7 tests
+0788f51 | 2026-11-29T00:10:30-05:00 | Nicole Pi | Rumor Mill: OpenAI strict-schema client and real-run script
+e030efc | 2026-11-29T00:18:48-05:00 | Nicole Pi | Rumor Mill: live web retrieval adapter (Tavily + Trafilatura)
+fe395f2 | 2026-11-29T00:23:52-05:00 | Nicole Pi | Rumor Mill: benchmark harness and scorer
+7f21198 | 2026-11-29T00:51:35-05:00 | Nicole Pi | Rumor Mill: FEVER and AVeriTeC adapters, frozen samples, claim-date recency
+c2cc732 | 2026-11-29T00:57:55-05:00 | Nicole Pi | Rumor Mill: frontend (live graph, timeline, inspector, report, replay)
+f747669 | 2026-11-29T01:02:27-05:00 | Nicole Pi | Rumor Mill: AC-6 browser test, resumable SSE client, fast FEVER search
+c57679d | 2026-11-29T01:03:25-05:00 | Nicole Pi | Rumor Mill: plan status, per-person remaining work, AC-11 walkthrough
+b98e7f4 | 2026-11-29T01:59:54-05:00 | Nicole Pi | Rumor Mill: bring plan and README up to date with completed work
+daebc35 | 2026-11-29T02:09:51-05:00 | Nicole Pi | Rumor Mill: fetch AVeriTeC knowledge store for sampled claims; fix JSONL reading
+0b999dc | 2026-11-29T10:17:47-05:00 | jennaacai | Polish Rumor Mill investigation workspace
+b09cb27 | 2026-11-29T13:51:48-05:00 | ceydat709 | Part 3: official AVeriTeC score, FEVER scorer check, date rule findings
+8bb3cd1 | 2026-11-29T19:03:08-05:00 | Nicole Pi | Rumor Mill: locate quotes like the hard check; credit every spanned FEVER sentence
+ba9211e | 2026-11-29T19:05:56-05:00 | Nicole Pi | Rumor Mill: new OpenAI key works; first real B3 run recorded
+ea16074 | 2026-11-29T19:25:03-05:00 | Nicole Pi | Rumor Mill: smoke test on dev claims; fix multi-step replies and uncounted invalid calls; token cap
+a7d1a8d | 2026-11-29T19:59:00-05:00 | Nicole Pi | Rumor Mill: prompts v2 from the dev smoke test
+aa1ad89 | 2026-11-29T20:26:42-05:00 | Nicole Pi | Rumor Mill: held-out benchmark and reliability repeats (prompts v2)
+b606d71 | 2026-11-29T20:26:51-05:00 | Nicole Pi | Rumor Mill: mark benchmark checkpoint done
+da30f1b | 2026-11-29T21:24:36-05:00 | Nicole Pi | Rumor Mill: bring plan, part files and README up to date after the benchmark
+a92f934 | 2026-11-29T21:26:23-05:00 | Nicole Pi | Rumor Mill: commit backend uv.lock for reproducible installs
+5ab59b6 | 2026-11-29T21:33:42-05:00 | Nicole Pi | Rumor Mill: first live web run; configurable User-Agent for Wikipedia's robot policy
+82557fc | 2026-11-29T21:34:56-05:00 | Nicole Pi | Rumor Mill: web User-Agent carries the team repo URL (Wikipedia robot policy)
+88aab6c | 2026-11-30T09:14:34-05:00 | Nicole Pi | Rumor Mill: demo date settled (Dec 4, presentation to Google)

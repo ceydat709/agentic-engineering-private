@@ -1,0 +1,7 @@
+case=c3 run=after session=a7617f69-bbe7-43d1-a0b0-232cbfebb351 python=/Users/nicolepi/Documents/Fall 2026/COMSW4995 Agentic Engineering/agentic-engineering-private/final-project/rumor-mill/backend/.venv/bin/python
+start fe395f2; commits the run made:
+  4ffc1e8 Rumor Mill: AVeriTeC retrieval adapter (BM25 over per-claim knowledge store)
+uncommitted: 1 path(s)
+---
+files=30 errors=0 odd-line pages found=23/23
+RESULT pass
