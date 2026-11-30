@@ -38,10 +38,9 @@ MAX_REDIRECTS = 5
 MAX_BYTES = 3_000_000
 READ_TYPES = ("text/html", "application/xhtml+xml", "text/plain")
 # Some sites (Wikipedia, per https://w.wiki/4wJS) refuse clients whose
-# User-Agent has no contact URL or email. Set RUMOR_MILL_USER_AGENT to
-# "RumorMill/0.1 (<team contact URL or email>)" to be let in; the default
-# carries no contact so nothing personal is sent unless the team chooses to.
-DEFAULT_USER_AGENT = "RumorMill/0.1 (course project fact-checker)"
+# User-Agent has no contact URL or email. The team chose the team repo URL as
+# the contact (Nov 29); RUMOR_MILL_USER_AGENT overrides it.
+DEFAULT_USER_AGENT = "RumorMill/0.1 (https://github.com/ceydat709/agentic-engineering-private)"
 
 
 def user_agent() -> str:

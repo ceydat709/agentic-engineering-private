@@ -2,7 +2,7 @@
 
 Shared plan: [PLAN.md](../PLAN.md). Demo: Friday, December 4.
 
-Part 1 owns everything inside the backend that the orchestrator calls, so nothing here waits on anyone. **Status (Nov 29, evening):** all done and tested against the real model, including live web search; left: the User-Agent contact, the teammate message, demo claims and rehearsal.
+Part 1 owns everything inside the backend that the orchestrator calls, so nothing here waits on anyone. **Status (Nov 29, evening):** all done and tested against the real model, including live web search; left: the teammate message, demo claims and rehearsal.
 
 ## Folders
 
@@ -53,7 +53,7 @@ README.md
 - [x] First real investigation with `scripts/try_real.py` on the fake corpus (Nov 29): B3 completed in 59 s with a validated Refuted verdict, 35 model calls, 55,050 input and 4,892 output tokens. Seen: Research cited the same quote 4 times (flagged as duplicates, but noisy in the graph), and 18 searches over a 5-document corpus. Prompt tuning should cut both.
 - [x] **Live web run** (Nov 29, Tavily key from the team, 1,000 free credits; one basic search = 1 credit, page fetches are free, so 45+ runs even at the search limits): B3 on the Great Wall claim completed in 59 s, Refuted, 7 real pages (NASA, JAXA, Scientific American), 5 citations, 1 quote excluded by the hard check, about $0.02.
 - [x] **URL claim extraction on real pages** (Nov 29): a Scientific American article gave a checkable claim with an exact quote; a BBC link that now redirects to a headline list correctly returned no claim.
-- [x] **Wikipedia refused our fetches** (403, robot policy: it wants a contact URL or email in the User-Agent). The User-Agent is now configurable (`RUMOR_MILL_USER_AGENT`, in the README). **Team decision:** what contact to put in it (a team page URL or a team email). Until it's set, Wikipedia pages show as unavailable in live runs.
+- [x] **Wikipedia refused our fetches** (403, robot policy: it wants a contact URL or email in the User-Agent). The User-Agent is now configurable (`RUMOR_MILL_USER_AGENT`, in the README). The default now carries the team repo URL (Nicole's choice, Nov 29); Wikipedia accepts it.
 - [x] **Prompts v2** (Nov 29, tuned on dev claims only; `PROMPT_VERSION = "v2"`): label definitions (reasonable inference counts as support; cherry-picking is conflicting_evidence; insufficient only when the evidence doesn't bear on the main point), keyword-style queries with no `site:` or quotes, no repeated queries, open 2-4 results before searching again, one step per reply, no duplicate quotes. Same 50 dev runs as v1 (`bench/results/smoke-dev-v2/`, $1.09): AVeriTeC 11/25 correct (v1: 4/25), FEVER 14/25 (v1: 14/25), about 35% more tokens. Stopped here: 20 dev claims are too few to tune further. Left alone on purpose: FEVER NEI claims answered from world knowledge, and 3 harmful debate revisions on AVeriTeC B3 (a finding for the analysis, not a prompt bug).
 - [x] Prices: $0.20 / $1.20 per 1M input / output tokens (OpenAI pricing page, Nov 29); pass as `RUMOR_MILL_PRICE_INPUT_PER_MTOK=0.20 RUMOR_MILL_PRICE_OUTPUT_PER_MTOK=1.20`. Smoke test done (see Ceyda's file and `bench/results/smoke-dev/`).
 - [x] `Limits.token_cap` = 300,000 (1.5x the largest smoke run). Fixed from real runs: back-to-back step objects, and invalid replies not counted toward spend.
