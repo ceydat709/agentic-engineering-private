@@ -99,7 +99,7 @@ final-project/rumor-mill/
 ## Open decisions
 
 - [ ] **Demo date:** confirm December 4 with staff (the README says December 11).
-- [ ] **Working OpenAI key:** the team key returns 401; ask staff (message drafted). Also warn them about the benchmark's usage spike.
+- [x] **Working OpenAI key:** new key from staff (Nov 29), $25 allocation; works with `gpt-5.6-luna`. Keep it out of files: read it into the shell. Still warn staff about the benchmark's usage spike.
 - [x] **Model provider:** `gpt-5.6-luna` for all roles (confirmed by Nicole, Nov 29). Its per-token prices still need to go in the `RUMOR_MILL_PRICE_*` env vars before capped runs.
 - [ ] **Budget:** set aside for now (Nicole, Nov 29). Studio records show at least ~$2.80 spent (~$8.60 if Studio 02 used the key; Studio 10 unrecorded), so plan around ~$15 until staff say otherwise.
 - [ ] **Tavily:** someone creates a free-tier key. Keys stay in env vars only.
