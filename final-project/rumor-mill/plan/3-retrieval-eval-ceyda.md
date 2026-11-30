@@ -2,7 +2,7 @@
 
 Shared plan: [PLAN.md](../PLAN.md). Demo: Friday, December 4.
 
-**Status (Sun 11/29):** the retrieval adapters, harness, scorer, and samples are built and on `main` (Nicole, over the weekend). What's left is the part that needs a person: getting AVeriTeC access, checking the scorers against the official ones, running the benchmark, and the analysis.
+**Status (Sun 11/29):** the retrieval adapters, harness, scorer, and samples are built and on `main` (Nicole, over the weekend). **Status (Nov 29, evening):** the scorer checks, the AVeriTeC score, the smoke test and the held-out benchmark are done. What's left is the **analysis for the demo** (below).
 
 ## Done
 

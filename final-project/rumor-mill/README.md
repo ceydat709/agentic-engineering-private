@@ -59,7 +59,7 @@ Then try the claim "The Great Wall of China is visible from space with the naked
 | `RUMOR_MILL_FEVER_DB` | FEVER index path | `data/fever/fever.sqlite` |
 | `RUMOR_MILL_AVERITEC_STORE` | AVeriTeC knowledge store folder (one `<claim_id>.json` per claim) | `data/averitec/knowledge_store/dev` |
 
-The OpenAI client has not run against the real API yet: the team key currently returns 401 (see PLAN.md). Keep keys out of files where you can: the course asks that the class key be read into the shell without echoing it, for example
+Prices for `gpt-5.6-luna`: `RUMOR_MILL_PRICE_INPUT_PER_MTOK=0.20` and `RUMOR_MILL_PRICE_OUTPUT_PER_MTOK=1.20`. Keep keys out of files where you can: the course asks that the class key be read into the shell without echoing it, for example
 
 ```bash
 read -rs "OPENAI_API_KEY?OpenAI key: " && export OPENAI_API_KEY

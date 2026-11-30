@@ -2,7 +2,7 @@
 
 Shared plan: [PLAN.md](../PLAN.md). Demo: Friday, December 4.
 
-Part 1 owns everything inside the backend that the orchestrator calls, so nothing here waits on anyone. Everything that doesn't need an API key is done; the rest is blocked on a working OpenAI key.
+Part 1 owns everything inside the backend that the orchestrator calls, so nothing here waits on anyone. **Status (Nov 29, evening):** all done and tested against the real model; left: a `--web` run (needs a Tavily key), the teammate message, demo claims and rehearsal.
 
 ## Folders
 
@@ -45,7 +45,7 @@ README.md
 - [x] Benchmark harness and scorer (AC-8, AC-9, AC-10 tests): Part 3
 - [x] Frontend, including replay, URL claims, and the AC-6 browser test: Part 2
 
-## Real model (blocked)
+## Real model
 
 - [x] OpenAI client (`llm/openai_client.py`) sends strict-mode schemas; offline tests check every response model converts.
 - [x] Model confirmed: `gpt-5.6-luna` for all roles (Nov 29).
