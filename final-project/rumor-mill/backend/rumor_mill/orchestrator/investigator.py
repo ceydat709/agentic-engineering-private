@@ -12,6 +12,7 @@ import json
 from dataclasses import dataclass, field
 
 from ..agents.prompts import SYSTEM
+from ..checks.hard import find_span
 from ..events import DocumentRetrieved, EventType, EvidenceAdded, SearchHit, SearchIssued
 from ..llm import Message
 from ..retrieval import RetrievalError, SearchResult
@@ -95,18 +96,30 @@ async def _open(ctx: RunContext, agent: AgentRole, stage: Stage, result_id: str,
 
 def locate(content: str, quote: str, source_row) -> PassageLocation:
     """Where the quote sits, computed by code (agents' own location claims are
-    ignored). Benchmark documents are one sentence per line (the adapter
-    contract in retrieval/base.py), so the line number is the sentence ID that
-    the FEVER evidence score needs."""
+    ignored). Matched like the hard check (whitespace and typographic quotes
+    normalized), so every quote that passes the check gets a location.
+    Benchmark documents are one sentence per line (the adapter contract in
+    retrieval/base.py), so the line number is the sentence ID that the FEVER
+    evidence score needs; sentence_id is the first sentence the quote covers,
+    and spanned_sentences gives all of them."""
     source = source_row[0] if source_row else None
     page_id = source.benchmark_doc_id if source else None
-    start = content.find(quote)
-    if start < 0:
-        # Not found verbatim (whitespace differences, or a fabricated quote the
-        # hard checks will exclude): offsets unknown.
+    span = find_span(content, quote)
+    if span is None:
+        # A fabricated quote; the hard checks will exclude it.
         return PassageLocation(page_id=page_id)
+    start, end = span
     sentence_id = content.count("\n", 0, start) if page_id else None
-    return PassageLocation(page_id=page_id, sentence_id=sentence_id, char_start=start, char_end=start + len(quote))
+    return PassageLocation(page_id=page_id, sentence_id=sentence_id, char_start=start, char_end=end)
+
+
+def spanned_sentences(content: str, loc: PassageLocation) -> list[int]:
+    """Every sentence (line) a located quote covers, for benchmark documents.
+    A quote may run across a line break, and FEVER gold groups can need both."""
+    if loc.sentence_id is None or loc.char_start is None or loc.char_end is None:
+        return [] if loc.sentence_id is None else [loc.sentence_id]
+    last = content.count("\n", 0, max(loc.char_end - 1, loc.char_start))
+    return list(range(loc.sentence_id, last + 1))
 
 
 def record_candidates(

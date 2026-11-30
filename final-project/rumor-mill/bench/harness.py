@@ -40,6 +40,7 @@ from rumor_mill.agents.prompts import PROMPT_VERSION  # noqa: E402
 from rumor_mill.events import EventType  # noqa: E402
 from rumor_mill.llm import CostMeter, LLMClient, Prices  # noqa: E402
 from rumor_mill.orchestrator import run_investigation  # noqa: E402
+from rumor_mill.orchestrator.investigator import spanned_sentences  # noqa: E402
 from rumor_mill.retrieval import RetrievalAdapter  # noqa: E402
 from rumor_mill.schemas import ConfigId, InvestigationStatus, RunConfig  # noqa: E402
 from rumor_mill.store import Store, make_engine  # noqa: E402
@@ -138,6 +139,9 @@ def _run_record(store: Store, inv_id: str, job: Job, run_config: RunConfig, retr
                 "evidence_id": ev_id,
                 "page_id": ev.location.page_id or (src and src[0].benchmark_doc_id),
                 "sentence_id": ev.location.sentence_id,
+                # All sentences the quote covers (a quote can cross a line break).
+                "sentence_ids": spanned_sentences(src[1], ev.location) if src else
+                ([] if ev.location.sentence_id is None else [ev.location.sentence_id]),
                 "stance": ev.stance,
                 "quote": ev.quote,
                 "query": query_for_source.get((str(ev.retrieved_by), ev.source_id),
