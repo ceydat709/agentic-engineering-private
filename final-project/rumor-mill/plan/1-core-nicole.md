@@ -49,8 +49,9 @@ README.md
 
 - [x] OpenAI client (`llm/openai_client.py`) sends strict-mode schemas; offline tests check every response model converts.
 - [x] Model confirmed: `gpt-5.6-luna` for all roles (Nov 29).
-- [ ] **Working key.** The team key returns `401 Incorrect API key` (checked twice with a free model-list call, Nov 29). Ask staff; delete the dead key's `backend/.env` (gitignored).
-- [ ] First real investigation with `scripts/try_real.py` (fake corpus first, then `--web` once there's a Tavily key).
+- [x] **Working key.** New key from staff (Nov 29); the old one was dead. Still delete the dead key's `backend/.env` (gitignored).
+- [x] First real investigation with `scripts/try_real.py` on the fake corpus (Nov 29): B3 completed in 59 s with a validated Refuted verdict, 35 model calls, 55,050 input and 4,892 output tokens. Seen: Research cited the same quote 4 times (flagged as duplicates, but noisy in the graph), and 18 searches over a 5-document corpus. Prompt tuning should cut both.
+- [ ] `--web` run once there's a Tavily key.
 - [ ] Prompts are v1 in `agents/prompts.py`; tune on smoke-test output and bump `PROMPT_VERSION`.
 - [ ] Set the `RUMOR_MILL_PRICE_*` env vars, then the smoke test with Ceyda (`bench.harness` on the dev samples, capped).
 - [ ] Set `Limits.token_cap` from smoke-test cost; fix issues from real runs.
