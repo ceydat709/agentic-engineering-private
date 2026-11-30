@@ -27,6 +27,28 @@ def find_quote(document_text: str, quote: str) -> bool:
     return bool(q) and q in normalize(document_text)
 
 
+def find_span(document_text: str, quote: str) -> tuple[int, int] | None:
+    """Character offsets in the ORIGINAL text of the first match of `quote`,
+    matched the same way as find_quote (after normalize). None if not found."""
+    q = normalize(quote)
+    if not q:
+        return None
+    chars: list[str] = []
+    origin: list[int] = []  # origin[k] = index in document_text of normalized char k
+    for i, ch in enumerate(document_text.translate(_TRANSLATE)):  # translate is 1:1, so indexes line up
+        if _WS.fullmatch(ch):
+            if chars and chars[-1] != " ":
+                chars.append(" ")
+                origin.append(i)
+        else:
+            chars.append(ch)
+            origin.append(i)
+    pos = "".join(chars).find(q)
+    if pos < 0:
+        return None
+    return origin[pos], origin[pos + len(q) - 1] + 1
+
+
 def content_hash(text: str) -> str:
     return hashlib.sha256(normalize(text).encode()).hexdigest()
 

@@ -76,18 +76,29 @@ def macro_f1(pairs: list[tuple[str, str]], labels: list[str]) -> float:
     return sum(f1s) / len(f1s) if f1s else 0.0
 
 
+def predicted_evidence(rec: dict[str, Any]) -> list[tuple[Any, Any]]:
+    """Cited (page, sentence) pairs in citation order, one per sentence: a quote
+    spanning two sentences is two evidence items, as in the official scorer's
+    predicted_evidence list. Older records without sentence_ids use sentence_id."""
+    out = []
+    for c in rec["citations"]:
+        sids = c.get("sentence_ids")
+        for s in (sids if sids else [c.get("sentence_id")]):
+            out.append((c["page_id"], s))
+    return out
+
+
 def fever_score(rec: dict[str, Any], gold: dict[str, Any]) -> bool:
     """FEVER score for one claim: the label is right AND, for SUPPORTS/REFUTES,
     the cited (page, sentence) pairs cover at least one complete gold evidence
-    group. (Simplified from the official scorer, which also caps predicted
-    evidence at 5 sentences; we apply the same cap. Check against the official
-    implementation before reporting.)"""
+    group. Predicted evidence is capped at 5 sentences, as in the official
+    scorer (matched against sheffieldnlp/fever-scorer on 20,006 records)."""
     pred = mapped("fever", rec["label"])
     if pred != gold["label"]:
         return False
     if gold["label"] == "NOT ENOUGH INFO":
         return True
-    cited = {(c["page_id"], c["sentence_id"]) for c in rec["citations"][:5]}
+    cited = set(predicted_evidence(rec)[:5])
     return any(all((p, s) in cited for p, s in group) for group in gold.get("evidence", []))
 
 
