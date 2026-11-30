@@ -36,7 +36,7 @@ Each task is a line range in one log, listed in `task_spans.csv` (`start_line`, 
      - the current turn was opened by a **fix prompt**: a prompt that reports or asks about a defect in the agent's earlier output (`fix_turns` in `task_spans.csv`); or
      - the line falls in a **fix range**: lines where the agent finds and repairs a defect from an earlier task's commit, from the first line that shows the defect to the line where its fix passes the tests (`fix_ranges` in `task_spans.csv`).
    - **ai_min:** every other gap that ends on an agent record. This is the agent working, including waiting on its own tools and background jobs.
-4. **After the task:** if the record right after the span's last line is a human prompt, the gap up to it is added to `review_min` (capped at 15). That is the person reading the final answer. A task that ends mid-turn, with the agent going straight on to the next task, gets none.
+4. **After the task:** if the next `user` or `assistant` record with a timestamp after the span's last line (skipping compaction summaries, as in step 1) is a human prompt, the gap up to it is added to `review_min` (capped at 15). That is the person reading the final answer. A task that ends mid-turn, with the agent going straight on to the next task, gets none.
 5. **What fix does not include:** the agent fixing its own fresh mistake before it commits (a failing test it then repairs) is part of building the task, so it stays in `ai_min`. Fix time is time spent correcting something already committed, or something the human pointed out.
 6. **tokens:** summed over the task's assistant messages, each counted once by `message.id`: `input_tokens + output_tokens + cache_creation_input_tokens + cache_read_input_tokens`. Cache reads are most of it. t18 also counts its subagent log.
 7. **started_at / ended_at:** the first and the latest timestamp in the span.
@@ -64,5 +64,7 @@ A task is a verified success (`verified_success = yes`) when all three hold:
 3. No later record shows its change was wrong. That means no later commit fixes a defect introduced by its commit (`records/commits.txt` and the trace lines where the defect shows), and the human did not correct its output in a fix prompt.
 
 A task that fails any one is `no`. It is then a failed or fixed task in `failures.md`. `claims.csv` cites the line or commit behind each `no`.
+
+Fix time is booked to the task in which the repair happens, which is not always the task that caused the defect. A task with `fix_min > 0` whose own result passed is listed in the second part of `failures.md`, with the failed task it repairs.
 
 `claimed_success` is `yes` when the claim message says the task is done or its checks pass, and `no` otherwise. That includes a message that only says what the agent will do next.
