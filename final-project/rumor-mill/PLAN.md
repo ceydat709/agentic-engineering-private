@@ -6,16 +6,20 @@ Requirements: [spec](../design/spec-template.md). Design: [design](../design/des
 
 > The course README still lists demos on December 11. Confirm the date with staff.
 
-## Status (Sun 11/29, early morning)
+## Status (Sun 11/29, evening)
 
-Everything that doesn't need an API key is built, tested, and on `main`: backend, API, frontend, web/FEVER/AVeriTeC retrieval, harness, scorer, frozen samples. 96 backend tests, 3 frontend unit tests, and the AC-6 browser test pass, all on fakes. Nothing has run against a real model yet.
+**Built, real-model tested, and benchmarked.** Everything is on `main`: backend, API, frontend, web/FEVER/AVeriTeC retrieval, harness, scorer. 115 backend tests, 3 frontend unit tests, and the AC-6 browser test pass.
 
-Most of it was built by Nicole over the weekend, beyond Part 1, to keep things moving; each part's file says what's done and what's left for its owner.
+- **Real model:** new team key works with `gpt-5.6-luna` ($0.20 / $1.20 per 1M input / output tokens). Prompts are v2, tuned on the dev claims only.
+- **Benchmark done** (planned for Wed 12/2): 160 held-out runs + 30 reliability repeats, $3.71. Results in `bench/results/heldout/` and `bench/results/repeats/`; `bench.scorer --check` passes. Accuracy B0 → B3: FEVER 0.65 → 0.85, AVeriTeC 0.40 → 0.60. **No config difference is significant at n = 20** (paired exact p = 0.22 for B0 → B3).
+- **Spend so far:** about $5.70 of the $25 allocation (smoke tests, prompt tuning, benchmark), leaving plenty for demo runs.
 
-**Blocked, in order of urgency:**
-1. **OpenAI key:** the team key returns `401 Incorrect API key` (likely revoked or rotated after Studio 10). Ask staff for a working one. Every real run waits on this.
-2. **Tavily key** for live web search in the app demo: free at app.tavily.com.
-3. ~~AVeriTeC knowledge store~~: resolved Nov 29. It's public (no access request); the 30 sampled claims' files are downloaded (`bench.fetch_averitec_store`).
+**Left before the demo:**
+1. **Tavily key** for live web search in the app demo (free at app.tavily.com); then a `--web` run with `scripts/try_real.py`.
+2. **Analysis and slides** (Ceyda): starting points are in her file.
+3. **Demo look and feel, graph grouping, fixes from real runs** (Jenna).
+4. **AC-11 setup walkthrough** by Jenna or Ceyda; choose 2-3 demo claims; rehearse Thursday.
+5. **Confirm the demo date** with staff.
 
 Per-person remaining work is in each part's file. The setup walkthrough checklist (AC-11) is [plan/ac11-setup-walkthrough.md](plan/ac11-setup-walkthrough.md).
 
@@ -29,14 +33,14 @@ We build everything in the spec, stretch goals included. To fit that into six da
 | AC-7 injection fixture suite | **Done**: `test_ac07_injection.py` |
 | AC-6 Playwright live-vs-replay test | **Done**: `frontend/e2e/`, real mid-run disconnect |
 | Graph filtering and grouping | Filters **done**; grouping **left** (Jenna) |
-| AVeriTeC adapter and benchmark | Adapter **done** and checked on the real knowledge store; **runs pending** (Ceyda) |
-| Official AVeriTeC score (stretch) | **Not started** (Ceyda) |
+| AVeriTeC adapter and benchmark | **Done**: adapter checked on the real knowledge store; benchmark run Nov 29 |
+| Official AVeriTeC score (stretch) | **Done** (Ceyda): 2024 metric, Q+A Hungarian METEOR, in `bench/scorer.py` |
 | FR-24 replay scrubbing (stretch) | **Done**: scrubber + playback |
 | FR-2 URL claim extraction (stretch) | **Done**: endpoint + confirm step; untested against a real page and model |
 
 ## Fewer hand-offs
 
-Each part depends on the others in as few places as possible. All the hand-offs below are done, so nobody is waiting on another part; the remaining blockers are external (keys and dataset access, above).
+Each part depends on the others in as few places as possible. All the hand-offs below are done, so nobody is waiting on another part; the only external blocker left is the Tavily key.
 
 - **Part 1 (Nicole)** owns everything inside the backend that the orchestrator calls: contracts, the retrieval interface and its fake, the hard checks, the citation validator, agents, orchestrator, and API.
 - **Part 2 (Jenna)** consumes only the event stream and the REST API.
@@ -60,8 +64,8 @@ The parts:
 |---|---|---|
 | **Sat 11/28** | Contracts and retrieval interface on `main`; frontend scaffold rendering the fixture; FEVER and AVeriTeC downloads started | **Done** |
 | **Sun 11/29** | **Full backend on fakes:** orchestrator, API, SSE; AC-2, 3, 4, 5, 7 tests passing; FEVER index building | **Done** (FEVER index built) |
-| **Mon 11/30** | Frontend on the live API; real web adapter; **smoke test** | Frontend + web adapter **done**; smoke test **blocked on the OpenAI key** |
-| **Tue 12/1** | Token cap and held-out size set; held-out samples frozen; held-out benchmark started | Samples **frozen** (10 dev + 20 held-out per dataset); the rest waits on the smoke test |
+| **Mon 11/30** | Frontend on the live API; real web adapter; **smoke test** | **Done** (smoke test Nov 29) |
+| **Tue 12/1** | Token cap and held-out size set; held-out samples frozen; held-out benchmark started | **Done** Nov 29: token cap 300k, 20 held-out claims per dataset, benchmark run |
 | **Wed 12/2** | Benchmark finished (both datasets), reliability repeats, results table committed | Done early, Nov 29 |
 | **Thu 12/3** | Analysis, demo claims chosen, README setup walkthrough by a teammate (AC-11), full rehearsal | |
 | **Fri 12/4** | **Demo** | |
@@ -96,16 +100,18 @@ final-project/rumor-mill/
 
 40 held-out claims (20 FEVER, 20 AVeriTeC) × 4 configs = 160 runs, plus 30 reliability repeats (5 claims × 3 × B0 and B3). At 2–3 minutes each that's 6–10 hours in sequence, so the harness runs claims concurrently and saves each finished run immediately. It starts Tuesday so a rerun still fits before Wednesday night.
 
+**Actual (Nov 29):** run with concurrency 4 per dataset, the 190 runs took under an hour and cost $3.71.
+
 ## Open decisions
 
 - [ ] **Demo date:** confirm December 4 with staff (the README says December 11).
 - [x] **Working OpenAI key:** new key from staff (Nov 29), $25 allocation; works with `gpt-5.6-luna`. Keep it out of files: read it into the shell. Still warn staff about the benchmark's usage spike.
-- [x] **Model provider:** `gpt-5.6-luna` for all roles (confirmed by Nicole, Nov 29). Its per-token prices still need to go in the `RUMOR_MILL_PRICE_*` env vars before capped runs.
-- [ ] **Budget:** set aside for now (Nicole, Nov 29). Studio records show at least ~$2.80 spent (~$8.60 if Studio 02 used the key; Studio 10 unrecorded), so plan around ~$15 until staff say otherwise.
+- [x] **Model provider:** `gpt-5.6-luna` for all roles (confirmed by Nicole, Nov 29). Prices: $0.20 / $1.20 per 1M input / output tokens (`RUMOR_MILL_PRICE_INPUT_PER_MTOK=0.20`, `RUMOR_MILL_PRICE_OUTPUT_PER_MTOK=1.20`).
+- [x] **Budget:** the new key has a $25 allocation; about $5.70 spent by Nov 29 evening (benchmark included).
 - [ ] **Tavily:** someone creates a free-tier key. Keys stay in env vars only.
 - [x] **FEVER corpus:** SQLite FTS5 over the full dump (5,396,106 pages). No subset from gold pages.
 - [x] **AVeriTeC knowledge store:** public on the Hugging Face model repo `chenxwh/AVeriTeC`; sampled claims downloaded.
-- [ ] **AVeriTeC:** its date rules, and the official scorer's input format.
+- [x] **AVeriTeC:** date rules checked (the organisers' knowledge store already applies the pre-claim-date cutoff; no code change) and the official score built (Ceyda, Nov 29).
 
 ## Working agreements
 

@@ -2,7 +2,7 @@
 
 Shared plan: [PLAN.md](../PLAN.md). Demo: Friday, December 4.
 
-**Status (Sun 11/29):** the frontend scaffold is built and on `main` (Nicole, to keep things moving over the weekend). How to run it is in the [README](../README.md). What's left is making it demo-ready, which needs a designer's eye and real runs.
+**Status (Sun 11/29):** the frontend scaffold is built and on `main` (Nicole, to keep things moving over the weekend). How to run it is in the [README](../README.md). What's left is making it demo-ready, which needs a designer's eye and real runs. **Real runs now exist** (Nov 29): open them in the app to see real graph sizes (held-out B3 runs: 3-16 evidence items, median 7.5; 2-13 documents opened, median 6.5).
 
 ## Done
 
@@ -20,6 +20,6 @@ Shared plan: [PLAN.md](../PLAN.md). Demo: Friday, December 4.
 
 - [ ] **Look and feel for the demo.** The layout is a plain column layout (agents → sources → evidence → claim → positions). Make it readable on the projector: node sizes, spacing, colors, legend, a clear verdict card.
 - [ ] **Grouping beyond filters:** collapse duplicate sources, group evidence by stance, or anything that keeps a 40-node graph readable.
-- [ ] **Bug fixes from real runs** once the OpenAI key works (real agents produce longer quotes and more nodes than the fakes).
+- [ ] **Bug fixes from real runs** (the key works now): real agents produce longer quotes and more nodes than the fakes.
 - [ ] **AC-11 walkthrough:** follow [ac11-setup-walkthrough.md](ac11-setup-walkthrough.md) on a clean checkout (you or Ceyda, not Nicole).
 - [ ] Run the demo claims end to end; rehearse Thursday.
