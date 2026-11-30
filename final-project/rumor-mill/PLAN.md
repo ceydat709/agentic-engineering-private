@@ -15,11 +15,10 @@ Requirements: [spec](../design/spec-template.md). Design: [design](../design/des
 - **Spend so far:** about $5.70 of the $25 allocation (smoke tests, prompt tuning, benchmark), leaving plenty for demo runs.
 
 **Left before the demo:**
-1. **Wikipedia User-Agent contact:** decide what contact (team page URL or team email) to put in `RUMOR_MILL_USER_AGENT`; Wikipedia refuses fetches without one. Live web search otherwise works (Tavily key in hand, first live run Nov 29).
-2. **Analysis and slides** (Ceyda): starting points are in her file.
-3. **Demo look and feel, graph grouping, fixes from real runs** (Jenna).
-4. **AC-11 setup walkthrough** by Jenna or Ceyda; choose 2-3 demo claims; rehearse Thursday.
-5. **Confirm the demo date** with staff.
+1. **Analysis and slides** (Ceyda): starting points are in her file.
+2. **Demo look and feel, graph grouping, fixes from real runs** (Jenna).
+3. **AC-11 setup walkthrough** by Jenna or Ceyda; choose 2-3 demo claims; rehearse Thursday.
+4. **Confirm the demo date** with staff.
 
 Per-person remaining work is in each part's file. The setup walkthrough checklist (AC-11) is [plan/ac11-setup-walkthrough.md](plan/ac11-setup-walkthrough.md).
 
@@ -109,7 +108,7 @@ final-project/rumor-mill/
 - [x] **Model provider:** `gpt-5.6-luna` for all roles (confirmed by Nicole, Nov 29). Prices: $0.20 / $1.20 per 1M input / output tokens (`RUMOR_MILL_PRICE_INPUT_PER_MTOK=0.20`, `RUMOR_MILL_PRICE_OUTPUT_PER_MTOK=1.20`).
 - [x] **Budget:** the new key has a $25 allocation; about $5.70 spent by Nov 29 evening (benchmark included).
 - [x] **Tavily:** team key with 1,000 free credits (Nov 29). Keys stay in env vars only.
-- [ ] **Web User-Agent contact** for Wikipedia's robot policy (`RUMOR_MILL_USER_AGENT`).
+- [x] **Web User-Agent contact** for Wikipedia's robot policy: the team repo URL (default; `RUMOR_MILL_USER_AGENT` overrides).
 - [x] **FEVER corpus:** SQLite FTS5 over the full dump (5,396,106 pages). No subset from gold pages.
 - [x] **AVeriTeC knowledge store:** public on the Hugging Face model repo `chenxwh/AVeriTeC`; sampled claims downloaded.
 - [x] **AVeriTeC:** date rules checked (the organisers' knowledge store already applies the pre-claim-date cutoff; no code change) and the official score built (Ceyda, Nov 29).

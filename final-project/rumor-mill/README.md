@@ -54,7 +54,7 @@ Then try the claim "The Great Wall of China is visible from space with the naked
 | `RUMOR_MILL_FAKE_DELAY` | seconds per fake model call | `0.4` |
 | `OPENAI_API_KEY` | only with `RUMOR_MILL_LLM=openai` | unset |
 | `TAVILY_API_KEY` | only with `RUMOR_MILL_RETRIEVAL=web` | unset |
-| `RUMOR_MILL_USER_AGENT` | User-Agent for fetching web pages. Wikipedia refuses clients without a contact URL or email in it ([policy](https://w.wiki/4wJS)), e.g. `RumorMill/0.1 (https://your-team-page)` | `RumorMill/0.1 (course project fact-checker)` |
+| `RUMOR_MILL_USER_AGENT` | User-Agent for fetching web pages. Wikipedia refuses clients without a contact URL or email in it ([policy](https://w.wiki/4wJS)), so the default carries the team repo URL | `RumorMill/0.1 (https://github.com/ceydat709/agentic-engineering-private)` |
 | `RUMOR_MILL_MODEL` | model for `openai` runs | `gpt-5.6-luna` |
 | `RUMOR_MILL_PRICE_INPUT_PER_MTOK`, `RUMOR_MILL_PRICE_OUTPUT_PER_MTOK` | USD per million tokens, for spend caps | unset |
 | `RUMOR_MILL_FEVER_DB` | FEVER index path | `data/fever/fever.sqlite` |
