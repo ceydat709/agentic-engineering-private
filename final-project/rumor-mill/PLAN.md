@@ -62,7 +62,7 @@ The parts:
 | **Sun 11/29** | **Full backend on fakes:** orchestrator, API, SSE; AC-2, 3, 4, 5, 7 tests passing; FEVER index building | **Done** (FEVER index built) |
 | **Mon 11/30** | Frontend on the live API; real web adapter; **smoke test** | Frontend + web adapter **done**; smoke test **blocked on the OpenAI key** |
 | **Tue 12/1** | Token cap and held-out size set; held-out samples frozen; held-out benchmark started | Samples **frozen** (10 dev + 20 held-out per dataset); the rest waits on the smoke test |
-| **Wed 12/2** | Benchmark finished (both datasets), reliability repeats, results table committed | |
+| **Wed 12/2** | Benchmark finished (both datasets), reliability repeats, results table committed | Done early, Nov 29 |
 | **Thu 12/3** | Analysis, demo claims chosen, README setup walkthrough by a teammate (AC-11), full rehearsal | |
 | **Fri 12/4** | **Demo** | |
 
