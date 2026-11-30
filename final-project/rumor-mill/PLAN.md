@@ -25,7 +25,7 @@ We build everything in the spec, stretch goals included. To fit that into six da
 
 | Formerly cut item | Status |
 |---|---|
-| Reliability repeats (FR-32 step 4) | Harness supports `--repeats`; **runs pending** (Ceyda, Wed 12/2) |
+| Reliability repeats (FR-32 step 4) | Done Nov 29: `bench/results/repeats/` |
 | AC-7 injection fixture suite | **Done**: `test_ac07_injection.py` |
 | AC-6 Playwright live-vs-replay test | **Done**: `frontend/e2e/`, real mid-run disconnect |
 | Graph filtering and grouping | Filters **done**; grouping **left** (Jenna) |
