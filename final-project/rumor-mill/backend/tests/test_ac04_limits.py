@@ -3,6 +3,8 @@ the Adjudicator still runs when other stages exhaust their budgets."""
 
 from __future__ import annotations
 
+import pytest
+
 from rumor_mill.events import EventType
 from rumor_mill.llm import FakeLLM
 from rumor_mill.llm.fake import always
@@ -106,3 +108,29 @@ async def test_wall_clock_ends_inconclusive():
 
 
 _ = (Usage, adjudicator)
+
+
+async def test_invalid_replies_still_count_toward_spend():
+    """Found in the Nov 29 smoke test: a run whose replies all failed validation
+    reported 0 tokens and $0, so the spend cap never saw those calls."""
+    from pydantic import ValidationError
+
+    from rumor_mill.llm import CostMeter, InvalidOutput, Prices
+    from rumor_mill.schemas import AgentStepOutput
+
+    class Garbage:
+        async def complete(self, request, response_model):
+            try:
+                AgentStepOutput.model_validate_json('{"step": {"action": "fly"}}')
+            except ValidationError as e:
+                raise InvalidOutput(e, Usage(input_tokens=1000, output_tokens=100)) from e
+
+    meter = CostMeter(Prices(input_per_mtok=1.0, output_per_mtok=10.0), cap_usd=5.0)
+    store = Store(make_engine("sqlite://"))
+    res = await run_investigation("claim", RunConfig(config_id="B0"), default_corpus(), Garbage(), store, cost_meter=meter)
+    assert res.status == InvestigationStatus.INCONCLUSIVE
+    status = [e for e in store.events(res.investigation_id) if e.event_type == EventType.STATUS_CHANGED][-1]
+    assert status.payload["usage"]["input_tokens"] == 2000  # the call and its one repair
+    assert meter.spent_usd == pytest.approx(2 * (0.001 + 0.001))
+    failed = [e for e in store.events(res.investigation_id) if e.event_type == EventType.AGENT_FAILED]
+    assert failed and "fly" in failed[0].payload["error"]
