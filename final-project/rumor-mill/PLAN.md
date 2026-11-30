@@ -1,10 +1,8 @@
 # Rumor Mill: Implementation Plan
 
 Team: Nicole Pi, Jenna Cai, Ceyda Topcu (`gigglers-jnc`)
-Written: November 28, 2026. Demo: **Friday, December 4, 2026**.
+Written: November 28, 2026. Demo: **Friday, December 4, 2026** (optional presentation to Google).
 Requirements: [spec](../design/spec-template.md). Design: [design](../design/design-template.md).
-
-> The course README still lists demos on December 11. Confirm the date with staff.
 
 ## Status (Sun 11/29, evening)
 
@@ -18,7 +16,6 @@ Requirements: [spec](../design/spec-template.md). Design: [design](../design/des
 1. **Analysis and slides** (Ceyda): starting points are in her file.
 2. **Demo look and feel, graph grouping, fixes from real runs** (Jenna).
 3. **AC-11 setup walkthrough** by Jenna or Ceyda; choose 2-3 demo claims; rehearse Thursday.
-4. **Confirm the demo date** with staff.
 
 Per-person remaining work is in each part's file. The setup walkthrough checklist (AC-11) is [plan/ac11-setup-walkthrough.md](plan/ac11-setup-walkthrough.md).
 
@@ -103,7 +100,7 @@ final-project/rumor-mill/
 
 ## Open decisions
 
-- [ ] **Demo date:** confirm December 4 with staff (the README says December 11).
+- [x] **Demo date:** Friday, December 4: an optional presentation to Google (settled by Nicole, Nov 30).
 - [x] **Working OpenAI key:** new key from staff (Nov 29), $25 allocation; works with `gpt-5.6-luna`. Keep it out of files: read it into the shell. Still warn staff about the benchmark's usage spike.
 - [x] **Model provider:** `gpt-5.6-luna` for all roles (confirmed by Nicole, Nov 29). Prices: $0.20 / $1.20 per 1M input / output tokens (`RUMOR_MILL_PRICE_INPUT_PER_MTOK=0.20`, `RUMOR_MILL_PRICE_OUTPUT_PER_MTOK=1.20`).
 - [x] **Budget:** the new key has a $25 allocation; about $5.70 spent by Nov 29 evening (benchmark included).
