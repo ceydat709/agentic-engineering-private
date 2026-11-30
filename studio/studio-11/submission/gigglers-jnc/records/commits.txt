@@ -1,0 +1,540 @@
+================ a1b5b27
+a1b5b273ad3770604cce29886818a641d9d0c493
+2026-11-28T23:25:02-05:00 Nicole Pi
+
+add plan
+
+
+ final-project/rumor-mill/PLAN.md | 112 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 112 insertions(+)
+================ 9552db9
+9552db95f8836fe6d295b827195de536d99eab20
+2026-11-28T23:30:32-05:00 Nicole Pi
+
+Plan: commit straight to main, no PRs
+
+
+
+ final-project/rumor-mill/PLAN.md | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
+================ fdeab6c
+fdeab6c58c7ef0c3b4fe0faa7e788a2dd935afa1
+2026-11-28T23:34:52-05:00 Nicole Pi
+
+Plan: split into three per-person parts
+
+
+
+ final-project/rumor-mill/PLAN.md                   | 28 ++++---
+ final-project/rumor-mill/plan/1-core-nicole.md     | 87 ++++++++++++++++++++++
+ final-project/rumor-mill/plan/2-frontend-jenna.md  | 65 ++++++++++++++++
+ .../rumor-mill/plan/3-retrieval-eval-ceyda.md      | 80 ++++++++++++++++++++
+ 4 files changed, 250 insertions(+), 10 deletions(-)
+================ 3c4e229
+3c4e2299cdd81a793d984b7287d1e9ef025c0dca
+2026-11-28T23:41:32-05:00 Nicole Pi
+
+Rumor Mill: shared contracts, store, fakes, fixture; restore full scope
+
+- schemas.py, events.py: records, agent outputs, 17 event types with payloads
+- llm/: LLMClient interface, FakeLLM, CostMeter
+- retrieval/: RetrievalAdapter interface + FakeRetrieval
+- store/: SQLite tables, sequenced event writer, fail-on-restart
+- tests/fixtures/sample_run.jsonl covering every event type
+- plan: nothing cut; checks + retrieval interface move to Part 1
+
+
+
+ final-project/rumor-mill/PLAN.md                   | 151 ++++-----
+ final-project/rumor-mill/README.md                 |  23 ++
+ final-project/rumor-mill/backend/pyproject.toml    |   2 +
+ .../rumor-mill/backend/rumor_mill/events.py        | 235 ++++++++++++++
+ .../rumor-mill/backend/rumor_mill/llm/__init__.py  |  17 ++
+ .../rumor-mill/backend/rumor_mill/llm/base.py      |  50 +++
+ .../rumor-mill/backend/rumor_mill/llm/cost.py      |  58 ++++
+ .../rumor-mill/backend/rumor_mill/llm/fake.py      |  64 ++++
+ .../backend/rumor_mill/retrieval/__init__.py       |   6 +
+ .../backend/rumor_mill/retrieval/base.py           |  65 ++++
+ .../backend/rumor_mill/retrieval/fake.py           |  70 +++++
+ .../rumor-mill/backend/rumor_mill/schemas.py       | 337 +++++++++++++++++++++
+ .../backend/rumor_mill/store/__init__.py           |   6 +
+ .../rumor-mill/backend/rumor_mill/store/db.py      | 253 ++++++++++++++++
+ .../rumor-mill/backend/rumor_mill/store/models.py  |  91 ++++++
+ final-project/rumor-mill/backend/tests/__init__.py |   0
+ .../rumor-mill/backend/tests/fixtures/__init__.py  |   0
+ .../backend/tests/fixtures/make_sample_run.py      | 256 ++++++++++++++++
+ .../backend/tests/fixtures/sample_run.jsonl        |  54 ++++
+ .../rumor-mill/backend/tests/test_contracts.py     | 130 ++++++++
+ final-project/rumor-mill/plan/1-core-nicole.md     | 101 ++----
+ final-project/rumor-mill/plan/2-frontend-jenna.md  |  69 ++---
+ .../rumor-mill/plan/3-retrieval-eval-ceyda.md      |  91 ++----
+ 23 files changed, 1864 insertions(+), 265 deletions(-)
+================ 9460d4c
+9460d4c82b1753b8a8aac2abb6634a46995766b8
+2026-11-28T23:48:23-05:00 Nicole Pi
+
+Rumor Mill: orchestrator, checks, agents on fakes (AC-1..4 tests)
+
+- checks/: quote match, URL/hash dedupe, availability, corroboration, citation validator
+- orchestrator/: LangGraph stages, step-loop investigators, bounded debate,
+  adjudication with one recheck, token reserve, time limits, B0-B3
+- run_investigation() entry point for API and benchmark harness
+- tests: end-to-end per config, isolation, citations, limits
+
+
+
+ .../backend/rumor_mill/agents/__init__.py          |   0
+ .../backend/rumor_mill/agents/prompts.py           |  75 ++++
+ .../backend/rumor_mill/checks/__init__.py          |  22 ++
+ .../backend/rumor_mill/checks/citations.py         |  45 +++
+ .../rumor-mill/backend/rumor_mill/checks/hard.py   | 116 ++++++
+ .../backend/rumor_mill/orchestrator/__init__.py    |   5 +
+ .../backend/rumor_mill/orchestrator/context.py     | 186 +++++++++
+ .../rumor_mill/orchestrator/investigator.py        | 195 +++++++++
+ .../backend/rumor_mill/orchestrator/run.py         | 151 +++++++
+ .../backend/rumor_mill/orchestrator/stages.py      | 438 +++++++++++++++++++++
+ final-project/rumor-mill/backend/tests/fakes.py    | 127 ++++++
+ .../backend/tests/test_ac01_end_to_end.py          |  87 ++++
+ .../backend/tests/test_ac02_isolation.py           |  38 ++
+ .../backend/tests/test_ac03_citations.py           | 125 ++++++
+ .../rumor-mill/backend/tests/test_ac04_limits.py   | 108 +++++
+ 15 files changed, 1718 insertions(+)
+================ b43dcb3
+b43dcb3ca08c75fb06be8826eb4999bb5f44a9b4
+2026-11-28T23:53:07-05:00 Nicole Pi
+
+Rumor Mill: API with SSE, graph, report, claim extraction; AC-5/AC-7 tests
+
+- api/: REST + SSE (resume from Last-Event-ID), cancel, 409 on second run,
+  fail-unfinished on startup, keyless demo mode for frontend development
+- graph.py / report.py: reference graph builder and report
+- untrusted text fenced so pages can't close their data blocks early
+- OpenAI client written but not yet run (needs team confirmation)
+- 43 tests passing on fakes
+
+
+
+ final-project/rumor-mill/PLAN.md                   |   4 +-
+ final-project/rumor-mill/README.md                 |  45 ++++
+ .../backend/rumor_mill/agents/prompts.py           |   6 +
+ .../rumor-mill/backend/rumor_mill/api/__init__.py  |   0
+ .../rumor-mill/backend/rumor_mill/api/app.py       | 228 +++++++++++++++++++++
+ .../rumor-mill/backend/rumor_mill/devfakes.py      | 143 +++++++++++++
+ .../rumor-mill/backend/rumor_mill/events.py        |   9 +-
+ .../rumor-mill/backend/rumor_mill/graph.py         | 102 +++++++++
+ .../backend/rumor_mill/llm/openai_client.py        |  49 +++++
+ .../backend/rumor_mill/orchestrator/context.py     |   9 +
+ .../rumor_mill/orchestrator/investigator.py        |  10 +-
+ .../backend/rumor_mill/orchestrator/stages.py      |  18 +-
+ .../rumor-mill/backend/rumor_mill/report.py        |  75 +++++++
+ .../rumor-mill/backend/rumor_mill/schemas.py       |   9 +
+ .../rumor-mill/backend/rumor_mill/store/models.py  |  26 ++-
+ final-project/rumor-mill/backend/tests/fakes.py    | 129 +-----------
+ .../rumor-mill/backend/tests/test_ac05_status.py   |  95 +++++++++
+ .../backend/tests/test_ac07_injection.py           |  98 +++++++++
+ final-project/rumor-mill/backend/tests/test_api.py | 112 ++++++++++
+ final-project/rumor-mill/plan/1-core-nicole.md     |  22 +-
+ final-project/rumor-mill/plan/2-frontend-jenna.md  |   2 +
+ .../rumor-mill/plan/3-retrieval-eval-ceyda.md      |   2 +
+ 22 files changed, 1035 insertions(+), 158 deletions(-)
+================ 0788f51
+0788f5178fd47d6dbe5f186bd1e623244ddd3ddb
+2026-11-29T00:10:30-05:00 Nicole Pi
+
+Rumor Mill: OpenAI strict-schema client and real-run script
+
+- send strict-mode-compatible schemas, validate replies with full Pydantic models
+- offline tests for strict schema conversion
+- scripts/try_real.py: one real investigation; key from gitignored backend/.env
+
+
+
+ .../backend/rumor_mill/llm/openai_client.py        | 72 +++++++++++++-----
+ .../rumor-mill/backend/scripts/try_real.py         | 87 ++++++++++++++++++++++
+ .../rumor-mill/backend/tests/test_openai_schema.py | 44 +++++++++++
+ 3 files changed, 183 insertions(+), 20 deletions(-)
+================ e030efc
+e030efc601c2160d83bfd1bc511f6ee0b85984cf
+2026-11-29T00:18:48-05:00 Nicole Pi
+
+Rumor Mill: live web retrieval adapter (Tavily + Trafilatura)
+
+- HTTP(S) GET only; private/loopback/link-local hosts blocked, every redirect rechecked
+- size cap, HTML/text only, transport retries on 429/5xx only
+- 25 offline tests with simulated HTTP and DNS, incl. a full investigation
+
+
+
+ final-project/rumor-mill/README.md                 |   1 +
+ final-project/rumor-mill/backend/pyproject.toml    |   2 +
+ .../rumor-mill/backend/rumor_mill/retrieval/web.py | 230 +++++++++++++++++++++
+ .../rumor-mill/backend/tests/test_web_retrieval.py | 185 +++++++++++++++++
+ .../rumor-mill/plan/3-retrieval-eval-ceyda.md      |   4 +-
+ 5 files changed, 420 insertions(+), 2 deletions(-)
+================ fe395f2
+fe395f200c4437a461ae7cbd1346450968f82c5e
+2026-11-29T00:23:52-05:00 Nicole Pi
+
+Rumor Mill: benchmark harness and scorer
+
+- bench/harness.py: B0-B3 x repeats, concurrent, records each run immediately,
+  resumes after a crash, spend cap with safety margin, refuses live retrieval
+  and claims files containing gold fields
+- bench/scorer.py: FR-30 label mapping, accuracy, macro-F1, FEVER score,
+  citation validity, pre/post-debate accuracy, harmful revisions, cost per
+  accepted run, run-to-run agreement; --check regenerates and compares (AC-9)
+- benchmark documents: page and sentence IDs derived by code from line numbers
+- tests: AC-8 leakage, AC-9 regeneration, AC-10 cap, resume, scoring rules
+
+
+
+ final-project/rumor-mill/README.md                 |  16 ++
+ .../rumor_mill/orchestrator/investigator.py        |  22 +-
+ .../backend/rumor_mill/retrieval/base.py           |   8 +
+ .../rumor-mill/backend/tests/test_bench.py         | 219 +++++++++++++++
+ final-project/rumor-mill/bench/__init__.py         |   6 +
+ final-project/rumor-mill/bench/harness.py          | 307 +++++++++++++++++++++
+ .../rumor-mill/bench/samples/example_claims.jsonl  |   4 +
+ .../rumor-mill/bench/samples/example_gold.jsonl    |   4 +
+ final-project/rumor-mill/bench/scorer.py           | 220 +++++++++++++++
+ .../rumor-mill/plan/3-retrieval-eval-ceyda.md      |  12 +-
+ 10 files changed, 808 insertions(+), 10 deletions(-)
+================ 7f21198
+7f2119889d124d9274bf97f29f3fda0029398c54
+2026-11-29T00:51:35-05:00 Nicole Pi
+
+Rumor Mill: FEVER and AVeriTeC adapters, frozen samples, claim-date recency
+
+- retrieval/fever.py: SQLite FTS5 index over the full FEVER wiki dump
+  (skips the zip's __MACOSX entries), sentence-per-line documents
+- retrieval/averitec.py: BM25 over a claim's knowledge store; drops the
+  claim's own fact-check article, including archived copies
+- bench/make_samples.py + samples: seeded, label-stratified, disjoint dev
+  (10/dataset) and held-out (20/dataset); claims and gold in separate files
+- claim dates: evidence recency in days, warning when published after the claim
+- scorer: AVeriTeC label spelled as in the dataset (Cherrypicking)
+
+
+
+ .../backend/rumor_mill/orchestrator/context.py     |   1 +
+ .../backend/rumor_mill/orchestrator/run.py         |   5 +-
+ .../backend/rumor_mill/orchestrator/stages.py      |  16 ++
+ .../backend/rumor_mill/retrieval/averitec.py       | 120 +++++++++++
+ .../backend/rumor_mill/retrieval/fever.py          | 220 +++++++++++++++++++++
+ .../backend/tests/test_averitec_retrieval.py       |  69 +++++++
+ .../backend/tests/test_fever_retrieval.py          |  88 +++++++++
+ final-project/rumor-mill/bench/harness.py          |  16 +-
+ final-project/rumor-mill/bench/make_samples.py     | 135 +++++++++++++
+ .../bench/samples/averitec_dev_claims.jsonl        |  10 +
+ .../bench/samples/averitec_dev_gold.jsonl          |  10 +
+ .../bench/samples/averitec_heldout_claims.jsonl    |  20 ++
+ .../bench/samples/averitec_heldout_gold.jsonl      |  20 ++
+ .../bench/samples/fever_dev_claims.jsonl           |  10 +
+ .../rumor-mill/bench/samples/fever_dev_gold.jsonl  |  10 +
+ .../bench/samples/fever_heldout_claims.jsonl       |  20 ++
+ .../bench/samples/fever_heldout_gold.jsonl         |  20 ++
+ final-project/rumor-mill/bench/scorer.py           |   2 +-
+ 18 files changed, 787 insertions(+), 5 deletions(-)
+================ c2cc732
+c2cc7328c0e7541681ecac45d2ed2a2901ad261b
+2026-11-29T00:57:55-05:00 Nicole Pi
+
+Rumor Mill: frontend (live graph, timeline, inspector, report, replay)
+
+- Vite + React + TS + React Flow; /api proxied to the backend
+- graph built purely from events; parity test against backend graph.py
+- live SSE with reconnect dedupe, cancel, past runs, URL extract + confirm
+- filters (agent, stance, excluded, sources), replay scrubber + playback
+- report derived from events: verdict, citations with source metadata,
+  positions, excluded evidence, rejected citations, limits
+- sample run playback without a backend
+
+
+
+ final-project/rumor-mill/.gitignore                |    1 +
+ final-project/rumor-mill/README.md                 |   14 +
+ .../backend/tests/fixtures/make_sample_run.py      |   11 +-
+ .../backend/tests/fixtures/sample_graph.json       |  677 ++++++
+ .../rumor-mill/backend/tests/test_contracts.py     |    6 +-
+ final-project/rumor-mill/frontend/index.html       |   12 +
+ .../rumor-mill/frontend/package-lock.json          | 2429 ++++++++++++++++++++
+ final-project/rumor-mill/frontend/package.json     |   26 +
+ final-project/rumor-mill/frontend/src/App.tsx      |  201 ++
+ final-project/rumor-mill/frontend/src/api.ts       |   66 +
+ .../frontend/src/components/GraphView.tsx          |  132 ++
+ .../rumor-mill/frontend/src/components/Panels.tsx  |  190 ++
+ final-project/rumor-mill/frontend/src/graph.ts     |  108 +
+ final-project/rumor-mill/frontend/src/main.tsx     |    6 +
+ final-project/rumor-mill/frontend/src/report.ts    |   70 +
+ final-project/rumor-mill/frontend/src/styles.css   |   59 +
+ .../rumor-mill/frontend/src/test/graph.test.ts     |   32 +
+ final-project/rumor-mill/frontend/src/types.ts     |  100 +
+ final-project/rumor-mill/frontend/tsconfig.json    |   19 +
+ final-project/rumor-mill/frontend/vite.config.ts   |   15 +
+ 20 files changed, 4171 insertions(+), 3 deletions(-)
+================ f747669
+f7476697c69eb82892a252115d7542a88da1276f
+2026-11-29T01:02:27-05:00 Nicole Pi
+
+Rumor Mill: AC-6 browser test, resumable SSE client, fast FEVER search
+
+- frontend reconnects itself from the last event received (?after=N)
+- Playwright AC-6 (installed Chrome): live run, real mid-run disconnect,
+  live graph == saved graph == reopened graph
+- FEVER search: exact titles first, then title BM25, then all-terms text;
+  median 1 ms (was 7-12 s), gold page in top 5 for 18/19 sample claims
+- FEVER index built: 5,396,106 pages in 8 minutes (data/, gitignored)
+
+
+
+ final-project/rumor-mill/.gitignore                |  2 +
+ .../backend/rumor_mill/retrieval/fever.py          | 53 ++++++++++++++++++---
+ .../backend/tests/test_fever_retrieval.py          |  6 +++
+ .../frontend/e2e/ac06_live_vs_replay.spec.ts       | 36 +++++++++++++++
+ .../rumor-mill/frontend/package-lock.json          | 46 ++++++++++++++++++
+ final-project/rumor-mill/frontend/package.json     |  4 +-
+ .../rumor-mill/frontend/playwright.config.ts       | 23 +++++++++
+ final-project/rumor-mill/frontend/src/App.tsx      | 26 ++++++++---
+ final-project/rumor-mill/frontend/src/api.ts       | 54 ++++++++++++++--------
+ final-project/rumor-mill/frontend/tsconfig.json    |  4 +-
+ final-project/rumor-mill/frontend/vite.config.ts   |  2 +-
+ 11 files changed, 220 insertions(+), 36 deletions(-)
+================ c57679d
+c57679d115bc9e9d233ef04c2ca841b14f46ade4
+2026-11-29T01:03:25-05:00 Nicole Pi
+
+Rumor Mill: plan status, per-person remaining work, AC-11 walkthrough
+
+
+
+ final-project/rumor-mill/PLAN.md                   | 11 ++++
+ final-project/rumor-mill/plan/2-frontend-jenna.md  | 61 ++++++++-------------
+ .../rumor-mill/plan/3-retrieval-eval-ceyda.md      | 63 +++++++---------------
+ .../rumor-mill/plan/ac11-setup-walkthrough.md      | 31 +++++++++++
+ 4 files changed, 82 insertions(+), 84 deletions(-)
+================ b98e7f4
+b98e7f4c5f7602a37d4ed4cda524acb7dc7ae930
+2026-11-29T01:59:54-05:00 Nicole Pi
+
+Rumor Mill: bring plan and README up to date with completed work
+
+- PLAN.md: status per formerly-cut item and per checkpoint, current repo
+  layout, settled decisions (model, FEVER corpus), budget and key blockers
+- Part 1: weekend work beyond Part 1, real-model blockers; 'tell the team'
+  unticked (message drafted, not sent)
+- README: requirements, data download and FEVER index build, samples,
+  dataset env vars, e2e test, key handling without files
+
+
+
+ final-project/rumor-mill/PLAN.md               | 90 ++++++++++++++------------
+ final-project/rumor-mill/README.md             | 45 +++++++++++--
+ final-project/rumor-mill/plan/1-core-nicole.md | 61 ++++++++++-------
+ 3 files changed, 125 insertions(+), 71 deletions(-)
+================ daebc35
+daebc354d216652c0ddfe8ae2ab17bbb67ab7816
+2026-11-29T02:09:51-05:00 Nicole Pi
+
+Rumor Mill: fetch AVeriTeC knowledge store for sampled claims; fix JSONL reading
+
+- bench/fetch_averitec_store.py: range-downloads only the sampled claims'
+  files (0.71 GB of the 11.5 GB public zip on the HF model repo
+  chenxwh/AVeriTeC), CRC-checked
+- docs: the store is public, not gated (it's a model repo, not a dataset)
+- read JSONL by splitting on \n only: scraped text has raw U+2028/U+0085
+  inside JSON strings, which splitlines() broke on (regression test added)
+- AVeriTeC sentences flattened to one per line
+- adapter checked on all 30 real claims
+
+
+
+ final-project/rumor-mill/PLAN.md                   |   7 +-
+ final-project/rumor-mill/README.md                 |   8 +-
+ .../backend/rumor_mill/retrieval/averitec.py       |  14 ++-
+ .../backend/tests/test_averitec_retrieval.py       |   6 +-
+ .../rumor-mill/bench/fetch_averitec_store.py       | 124 +++++++++++++++++++++
+ final-project/rumor-mill/bench/harness.py          |   4 +-
+ final-project/rumor-mill/bench/make_samples.py     |   2 +-
+ final-project/rumor-mill/bench/scorer.py           |   2 +-
+ .../rumor-mill/plan/3-retrieval-eval-ceyda.md      |   4 +-
+ 9 files changed, 155 insertions(+), 16 deletions(-)
+================ 8bb3cd1
+8bb3cd1f03c164354c0c233d36d47a7c0fbe52e9
+2026-11-29T19:03:08-05:00 Nicole Pi
+
+Rumor Mill: locate quotes like the hard check; credit every spanned FEVER sentence
+
+Quotes that passed the hard check (curly quotes, extra whitespace, a quote
+crossing a line break) got no sentence ID, so the FEVER score never credited
+them, and a multi-sentence quote recorded only its first sentence. Found by
+Ceyda. locate now matches normalized text with an offset map; the harness
+records sentence_ids per citation and the scorer counts each under the
+5-item cap.
+
+
+
+ .../rumor-mill/backend/rumor_mill/checks/hard.py   | 22 ++++++
+ .../rumor_mill/orchestrator/investigator.py        | 29 +++++---
+ .../rumor-mill/backend/tests/test_locate.py        | 81 ++++++++++++++++++++++
+ final-project/rumor-mill/bench/harness.py          |  4 ++
+ final-project/rumor-mill/bench/scorer.py           | 19 +++--
+ .../rumor-mill/plan/3-retrieval-eval-ceyda.md      |  2 +-
+ 6 files changed, 144 insertions(+), 13 deletions(-)
+================ ba9211e
+ba9211e1870d33f28427aed7deb59083cd4f753b
+2026-11-29T19:05:56-05:00 Nicole Pi
+
+Rumor Mill: new OpenAI key works; first real B3 run recorded
+
+
+
+ final-project/rumor-mill/PLAN.md               | 2 +-
+ final-project/rumor-mill/plan/1-core-nicole.md | 5 +++--
+ 2 files changed, 4 insertions(+), 3 deletions(-)
+================ ea16074
+ea16074311d2ab33d492b9e074d0e870e254c8c5
+2026-11-29T19:25:03-05:00 Nicole Pi
+
+Rumor Mill: smoke test on dev claims; fix multi-step replies and uncounted invalid calls; token cap
+
+The model sometimes writes several step objects back to back; take the
+first (still fully validated). Calls whose replies fail validation now
+count toward tokens and spend. token_cap = 300k from the smoke test.
+Smoke results (50 runs, $0.81) in bench/results/smoke-dev.
+
+
+
+ .../rumor-mill/backend/rumor_mill/llm/__init__.py  |   3 +-
+ .../rumor-mill/backend/rumor_mill/llm/base.py      |  13 +-
+ .../backend/rumor_mill/llm/openai_client.py        |  25 ++-
+ .../backend/rumor_mill/orchestrator/context.py     |  23 ++-
+ .../rumor-mill/backend/rumor_mill/schemas.py       |   5 +-
+ .../backend/tests/fixtures/sample_run.jsonl        |   2 +-
+ .../rumor-mill/backend/tests/test_ac04_limits.py   |  28 +++
+ .../rumor-mill/backend/tests/test_openai_schema.py |  48 +++++
+ .../rumor-mill/bench/results/smoke-dev/gold.jsonl  |  20 ++
+ .../bench/results/smoke-dev/results.json           | 219 +++++++++++++++++++++
+ .../rumor-mill/bench/results/smoke-dev/results.md  |  21 ++
+ .../rumor-mill/bench/results/smoke-dev/runs.jsonl  |  50 +++++
+ final-project/rumor-mill/plan/1-core-nicole.md     |   6 +-
+ .../rumor-mill/plan/3-retrieval-eval-ceyda.md      |   2 +-
+ 14 files changed, 445 insertions(+), 20 deletions(-)
+================ a7d1a8d
+a7d1a8d327780c15972b21a2f2fbfa1b68b55b81
+2026-11-29T19:59:00-05:00 Nicole Pi
+
+Rumor Mill: prompts v2 from the dev smoke test
+
+Label definitions, keyword queries, read before searching again, no
+repeated queries or duplicate quotes. Same 50 dev runs: AVeriTeC 11/25
+correct (v1 4/25), FEVER 14/25 (unchanged), ~35% more tokens.
+
+
+
+ .../backend/rumor_mill/agents/prompts.py           |  46 ++++-
+ .../bench/results/smoke-dev-v2/gold.jsonl          |  20 ++
+ .../bench/results/smoke-dev-v2/results.json        | 219 +++++++++++++++++++++
+ .../bench/results/smoke-dev-v2/results.md          |  21 ++
+ .../bench/results/smoke-dev-v2/runs.jsonl          |  50 +++++
+ final-project/rumor-mill/plan/1-core-nicole.md     |   2 +-
+ .../rumor-mill/plan/3-retrieval-eval-ceyda.md      |   2 +-
+ 7 files changed, 349 insertions(+), 11 deletions(-)
+================ aa1ad89
+aa1ad893ef8c98a061aed0982a6e327fe54f0698
+2026-11-29T20:26:42-05:00 Nicole Pi
+
+Rumor Mill: held-out benchmark and reliability repeats (prompts v2)
+
+160 held-out runs (20 claims x 4 configs x 2 datasets) and 30 repeat runs,
+$3.71. Results regenerate with bench.scorer --check. No config difference
+is significant at n=20 (B0->B3 paired exact p=0.22 on both datasets).
+
+
+
+ final-project/rumor-mill/PLAN.md                   |   2 +-
+ .../rumor-mill/bench/results/heldout/gold.jsonl    |  40 ++++
+ .../rumor-mill/bench/results/heldout/results.json  | 219 +++++++++++++++++++++
+ .../rumor-mill/bench/results/heldout/results.md    |  21 ++
+ .../rumor-mill/bench/results/heldout/runs.jsonl    | 160 +++++++++++++++
+ .../rumor-mill/bench/results/repeats/gold.jsonl    |  40 ++++
+ .../rumor-mill/bench/results/repeats/results.json  | 186 +++++++++++++++++
+ .../rumor-mill/bench/results/repeats/results.md    |  32 +++
+ .../rumor-mill/bench/results/repeats/runs.jsonl    |  30 +++
+ .../rumor-mill/plan/3-retrieval-eval-ceyda.md      |   7 +-
+ 10 files changed, 735 insertions(+), 2 deletions(-)
+================ da30f1b
+da30f1b9e6857d737773d155b26a26247fe54614
+2026-11-29T21:24:36-05:00 Nicole Pi
+
+Rumor Mill: bring plan, part files and README up to date after the benchmark
+
+
+
+ final-project/rumor-mill/PLAN.md                   | 36 +++++++++++++---------
+ final-project/rumor-mill/README.md                 |  2 +-
+ final-project/rumor-mill/plan/1-core-nicole.md     |  4 +--
+ final-project/rumor-mill/plan/2-frontend-jenna.md  |  4 +--
+ .../rumor-mill/plan/3-retrieval-eval-ceyda.md      |  2 +-
+ 5 files changed, 27 insertions(+), 21 deletions(-)
+================ a92f934
+a92f934b28822046e42e47e401fedae3936a18e8
+2026-11-29T21:26:23-05:00 Nicole Pi
+
+Rumor Mill: commit backend uv.lock for reproducible installs
+
+
+
+ final-project/rumor-mill/backend/uv.lock | 2401 ++++++++++++++++++++++++++++++
+ 1 file changed, 2401 insertions(+)
+================ 5ab59b6
+5ab59b676ba2bdb455b434f427c402dedf473c1a
+2026-11-29T21:33:42-05:00 Nicole Pi
+
+Rumor Mill: first live web run; configurable User-Agent for Wikipedia's robot policy
+
+Live B3 with Tavily + the real model reached a validated verdict; URL claim
+extraction works on a real article. Wikipedia returns 403 without a contact
+in the User-Agent, so it is now set via RUMOR_MILL_USER_AGENT.
+
+
+
+ final-project/rumor-mill/PLAN.md                             |  7 ++++---
+ final-project/rumor-mill/README.md                           |  1 +
+ final-project/rumor-mill/backend/rumor_mill/retrieval/web.py | 12 ++++++++++--
+ final-project/rumor-mill/backend/tests/test_web_retrieval.py | 12 ++++++++++++
+ final-project/rumor-mill/plan/1-core-nicole.md               |  6 ++++--
+ final-project/rumor-mill/plan/2-frontend-jenna.md            |  4 ++--
+ 6 files changed, 33 insertions(+), 9 deletions(-)
+================ 82557fc
+82557fc021f20645d9df8c4d06248552f48c3ae4
+2026-11-29T21:34:56-05:00 Nicole Pi
+
+Rumor Mill: web User-Agent carries the team repo URL (Wikipedia robot policy)
+
+
+
+ final-project/rumor-mill/PLAN.md                             | 11 +++++------
+ final-project/rumor-mill/README.md                           |  2 +-
+ final-project/rumor-mill/backend/rumor_mill/retrieval/web.py |  7 +++----
+ final-project/rumor-mill/plan/1-core-nicole.md               |  4 ++--
+ 4 files changed, 11 insertions(+), 13 deletions(-)
+================ 88aab6c
+88aab6c16df1e2ecec268cf117a7bf1cd6e43b94
+2026-11-30T09:14:34-05:00 Nicole Pi
+
+Rumor Mill: demo date settled (Dec 4, presentation to Google)
+
+
+
+ final-project/rumor-mill/PLAN.md | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+================ b606d71
+b606d71bd86af9ab06d1750782488b1532eed413
+2026-11-29T20:26:51-05:00 Nicole Pi
+
+Rumor Mill: mark benchmark checkpoint done
+
+
+
+ final-project/rumor-mill/PLAN.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
