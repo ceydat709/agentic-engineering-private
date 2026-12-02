@@ -94,3 +94,40 @@ async def test_no_guard_when_the_investigators_disagree(store):
     })
     assert len(llm.calls_for(AgentRole.ADJUDICATOR)) == 1
     assert res.verdict.label == "conflicting_evidence"
+
+
+# --- B5: self-consistent adjudication -----------------------------------------
+
+def test_b5_is_b4_plus_three_adjudication_votes():
+    b4, b5 = RunConfig(config_id=ConfigId.B4), RunConfig(config_id=ConfigId.B5)
+    assert (b5.debate, b5.source_evaluator, b5.consensus_guard) == (b4.debate, b4.source_evaluator, b4.consensus_guard)
+    assert (b4.adjudication_votes, b5.adjudication_votes) == (1, 3)
+    assert PROMPT_VERSIONS[ConfigId.B5] == PROMPT_VERSIONS[ConfigId.B4]
+
+
+async def test_b5_majority_of_votes_wins(store):
+    # First verdict refuted (the investigators' consensus), then two independent votes for conflicting.
+    script = [adjudicator("refuted"), adjudicator("conflicting_evidence"), adjudicator("conflicting_evidence")]
+    res, llm = await run(store, ConfigId.B5, **{AgentRole.ADJUDICATOR: iter(script)})
+    assert len(llm.calls_for(AgentRole.ADJUDICATOR)) == 3
+    assert res.verdict.label == "conflicting_evidence"
+    assert any("Adjudicator votes (3): refuted, conflicting_evidence, conflicting_evidence" in q for q in res.verdict.qualifications)
+    assert any(OVERRULED in q for q in res.verdict.qualifications)  # the vote overruled a unanimous debate: say so
+
+
+async def test_b5_keeps_the_first_verdict_without_a_majority(store):
+    script = [adjudicator("refuted"), adjudicator("supported"), adjudicator("conflicting_evidence")]
+    res, _ = await run(store, ConfigId.B5, **{AgentRole.ADJUDICATOR: iter(script)})
+    assert res.verdict.label == "refuted"
+
+
+async def test_b5_vote_with_invalid_citations_abstains(store):
+    script = [adjudicator("refuted"), adjudicator("supported", extra_citations=("ev_999",)), adjudicator("refuted")]
+    res, _ = await run(store, ConfigId.B5, **{AgentRole.ADJUDICATOR: iter(script)})
+    assert res.verdict.label == "refuted"
+    assert any("refuted, " in q and "refuted." in q for q in res.verdict.qualifications)
+
+
+async def test_b4_adjudicates_once(store):
+    _, llm = await run(store, ConfigId.B4)
+    assert len(llm.calls_for(AgentRole.ADJUDICATOR)) == 1

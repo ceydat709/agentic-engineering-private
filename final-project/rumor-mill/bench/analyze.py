@@ -21,9 +21,25 @@ from typing import Any
 
 from bench.scorer import final_records, load_jsonl, mapped
 
-ALL_CONFIGS = ["B0", "B1", "B2", "B3", "B4"]
-DEBATE_CONFIGS = {"B2", "B3", "B4"}  # configs with a debate stage
-PAIRS = [("B0", "B1"), ("B1", "B2"), ("B2", "B3"), ("B1", "B3"), ("B0", "B3"), ("B3", "B4"), ("B0", "B4")]
+ALL_CONFIGS = ["B0", "B1", "B2", "B3", "B4", "B5"]
+DEBATE_CONFIGS = {"B2", "B3", "B4", "B5"}  # configs with a debate stage
+PAIRS = [("B0", "B1"), ("B1", "B2"), ("B2", "B3"), ("B1", "B3"), ("B0", "B3"), ("B3", "B4"), ("B0", "B4"),
+         ("B4", "B5"), ("B3", "B5"), ("B0", "B5"),
+         ("B0x3", "B3"), ("B0x3", "B4"), ("B0x3", "B5"), ("ENS", "B4")]
+
+# Voting baselines (improvement round, rules fixed in plan/4 before the test results):
+# - B0x3: the single agent run 3 independent times per claim (from --vote-runs, B0 with
+#   --repeats 3); majority of the three *benchmark* labels; if all three differ, repeat 1's.
+#   Failed or missing repeats are skipped; with none left the claim counts as wrong.
+# - ENS: majority of the benchmark labels of B0, B3 and B4 on the same claim; if all three
+#   differ, B4's.
+PSEUDO = ["B0x3", "ENS"]
+
+
+def majority(labels: list[str | None], fallback: str | None) -> str | None:
+    votes = [x for x in labels if x is not None]
+    best = max(set(votes), key=votes.count, default=None)
+    return best if best is not None and votes.count(best) >= 2 else fallback
 HEDGE = {"insufficient_evidence", "conflicting_evidence"}
 
 
@@ -46,7 +62,8 @@ def kind(label: str | None) -> str:
     return "hedge" if label in HEDGE else "decisive"
 
 
-def analyze(runs: list[dict], gold_rows: list[dict], repeats: list[dict] | None) -> dict[str, Any]:
+def analyze(runs: list[dict], gold_rows: list[dict], repeats: list[dict] | None,
+            vote_runs: list[dict] | None = None, pooled: bool = False) -> dict[str, Any]:
     gold = {(g["dataset"], g["claim_id"]): g for g in gold_rows}
     recs = [r for r in final_records(runs) if r["repeat"] == 1]
     by = {(r["dataset"], r["config_id"], r["claim_id"]): r for r in recs}
@@ -61,11 +78,30 @@ def analyze(runs: list[dict], gold_rows: list[dict], repeats: list[dict] | None)
         right = {(c, cid): mapped(ds, by[(ds, c, cid)]["label"]) == gold[(ds, cid)]["label"]
                  for c in CONFIGS for cid in claims if (ds, c, cid) in by}
         d: dict[str, Any] = {"n": len(claims)}
+        scored = list(CONFIGS)
+        if vote_runs:
+            reps: dict[str, dict[int, str | None]] = defaultdict(dict)
+            for r in final_records(vote_runs):
+                if r["dataset"] == ds and r["config_id"] == "B0":
+                    reps[r["claim_id"]][r["repeat"]] = mapped(ds, r["label"]) if r["label"] else None
+            for cid in claims:
+                labs = [reps[cid][k] for k in sorted(reps[cid])]
+                right[("B0x3", cid)] = majority(labs, reps[cid].get(1)) == gold[(ds, cid)]["label"]
+            d["vote_runs_per_claim"] = sorted({len(v) for v in reps.values()})
+            d["b0x3_cost_per_claim"] = round(sum(r["usage"]["cost_usd"] for r in final_records(vote_runs)
+                                                 if r["dataset"] == ds) / len(claims), 4)
+            scored.append("B0x3")
+        if {"B0", "B3", "B4"} <= present:
+            for cid in claims:
+                labs = [mapped(ds, by[(ds, c, cid)]["label"]) if by[(ds, c, cid)]["label"] else None for c in ("B0", "B3", "B4")]
+                right[("ENS", cid)] = majority(labs, labs[2]) == gold[(ds, cid)]["label"]
+            scored.append("ENS")
+        d["scored"] = scored
 
         # Accuracy and paired comparisons (H3).
-        d["accuracy"] = {c: sum(right[(c, cid)] for cid in claims) for c in CONFIGS}
+        d["accuracy"] = {c: sum(right[(c, cid)] for cid in claims) for c in scored}
         d["paired"] = {}
-        for a, b in [(a, b) for a, b in PAIRS if a in present and b in present]:
+        for a, b in [(a, b) for a, b in PAIRS if a in scored and b in scored]:
             w = sum(right[(b, cid)] and not right[(a, cid)] for cid in claims)
             l_ = sum(right[(a, cid)] and not right[(b, cid)] for cid in claims)
             d["paired"][f"{a}->{b}"] = {"gains": w, "losses": l_, "p": round(mcnemar_p(w, l_), 3)}
@@ -164,6 +200,14 @@ def analyze(runs: list[dict], gold_rows: list[dict], repeats: list[dict] | None)
             }
         out["datasets"][ds] = d
 
+    if pooled and len(datasets) > 1:
+        out["pooled"] = {}
+        for key in out["datasets"][datasets[0]]["paired"]:
+            if all(key in out["datasets"][ds]["paired"] for ds in datasets):
+                w = sum(out["datasets"][ds]["paired"][key]["gains"] for ds in datasets)
+                l_ = sum(out["datasets"][ds]["paired"][key]["losses"] for ds in datasets)
+                out["pooled"][key] = {"gains": w, "losses": l_, "p": round(mcnemar_p(w, l_), 3),
+                                      "n": sum(out["datasets"][ds]["n"] for ds in datasets)}
     if repeats:
         rel = defaultdict(list)
         for r in final_records(repeats):
@@ -184,7 +228,7 @@ def to_markdown(a: dict[str, Any]) -> str:
         n = d["n"]
         L += [f"## {ds.upper()} (n = {n} claims per config)", "", "### Accuracy and paired comparisons", "",
               "| Config | Correct |", "|---|---|"]
-        L += [f"| {c} | {pct(d['accuracy'][c], n)} |" for c in CONFIGS]
+        L += [f"| {c} | {pct(d['accuracy'][c], n)} |" for c in d.get("scored", CONFIGS)]
         L += ["", "| Change | Claims gained | Claims lost | Exact McNemar p |", "|---|---|---|---|"]
         L += [f"| {k} | {v['gains']} | {v['losses']} | {v['p']} |" for k, v in d["paired"].items()]
         L += ["", f"### Predicted vs gold ({' and '.join(d['confusion'])})", ""]
@@ -222,6 +266,13 @@ def to_markdown(a: dict[str, Any]) -> str:
         L += ["", "### Cost and time (H3)", "", "| Config | $ / run | Tokens / run | Searches / run | Latency (s) |", "|---|---|---|---|---|"]
         L += [f"| {c} | {v['usd_per_run']:.4f} | {v['tokens_per_run']} | {v['searches_per_run']} | {v['latency_s']} |"
               for c, v in d["cost"].items()]
+        if "b0x3_cost_per_claim" in d:
+            L += [f"| B0x3 (3 runs, per claim) | {d['b0x3_cost_per_claim']:.4f} | | | |"]
+        L += [""]
+    if "pooled" in a:
+        L += ["## Pooled over datasets (paired, exact McNemar)", "",
+              "| Change | Claims | Gained | Lost | p |", "|---|---|---|---|---|"]
+        L += [f"| {k} | {v['n']} | {v['gains']} | {v['losses']} | {v['p']} |" for k, v in a["pooled"].items()]
         L += [""]
     if "reliability" in a:
         L += ["## Run-to-run reliability", "", "| Config | Claims repeated | All repeats gave the same label |", "|---|---|---|"]
@@ -231,12 +282,16 @@ def to_markdown(a: dict[str, Any]) -> str:
 
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--runs", type=Path, required=True)
-    ap.add_argument("--gold", type=Path, required=True)
+    ap.add_argument("--runs", type=Path, nargs="+", required=True)
+    ap.add_argument("--gold", type=Path, nargs="+", required=True)
     ap.add_argument("--repeats", type=Path)
+    ap.add_argument("--vote-runs", type=Path, nargs="+", help="B0 runs with --repeats 3, for the B0x3 voting baseline")
+    ap.add_argument("--pooled", action="store_true", help="add paired comparisons pooled over datasets")
     ap.add_argument("--out", type=Path, required=True, help="markdown file to write (a .json is written beside it)")
     args = ap.parse_args(argv)
-    a = analyze(load_jsonl(args.runs), load_jsonl(args.gold), load_jsonl(args.repeats) if args.repeats else None)
+    cat = lambda paths: [row for path in paths for row in load_jsonl(path)]  # noqa: E731
+    a = analyze(cat(args.runs), cat(args.gold), load_jsonl(args.repeats) if args.repeats else None,
+                cat(args.vote_runs) if args.vote_runs else None, pooled=args.pooled)
     md = to_markdown(a)
     args.out.write_text(md)
     args.out.with_suffix(".json").write_text(json.dumps(a, indent=2, sort_keys=True) + "\n")

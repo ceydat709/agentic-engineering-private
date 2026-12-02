@@ -340,3 +340,11 @@ async def test_b4_runs_record_prompt_v3_and_notes(tmp_path):
     versions = {r["config_id"]: r["prompt_version"] for r in records}
     assert versions == {"B3": "v2", "B4": "v3.1"}
     assert all("note" in c for r in records for c in r["citations"])
+
+
+def test_vote_rules_fixed_before_the_test():
+    from bench.analyze import majority
+    assert majority(["Refuted", "Supported", "Refuted"], "Supported") == "Refuted"
+    assert majority(["Refuted", "Supported", "Conflicting"], "Supported") == "Supported"  # all differ: fallback
+    assert majority([None, "Refuted", "Refuted"], None) == "Refuted"                     # a failed repeat is skipped
+    assert majority([None, None, "Refuted"], None) is None                              # one vote is no majority

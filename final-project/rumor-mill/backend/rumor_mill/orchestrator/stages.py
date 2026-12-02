@@ -6,7 +6,7 @@ from __future__ import annotations
 import asyncio
 import json
 
-from ..agents.prompts import CONSENSUS_GUARD_NOTE, debate_instructions, system_prompt
+from ..agents.prompts import ADJUDICATION_VOTE_NOTE, CONSENSUS_GUARD_NOTE, debate_instructions, system_prompt
 from ..checks import corroboration_counts, run_hard_checks, validate_citations
 from ..events import (
     AgentFailed,
@@ -445,7 +445,41 @@ async def adjudicate(ctx: RunContext) -> None:
             break
         repairs -= 1
         note = f"Your verdict was rejected. These citations are invalid: {rejected}. Cite only eligible evidence IDs."
+    if ctx.verdict is not None and ctx.config.adjudication_votes > 1:
+        await _vote(ctx, consensus)
     _finished(ctx, Stage.ADJUDICATION, "completed" if ctx.verdict else "no_valid_verdict")
+
+
+async def _vote(ctx: RunContext, consensus: VerdictLabel | None) -> None:
+    """Self-consistent adjudication (B5). The verdict reached above (after any recheck
+    and the consensus guard) is the first vote; more independent verdicts are drawn on
+    the same evidence and debate. The majority label wins; if every vote differs, the
+    first verdict stands. A vote that asks for a recheck or cites invalid evidence
+    abstains. The tally goes into the verdict's qualifications, so the report shows it."""
+    votes = [ctx.verdict]
+    for _ in range(ctx.config.adjudication_votes - 1):
+        try:
+            out = await ctx.call(AgentRole.ADJUDICATOR, _adjudication_input(ctx, ADJUDICATION_VOTE_NOTE),
+                                 AdjudicatorOutput, Stage.ADJUDICATION, reserved=True)
+        except (AgentError, BudgetExhausted) as e:
+            _agent_failed(ctx, AgentRole.ADJUDICATOR, Stage.ADJUDICATION, e, will_continue=True)
+            break
+        if isinstance(out.output, RecheckDecision) or _check_verdict(ctx, out.output.verdict):
+            votes.append(None)  # abstains
+            continue
+        votes.append(out.output.verdict)
+    tally: dict[VerdictLabel, int] = {}
+    for v in votes:
+        if v is not None:
+            tally[v.label] = tally.get(v.label, 0) + 1
+    winner = max(tally, key=lambda lab: tally[lab])  # ties keep insertion order: the first verdict's label
+    if tally[winner] >= 2 and winner != ctx.verdict.label:
+        ctx.verdict = next(v for v in votes if v is not None and v.label == winner)
+    shown = ", ".join(str(v.label) if v is not None else "abstained" for v in votes)
+    ctx.verdict.qualifications.append(f"Adjudicator votes ({len(votes)}): {shown}.")
+    overruled = f"The Adjudicator overruled both investigators, who concluded {consensus}."
+    if consensus is not None and ctx.verdict.label != consensus and overruled not in ctx.verdict.qualifications:
+        ctx.verdict.qualifications.append(overruled)
 
 
 def single_agent_verdict(ctx: RunContext) -> None:

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Final benchmark of the improvement round: B0, B3 and B4 on the frozen test split
-# (50 FEVER + 50 AVeriTeC claims that were never used for tuning).
+# Final benchmark of the improvement round on the frozen test split (50 FEVER + 50 AVeriTeC
+# claims never used for tuning): B0, B3, B4 on both datasets, B5 on AVeriTeC, and the B0x3
+# voting baseline (B0 run 3 times per claim) on both. Rules fixed in plan/4 before results.
 #
 # Whoever runs this needs: the FEVER index (data/fever/fever.sqlite, or RUMOR_MILL_FEVER_DB),
 # backend/.venv set up (cd backend && uv sync --all-extras), and the OpenAI key loaded
@@ -24,9 +25,15 @@ PY=${PY:-backend/.venv/bin/python}
 PY="$(cd "$(dirname "$PY")" && pwd)/$(basename "$PY")"  # absolute, so it works from backend/ too
 DATASETS=${DATASETS:-"fever averitec"}
 CONCURRENCY=${CONCURRENCY:-4}
-CONFIGS=(B0 B3 B4)
-cap_for() {  # expected spend ~$2.5 FEVER / ~$4.5 AVeriTeC (150 runs each); plain function: macOS ships bash 3.2
-  if [[ $1 == fever ]]; then echo "${FEVER_CAP_USD:-4}"; else echo "${AVERITEC_CAP_USD:-7}"; fi
+# Plain functions, not associative arrays: macOS ships bash 3.2.
+configs_for() {  # B5 only on AVeriTeC (budget)
+  if [[ $1 == fever ]]; then echo "${FEVER_CONFIGS:-B0 B3 B4}"; else echo "${AVERITEC_CONFIGS:-B0 B3 B4 B5}"; fi
+}
+cap_for() {  # caps count earlier spend in the same folder. Expected: FEVER ~$2.5, AVeriTeC ~$4.3 + B5 ~$2.8
+  if [[ $1 == fever ]]; then echo "${FEVER_CAP_USD:-4}"; else echo "${AVERITEC_CAP_USD:-9}"; fi
+}
+vote_cap_for() {  # B0x3: 150 more B0 runs. Expected: FEVER ~$0.9, AVeriTeC ~$1.8
+  if [[ $1 == fever ]]; then echo "${FEVER_VOTE_CAP_USD:-2}"; else echo "${AVERITEC_VOTE_CAP_USD:-3}"; fi
 }
 export RUMOR_MILL_PRICE_INPUT_PER_MTOK=${RUMOR_MILL_PRICE_INPUT_PER_MTOK:-0.20}   # gpt-5.6-luna, Nov 2026
 export RUMOR_MILL_PRICE_OUTPUT_PER_MTOK=${RUMOR_MILL_PRICE_OUTPUT_PER_MTOK:-1.20}
@@ -59,17 +66,25 @@ for ds in $DATASETS; do
       $PY -m bench.fetch_averitec_store --claims bench/samples/averitec_test_claims.jsonl --dry-run || echo "(store check skipped: no network)"
     fi
   fi
-  cap=$(cap_for "$ds")
-  echo "== $ds: ${CONFIGS[*]} on 50 claims (cap \$$cap)"
-  $PY -m bench.harness --claims "bench/samples/${ds}_test_claims.jsonl" --configs "${CONFIGS[@]}" --split test \
+  cap=$(cap_for "$ds"); configs=$(configs_for "$ds")
+  echo "== $ds: $configs on 50 claims (cap \$$cap)"
+  # shellcheck disable=SC2086  # configs is a word list on purpose
+  $PY -m bench.harness --claims "bench/samples/${ds}_test_claims.jsonl" --configs $configs --split test \
     --retrieval "$retrieval" --llm "$LLM" --cap-usd "$cap" --concurrency "$CONCURRENCY" --out "$RAW/$ds"
+
+  vcap=$(vote_cap_for "$ds")
+  echo "== $ds: B0x3 voting baseline, B0 three times per claim (cap \$$vcap)"
+  $PY -m bench.harness --claims "bench/samples/${ds}_test_claims.jsonl" --configs B0 --repeats 3 --split test \
+    --retrieval "$retrieval" --llm "$LLM" --cap-usd "$vcap" --concurrency "$CONCURRENCY" --out "$RAW/${ds}-b0x3"
 
   echo "== $ds: score and analyse"
   out="$RESULTS/$ds"; mkdir -p "$out"
   cp "$RAW/$ds/runs.jsonl" "$out/runs.jsonl"
+  cp "$RAW/${ds}-b0x3/runs.jsonl" "$out/b0x3_runs.jsonl"
   cp "bench/samples/${ds}_test_gold.jsonl" "$out/gold.jsonl"
   $PY -m bench.scorer --runs "$out/runs.jsonl" --gold "$out/gold.jsonl" --out "$out" > /dev/null
-  $PY -m bench.analyze --runs "$out/runs.jsonl" --gold "$out/gold.jsonl" --out "$out/analysis.md" > /dev/null
+  $PY -m bench.analyze --runs "$out/runs.jsonl" --gold "$out/gold.jsonl" --vote-runs "$out/b0x3_runs.jsonl" \
+    --out "$out/analysis.md" > /dev/null
 
   if [[ $LLM == openai ]]; then
     zip_path="$HOME/Desktop/test_runs_${ds}.zip"
@@ -79,10 +94,18 @@ for ds in $DATASETS; do
   fi
 done
 
+if [[ -f $RESULTS/fever/runs.jsonl && -f $RESULTS/averitec/runs.jsonl ]]; then
+  echo "== both datasets: pooled analysis"
+  $PY -m bench.analyze --runs "$RESULTS/fever/runs.jsonl" "$RESULTS/averitec/runs.jsonl" \
+    --gold "$RESULTS/fever/gold.jsonl" "$RESULTS/averitec/gold.jsonl" \
+    --vote-runs "$RESULTS/fever/b0x3_runs.jsonl" "$RESULTS/averitec/b0x3_runs.jsonl" --pooled \
+    --out "$RESULTS/analysis_pooled.md" > /dev/null
+fi
+
 if [[ $LLM != openai ]]; then
   echo; echo "Dry run OK: pipeline works end to end. Results (fake) in $RESULTS/"; exit 0
 fi
 echo
 echo "Done. Spend per dataset is in $RAW/*/summary.json."
 echo "Send the zip(s) on your Desktop to Ceyda, then commit the results:"
-echo "  git add bench/results/test && git commit -m 'Final test benchmark ($DATASETS): B0, B3, B4' && git pull --rebase && git push"
+echo "  git add bench/results/test && git commit -m 'Final test benchmark ($DATASETS)' && git pull --rebase && git push"
