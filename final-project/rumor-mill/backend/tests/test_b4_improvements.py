@@ -1,0 +1,81 @@
+"""B4 (target: fake): the improvement-round config. B3 + v3 prompts (question-driven
+Research, a Skeptic that searches differently) + the consensus guard on the
+Adjudicator. B0-B3 must be unchanged."""
+
+from __future__ import annotations
+
+import pytest
+
+from rumor_mill.agents.prompts import PROMPT_VERSIONS, SYSTEM, SYSTEM_V3
+from rumor_mill.orchestrator import run_investigation
+from rumor_mill.schemas import AgentRole, ConfigId, InvestigationStatus, RunConfig
+from rumor_mill.store import Store, make_engine
+from tests.fakes import adjudicator, agent, debater, default_corpus, default_llm, dump, investigator
+
+CLAIM = "The Great Wall of China is visible from space with the naked eye."
+OVERRULED = "overruled both investigators"
+
+
+@pytest.fixture
+def store():
+    return Store(make_engine("sqlite://"))
+
+
+async def run(store, config, **script):
+    llm = default_llm(**script)
+    res = await run_investigation(CLAIM, RunConfig(config_id=config), default_corpus(), llm, store)
+    assert res.status == InvestigationStatus.COMPLETED, dump(store, res.investigation_id)
+    return res, llm
+
+
+def test_only_b4_uses_v3_prompts():
+    assert PROMPT_VERSIONS[ConfigId.B4] == "v3"
+    assert all(PROMPT_VERSIONS[c] == "v2" for c in (ConfigId.B0, ConfigId.B1, ConfigId.B2, ConfigId.B3))
+    for role in (AgentRole.SINGLE, AgentRole.SOURCE_EVALUATOR, AgentRole.CLAIM_EXTRACTOR):
+        assert SYSTEM_V3[role] == SYSTEM[role]  # roles the round didn't touch
+
+
+def test_b4_is_b3_plus_the_guard():
+    b3, b4 = RunConfig(config_id=ConfigId.B3), RunConfig(config_id=ConfigId.B4)
+    assert (b4.multi_agent, b4.debate, b4.source_evaluator) == (b3.multi_agent, b3.debate, b3.source_evaluator)
+    assert b4.consensus_guard and not b3.consensus_guard
+
+
+async def test_b4_agents_get_v3_prompts_and_b3_agents_do_not(store):
+    _, llm4 = await run(store, ConfigId.B4)
+    _, llm3 = await run(store, ConfigId.B3)
+    research4 = llm4.calls_for(AgentRole.RESEARCH)[0].messages[0].content
+    skeptic4 = llm4.calls_for(AgentRole.SKEPTIC)[0].messages[0].content
+    assert "Verification questions" in research4 and "search DIFFERENTLY" in skeptic4
+    assert "that label is your default" in llm4.calls_for(AgentRole.ADJUDICATOR)[0].messages[0].content
+    assert llm3.calls_for(AgentRole.RESEARCH)[0].messages[0].content == SYSTEM[AgentRole.RESEARCH]
+
+
+async def test_guard_sends_an_override_back_and_accepts_the_consensus(store):
+    # Both investigators conclude refuted (default fakes); the Adjudicator first says supported.
+    res, llm = await run(store, ConfigId.B4, **{AgentRole.ADJUDICATOR: iter([adjudicator("supported"), adjudicator("refuted")])})
+    calls = llm.calls_for(AgentRole.ADJUDICATOR)
+    assert len(calls) == 2 and "Both investigators ended the debate at refuted" in calls[1].text()
+    assert res.verdict.label == "refuted"
+    assert not any(OVERRULED in q for q in res.verdict.qualifications)
+
+
+async def test_guard_keeps_an_insisted_override_but_says_so(store):
+    res, llm = await run(store, ConfigId.B4, **{AgentRole.ADJUDICATOR: iter([adjudicator("supported")] * 2)})
+    assert len(llm.calls_for(AgentRole.ADJUDICATOR)) == 2
+    assert res.verdict.label == "supported"
+    assert any(OVERRULED in q and "refuted" in q for q in res.verdict.qualifications)
+
+
+async def test_no_guard_in_b3(store):
+    res, llm = await run(store, ConfigId.B3, **{AgentRole.ADJUDICATOR: iter([adjudicator("supported")])})
+    assert len(llm.calls_for(AgentRole.ADJUDICATOR)) == 1 and res.verdict.label == "supported"
+
+
+async def test_no_guard_when_the_investigators_disagree(store):
+    res, llm = await run(store, ConfigId.B4, **{
+        AgentRole.SKEPTIC: agent(investigator("great wall myth orbit", "supports", "supported"), debater(["none"])),
+        AgentRole.ADJUDICATOR: iter([adjudicator("conflicting_evidence")]),
+    })
+    assert len(llm.calls_for(AgentRole.ADJUDICATOR)) == 1
+    assert res.verdict.label == "conflicting_evidence"

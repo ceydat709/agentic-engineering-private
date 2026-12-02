@@ -311,3 +311,32 @@ def test_committed_analysis_regenerates_from_recorded_runs(tmp_path):
     a = json.loads(out.with_suffix(".json").read_text())
     for row in json.loads((res / "heldout" / "results.json").read_text())["rows"]:
         assert a["datasets"][row["dataset"]]["accuracy"][row["config"]] / row["n"] == pytest.approx(row["accuracy"])
+
+
+def test_adding_a_test_split_never_rewrites_frozen_samples(tmp_path, monkeypatch):
+    from bench import make_samples
+    monkeypatch.setattr(make_samples, "OUT", tmp_path)
+    claims = lambda s: [{"claim_id": s, "dataset": "fever", "claim": s}]  # noqa: E731
+    gold = lambda s: [{"claim_id": s, "dataset": "fever", "label": "SUPPORTS"}]  # noqa: E731
+    result = {"dev": (claims("d"), gold("d")), "test": (claims("t"), gold("t"))}
+    make_samples.write("fever", {"dev": result["dev"]})                      # the frozen split
+    make_samples.write("fever", result, only={"test"})                       # adds test, dev unchanged
+    assert (tmp_path / "fever_test_claims.jsonl").exists()
+    changed = {"dev": (claims("x"), gold("x")), "test": result["test"]}
+    with pytest.raises(SystemExit, match="would change"):
+        make_samples.write("fever", changed, only={"test"})
+    assert "\"d\"" in (tmp_path / "fever_dev_claims.jsonl").read_text()     # frozen file untouched
+
+
+def test_averitec_question_is_the_agents_question_when_it_recorded_one():
+    assert scorer.evidence_question({"note": "Did Biden say it?", "query": "biden quote"}) == "Did Biden say it?"
+    assert scorer.evidence_question({"note": "relevant quote", "query": "biden quote"}) == "biden quote"
+    assert scorer.evidence_question({"query": "biden quote"}) == "biden quote"
+    assert scorer.evidence_question({}) == ""
+
+
+async def test_b4_runs_record_prompt_v3_and_notes(tmp_path):
+    _, records, _ = await bench(tmp_path, configs=[ConfigId.B3, ConfigId.B4])
+    versions = {r["config_id"]: r["prompt_version"] for r in records}
+    assert versions == {"B3": "v2", "B4": "v3"}
+    assert all("note" in c for r in records for c in r["citations"])

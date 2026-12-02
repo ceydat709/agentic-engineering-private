@@ -93,6 +93,8 @@ class ConfigId(StrEnum):
     B1 = "B1"  # research + skeptic + adjudicator
     B2 = "B2"  # B1 + debate
     B3 = "B3"  # B2 + source evaluator (full Rumor Mill; the app uses this)
+    # Improvement round (Dec 2026), from the held-out analysis; tuned on dev only:
+    B4 = "B4"  # B3 + v3 prompts (question-driven Research, diversified Skeptic) + consensus guard
 
 
 # ---------------------------------------------------------------------------
@@ -131,11 +133,16 @@ class RunConfig(_Model):
 
     @property
     def debate(self) -> bool:
-        return self.config_id in (ConfigId.B2, ConfigId.B3)
+        return self.config_id in (ConfigId.B2, ConfigId.B3, ConfigId.B4)
 
     @property
     def source_evaluator(self) -> bool:
-        return self.config_id == ConfigId.B3
+        return self.config_id in (ConfigId.B3, ConfigId.B4)
+
+    @property
+    def consensus_guard(self) -> bool:
+        """The Adjudicator must justify overruling a unanimous debate (B4)."""
+        return self.config_id == ConfigId.B4
 
 
 # ---------------------------------------------------------------------------

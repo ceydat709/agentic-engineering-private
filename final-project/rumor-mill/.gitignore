@@ -12,3 +12,4 @@ dist/
 *.tsbuildinfo
 test-results/
 playwright-report/
+bench/runs/dry/
