@@ -43,3 +43,35 @@ investigators disagree or in B3).
 - [ ] Final run on the test split, one dataset per machine if needed: `DATASETS=averitec bash bench/run_final.sh` (Ceyda's Mac, ~$4.50, cap $7) and `DATASETS=fever bash bench/run_final.sh` (machine with the FEVER index, ~$2.50, cap $4). Each pushes `bench/results/test/<dataset>/` and leaves `test_runs_<dataset>.zip` on the Desktop.
 - [ ] Analysis of B0 vs B3 vs B4 on the test split; update findings and slides.
 - [ ] If B4 wins, decide whether the live demo uses B4 (the API defaults to B3).
+
+## Experiment 2: is it the agents, or just more compute? (rules fixed Dec 1, ~22:00, before results)
+
+Why: published work finds that most gains credited to multi-agent debate come from majority
+voting, and that debate rarely beats self-consistency at equal compute (Choi et al., NeurIPS 2025,
+"Debate or Vote"; Zhang et al. 2025, "Stop Overvaluing Multi-Agent Debate"; Smit et al., ICML 2024).
+B3 costs 2.4-3.5x B0, so "B3 beats B0" could be compute alone. Voting is also the strongest
+improvement the literature supports within our rules (one model; mixing models is not allowed).
+
+Disclosure: before these rules were written, partial accuracies of B0, B3 and B4 on the first 20 AVeriTeC
+test claims had been looked at (B0 10, B3 12, B4 12). No B5, B0x3 or ENS result existed.
+
+Systems (code: `bench/analyze.py`, `orchestrator/stages.py::_vote`; tests in `test_b4_improvements.py`, `test_bench.py`):
+- **B0x3**: the single agent run 3 independent times per claim; majority of the three benchmark labels;
+  if all three differ, the first run's. Failed repeats are skipped; with none left, the claim is wrong.
+  About the same cost as one B3 run.
+- **B5**: B4 + 3 independent Adjudicator verdicts on the same evidence and debate; majority label wins;
+  if all differ, the first (guarded) verdict stands; a vote that asks for a recheck or cites invalid
+  evidence abstains. AVeriTeC only (budget).
+- **ENS**: majority of B0, B3 and B4's benchmark labels on each claim; if all differ, B4's. No new runs.
+
+Tests (paired, exact two-sided McNemar on claims; the three primary tests Holm-corrected at 0.05):
+1. **Primary: B0x3 vs B3**, pooled over FEVER + AVeriTeC (100 claims).
+2. B4 vs B5 on AVeriTeC (50 claims).
+3. ENS vs B4, pooled (100 claims).
+Everything else (B0x3 vs B4/B5, per-dataset splits, cost, latency) is reported as descriptive.
+Differences that don't survive correction are reported as directions with their counts, not as findings.
+
+No change to any config, prompt, vote rule or test after this commit.
+
+Runs: `DATASETS=averitec bash bench/run_final.sh` (adds B5 and B0x3 to the finished B0/B3/B4 runs) and
+`DATASETS=fever bash bench/run_final.sh`; the pooled table is `bench/results/test/analysis_pooled.md`.

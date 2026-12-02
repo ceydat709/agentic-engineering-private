@@ -95,6 +95,7 @@ class ConfigId(StrEnum):
     B3 = "B3"  # B2 + source evaluator (full Rumor Mill; the app uses this)
     # Improvement round (Dec 2026), from the held-out analysis; tuned on dev only:
     B4 = "B4"  # B3 + v3 prompts (question-driven Research, diversified Skeptic) + consensus guard
+    B5 = "B5"  # B4 + self-consistent adjudication: 3 independent verdicts, majority wins
 
 
 # ---------------------------------------------------------------------------
@@ -133,16 +134,21 @@ class RunConfig(_Model):
 
     @property
     def debate(self) -> bool:
-        return self.config_id in (ConfigId.B2, ConfigId.B3, ConfigId.B4)
+        return self.config_id in (ConfigId.B2, ConfigId.B3, ConfigId.B4, ConfigId.B5)
 
     @property
     def source_evaluator(self) -> bool:
-        return self.config_id in (ConfigId.B3, ConfigId.B4)
+        return self.config_id in (ConfigId.B3, ConfigId.B4, ConfigId.B5)
 
     @property
     def consensus_guard(self) -> bool:
         """The Adjudicator must justify overruling a unanimous debate (B4)."""
-        return self.config_id == ConfigId.B4
+        return self.config_id in (ConfigId.B4, ConfigId.B5)
+
+    @property
+    def adjudication_votes(self) -> int:
+        """Independent Adjudicator verdicts per run; the majority label wins (B5)."""
+        return 3 if self.config_id == ConfigId.B5 else 1
 
 
 # ---------------------------------------------------------------------------
