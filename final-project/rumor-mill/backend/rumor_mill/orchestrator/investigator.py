@@ -11,7 +11,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass, field
 
-from ..agents.prompts import SYSTEM
+from ..agents.prompts import system_prompt
 from ..checks.hard import find_span
 from ..events import DocumentRetrieved, EventType, EvidenceAdded, SearchHit, SearchIssued
 from ..llm import Message
@@ -169,7 +169,7 @@ async def run_investigator(
         if not ctx.retrieval_open(stage):
             break
         user.append(await _search(ctx, agent, stage, q, st))
-    messages = [Message("system", SYSTEM[agent]), Message("user", "\n\n".join(user))]
+    messages = [Message("system", system_prompt(agent, ctx.config)), Message("user", "\n\n".join(user))]
 
     violations = 0
     max_calls = budget.searches + budget.documents + 4

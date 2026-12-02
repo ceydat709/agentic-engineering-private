@@ -101,6 +101,8 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--claims", nargs="*", type=Path,
                     default=sorted(SAMPLES.glob("averitec_*_claims.jsonl")), help="claims files to cover")
     ap.add_argument("--out", type=Path, default=OUT)
+    ap.add_argument("--dry-run", action="store_true",
+                    help="only check that every claim is in the store and report the download size")
     args = ap.parse_args(argv)
 
     ids = sorted({json.loads(line)["claim_id"] for f in args.claims for line in f.read_text().split("\n") if line.strip()},
@@ -113,6 +115,9 @@ def main(argv: list[str] | None = None) -> None:
     todo = [i for i in ids if not ((args.out / f"{i}.json").exists()
                                    and (args.out / f"{i}.json").stat().st_size == index[i]["usize"])]
     total = sum(index[i]["csize"] for i in todo)
+    if args.dry_run:
+        print(f"{len(ids)} claims, all in the store; {len(todo)} to download ({total / 1e9:.2f} GB)")
+        return
     print(f"{len(ids)} claims needed, {len(ids) - len(todo)} already present; downloading {total / 1e9:.2f} GB", flush=True)
     for k, i in enumerate(todo, 1):
         fetch_member(URL, index[i], args.out / f"{i}.json")

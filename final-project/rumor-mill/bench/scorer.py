@@ -108,8 +108,10 @@ def fever_score(rec: dict[str, Any], gold: dict[str, Any]) -> bool:
 # "question answer"; NLTK METEOR between every predicted and gold item; Hungarian
 # matching; only the first 10 predicted items; summed score / number of gold items.
 # A claim counts if that score is > 0.25 and the label is right.
-# Our evidence has no questions, so the question is the search query that found the
-# cited source (recorded by the harness) and the answer is the quoted passage.
+# The answer is the quoted passage. The question is the agent's own verification
+# question when it recorded one (B4's v3 prompts ask for it in the evidence note; a
+# note counts only if it is a question, i.e. ends with "?"), otherwise the search
+# query that found the cited source. The same rule applies to every config.
 AVERITEC_MAX_PAIRS = 10
 AVERITEC_CUTOFF = 0.25
 Metric = Callable[[str, str], float]
@@ -140,9 +142,14 @@ def hungarian_score(pred: list[str], gold: list[str], metric: Metric) -> float:
     return sum(m[r][c] for r, c in zip(rows, cols)) / len(gold)
 
 
+def evidence_question(c: dict[str, Any]) -> str:
+    note = (c.get("note") or "").strip()
+    return note if note.endswith("?") else (c.get("query") or "")
+
+
 def averitec_evidence(rec: dict[str, Any]) -> list[str]:
-    """Cited evidence as official "question answer" strings (empty question if no query was recorded)."""
-    return [f"{c.get('query') or ''} {c.get('quote') or ''}" for c in rec["citations"]]
+    """Cited evidence as official "question answer" strings (empty question if neither was recorded)."""
+    return [f"{evidence_question(c)} {c.get('quote') or ''}" for c in rec["citations"]]
 
 
 def averitec_qa_score(rec: dict[str, Any], gold: dict[str, Any], metric: Metric) -> float:
@@ -232,16 +239,20 @@ def score(runs: list[dict[str, Any]], gold_rows: list[dict[str, Any]], metric: M
         if len(labels) > 1:
             reliability.append({"dataset": ds, "config": cfg, "claim_id": cid, "runs": len(labels),
                                 "agreement": round(max(labels.count(x) for x in labels) / len(labels), 4)})
+    notes = [
+        "Runs without a verdict (failed or inconclusive) count as wrong, never dropped.",
+        "Cost includes every attempt, including failed ones that were rerun.",
+        "FEVER: Conflicting Evidence maps to NOT ENOUGH INFO; label_mapping_applied counts those runs.",
+        "AVeriTeC score: official 2024 metric (Q+A Hungarian METEOR > 0.25 and correct label). "
+        "Our evidence has no questions, so each item is (search query that found the source, quoted passage).",
+    ]
+    if any(evidence_question(c) != (c.get("query") or "") for r in finals for c in r["citations"]):
+        notes.append("Where an agent recorded the verification question a passage answers (B4), that "
+                     "question replaces the search query in the AVeriTeC score.")
     return {
         "rows": rows,
         "reliability": reliability,
-        "notes": [
-            "Runs without a verdict (failed or inconclusive) count as wrong, never dropped.",
-            "Cost includes every attempt, including failed ones that were rerun.",
-            "FEVER: Conflicting Evidence maps to NOT ENOUGH INFO; label_mapping_applied counts those runs.",
-            "AVeriTeC score: official 2024 metric (Q+A Hungarian METEOR > 0.25 and correct label). "
-            "Our evidence has no questions, so each item is (search query that found the source, quoted passage).",
-        ],
+        "notes": notes,
     }
 
 

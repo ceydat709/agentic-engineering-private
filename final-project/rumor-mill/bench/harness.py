@@ -36,7 +36,7 @@ from typing import Any, Callable
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "backend"))
 
-from rumor_mill.agents.prompts import PROMPT_VERSION  # noqa: E402
+from rumor_mill.agents.prompts import PROMPT_VERSIONS  # noqa: E402
 from rumor_mill.events import EventType  # noqa: E402
 from rumor_mill.llm import CostMeter, LLMClient, Prices  # noqa: E402
 from rumor_mill.orchestrator import run_investigation  # noqa: E402
@@ -144,6 +144,7 @@ def _run_record(store: Store, inv_id: str, job: Job, run_config: RunConfig, retr
                 ([] if ev.location.sentence_id is None else [ev.location.sentence_id]),
                 "stance": ev.stance,
                 "quote": ev.quote,
+                "note": ev.note,  # B4 (v3 prompts): the verification question this passage answers
                 "query": query_for_source.get((str(ev.retrieved_by), ev.source_id),
                                               query_for_source.get(("", ev.source_id))),
             })
@@ -171,7 +172,7 @@ def _run_record(store: Store, inv_id: str, job: Job, run_config: RunConfig, retr
         "usage": usage,
         "latency_seconds": round(latency, 3),
         "model": run_config.model,
-        "prompt_version": PROMPT_VERSION,
+        "prompt_version": run_config.prompt_version,
         "retrieval": {"adapter": retrieval.name, "limits": run_config.limits.model_dump()},
         "seed": run_config.seed,
         "finished_at": datetime.now(UTC).isoformat(),
@@ -227,7 +228,7 @@ async def run_benchmark(
             retrieval = retrieval_factory(job.claim)
             if getattr(retrieval, "live", False):
                 raise RuntimeError("benchmark runs must not use live retrieval (FR-28)")
-            run_config = RunConfig(config_id=job.config_id, model=model, prompt_version=PROMPT_VERSION, seed=seed)
+            run_config = RunConfig(config_id=job.config_id, model=model, prompt_version=PROMPT_VERSIONS[job.config_id], seed=seed)
             attempt = attempts.get(job.key, 0) + 1
             inv_id = f"bench_{job.key.replace(':', '_')}_a{attempt}"
             t0 = time.monotonic()
@@ -300,7 +301,7 @@ def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--claims", type=Path, required=True, help="JSONL of {claim_id, dataset, claim[, claim_date]}; no labels")
     ap.add_argument("--configs", nargs="+", default=["B0", "B1", "B2", "B3"], choices=[c.value for c in ConfigId])
-    ap.add_argument("--split", required=True, choices=["dev", "heldout"])
+    ap.add_argument("--split", required=True, choices=["dev", "heldout", "test"])
     ap.add_argument("--retrieval", default="fake", choices=["fake", "fever", "averitec"])
     ap.add_argument("--llm", default="fake", choices=["fake", "openai"])
     ap.add_argument("--model", default="gpt-5.6-luna")

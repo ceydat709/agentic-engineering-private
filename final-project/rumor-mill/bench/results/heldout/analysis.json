@@ -1,4 +1,10 @@
 {
+  "configs": [
+    "B0",
+    "B1",
+    "B2",
+    "B3"
+  ],
   "datasets": {
     "averitec": {
       "accuracy": {
@@ -367,6 +373,10 @@
       }
     }
   },
+  "debate_configs": [
+    "B2",
+    "B3"
+  ],
   "reliability": {
     "B0": {
       "all_runs_agree": 3,

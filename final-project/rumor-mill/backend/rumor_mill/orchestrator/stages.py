@@ -6,7 +6,7 @@ from __future__ import annotations
 import asyncio
 import json
 
-from ..agents.prompts import DEBATE_INSTRUCTIONS, SYSTEM
+from ..agents.prompts import CONSENSUS_GUARD_NOTE, DEBATE_INSTRUCTIONS, system_prompt
 from ..checks import corroboration_counts, run_hard_checks, validate_citations
 from ..events import (
     AgentFailed,
@@ -180,7 +180,7 @@ async def evaluate(ctx: RunContext, round: int | None = None) -> None:
     if ctx.config.source_evaluator and eligible_new:
         try:
             out = await ctx.call(AgentRole.SOURCE_EVALUATOR, [
-                Message("system", SYSTEM[AgentRole.SOURCE_EVALUATOR]),
+                Message("system", system_prompt(AgentRole.SOURCE_EVALUATOR, ctx.config)),
                 Message("user", f"<claim>{fence(ctx.claim)}</claim>\n\nRate these evidence items:\n{evidence_block(ctx, eligible_new)}"),
             ], EvaluationOutput, Stage.EVALUATION)
             wanted = {e.id for e in eligible_new}
@@ -254,7 +254,7 @@ async def _debate_turn(ctx: RunContext, agent: AgentRole, other: AgentRole, rnd:
     instructions = DEBATE_INSTRUCTIONS.format(round=rnd, max_rounds=lim.debate_rounds, target=other, followups=lim.debate_followup_searches)
     try:
         m = await ctx.call(agent, [
-            Message("system", SYSTEM[agent]),
+            Message("system", system_prompt(agent, ctx.config)),
             Message("user", f"<claim>{fence(ctx.claim)}</claim>\n\n{_debate_context(ctx, agent, other)}\n\n{instructions}"),
         ], DebateMessage, Stage.DEBATE)
     except (AgentError, BudgetExhausted) as e:
@@ -351,7 +351,7 @@ def _adjudication_input(ctx: RunContext, note: str = "") -> list[Message]:
         parts.append(f'<peer_message round="{rnd}" id="{mid}" from="{m.sender}" untrusted="true">{fence(m.model_dump_json())}</peer_message>')
     if note:
         parts.append(note)
-    return [Message("system", SYSTEM[AgentRole.ADJUDICATOR]), Message("user", "\n\n".join(parts))]
+    return [Message("system", system_prompt(AgentRole.ADJUDICATOR, ctx.config)), Message("user", "\n\n".join(parts))]
 
 
 def _check_verdict(ctx: RunContext, v: Verdict) -> list[tuple[str, str]]:
@@ -386,14 +386,26 @@ async def _recheck(ctx: RunContext, queries: list[str]) -> None:
     await evaluate(ctx)
 
 
+def _consensus(ctx: RunContext) -> VerdictLabel | None:
+    """The label both investigators ended the debate on, if they agree."""
+    labels = [ctx.positions[a].label for a in (AgentRole.RESEARCH, AgentRole.SKEPTIC) if a in ctx.positions]
+    return labels[0] if len(labels) == 2 and labels[0] == labels[1] else None
+
+
 async def adjudicate(ctx: RunContext) -> None:
     """Verdict, or one recheck then a verdict. Invalid output gets one repair
     attempt; a verdict whose citations don't all resolve gets one more; then
-    the run is inconclusive (FR-9, FR-19)."""
+    the run is inconclusive (FR-9, FR-19).
+
+    Consensus guard (B4): a verdict that overrules a unanimous debate is sent
+    back once with a request to justify it. If the Adjudicator still overrules,
+    the verdict stands but says so in its qualifications, so the report shows it."""
     _started(ctx, Stage.ADJUDICATION)
     rechecks_left = ctx.config.limits.rechecks
     note = ""
     repairs = 1
+    consensus = _consensus(ctx) if ctx.config.consensus_guard else None
+    guard_asked = False
     while True:
         try:
             out = await ctx.call(AgentRole.ADJUDICATOR, _adjudication_input(ctx, note), AdjudicatorOutput, Stage.ADJUDICATION, reserved=True)
@@ -419,6 +431,13 @@ async def adjudicate(ctx: RunContext) -> None:
         verdict = out.output.verdict
         rejected = _check_verdict(ctx, verdict)
         if not rejected:
+            if consensus is not None and verdict.label != consensus:
+                if not guard_asked:
+                    guard_asked = True
+                    note = CONSENSUS_GUARD_NOTE.format(consensus=str(consensus), label=str(verdict.label))
+                    continue
+                verdict.qualifications.append(
+                    f"The Adjudicator overruled both investigators, who concluded {consensus}.")
             ctx.verdict = verdict
             break
         if repairs == 0:
