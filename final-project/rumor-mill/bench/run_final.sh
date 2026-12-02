@@ -7,7 +7,8 @@
 # in this shell without echoing it:
 #     read -rs "OPENAI_API_KEY?OpenAI key: " && export OPENAI_API_KEY      (zsh)
 # Then, from final-project/rumor-mill:
-#     bash bench/run_final.sh
+#     bash bench/run_final.sh                      # both datasets
+#     DATASETS=averitec bash bench/run_final.sh    # one dataset (e.g. FEVER on the machine with its index)
 #
 # It runs the tests, downloads the AVeriTeC knowledge store for the test claims (~1.2 GB),
 # runs both datasets with spending caps, scores, analyses, and zips the raw event logs.
@@ -19,63 +20,69 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-PY=backend/.venv/bin/python
-FEVER_CAP=${FEVER_CAP_USD:-4}        # expected ~$2.5 (150 runs)
-AVERITEC_CAP=${AVERITEC_CAP_USD:-7}  # expected ~$4.5 (150 runs)
+PY=${PY:-backend/.venv/bin/python}
+PY="$(cd "$(dirname "$PY")" && pwd)/$(basename "$PY")"  # absolute, so it works from backend/ too
+DATASETS=${DATASETS:-"fever averitec"}
 CONCURRENCY=${CONCURRENCY:-4}
 CONFIGS=(B0 B3 B4)
-if [[ ${DRY_RUN:-0} == 1 ]]; then
-  echo "DRY RUN: fake model, fake retrieval, results in bench/runs/dry/ (nothing to commit)"
-  LLM=fake; FEVER_RETRIEVAL=fake; AVERITEC_RETRIEVAL=fake; RAW=bench/runs/dry/raw; RESULTS=bench/runs/dry/results
-else
-  LLM=openai; FEVER_RETRIEVAL=fever; AVERITEC_RETRIEVAL=averitec; RAW=bench/runs/raw/test; RESULTS=bench/results/test
-fi
+cap_for() {  # expected spend ~$2.5 FEVER / ~$4.5 AVeriTeC (150 runs each); plain function: macOS ships bash 3.2
+  if [[ $1 == fever ]]; then echo "${FEVER_CAP_USD:-4}"; else echo "${AVERITEC_CAP_USD:-7}"; fi
+}
 export RUMOR_MILL_PRICE_INPUT_PER_MTOK=${RUMOR_MILL_PRICE_INPUT_PER_MTOK:-0.20}   # gpt-5.6-luna, Nov 2026
 export RUMOR_MILL_PRICE_OUTPUT_PER_MTOK=${RUMOR_MILL_PRICE_OUTPUT_PER_MTOK:-1.20}
 
-for f in bench/samples/fever_test_claims.jsonl bench/samples/averitec_test_claims.jsonl; do
-  [[ -f $f ]] || { echo "missing $f: pull main first"; exit 1; }
-done
-if [[ $LLM == openai ]]; then
+if [[ ${DRY_RUN:-0} == 1 ]]; then
+  echo "DRY RUN: fake model, fake retrieval, results in bench/runs/dry/ (nothing to commit)"
+  LLM=fake; RAW=bench/runs/dry/raw; RESULTS=bench/runs/dry/results
+else
+  LLM=openai; RAW=bench/runs/raw/test; RESULTS=bench/results/test
   : "${OPENAI_API_KEY:?Load the key first (see the top of this script). It is never written to a file.}"
+fi
+for ds in $DATASETS; do
+  [[ $ds == fever || $ds == averitec ]] || { echo "unknown dataset $ds"; exit 1; }
+  [[ -f bench/samples/${ds}_test_claims.jsonl ]] || { echo "missing ${ds} test split: pull main first"; exit 1; }
+done
+if [[ $LLM == openai && " $DATASETS " == *" fever "* ]]; then
   [[ -f ${RUMOR_MILL_FEVER_DB:-data/fever/fever.sqlite} ]] || { echo "FEVER index not found (README: Benchmark > Data)"; exit 1; }
 fi
 
-echo "== 1/6 tests (no API calls)"
-(cd backend && .venv/bin/pytest -q)
+echo "== tests (no API calls)"
+(cd backend && "$PY" -m pytest -q)
 
-echo "== 2/6 AVeriTeC knowledge store for the test claims"
-if [[ $LLM == openai ]]; then
-  $PY -m bench.fetch_averitec_store --claims bench/samples/averitec_test_claims.jsonl
-else
-  $PY -m bench.fetch_averitec_store --claims bench/samples/averitec_test_claims.jsonl --dry-run
-fi
+for ds in $DATASETS; do
+  retrieval=$ds; [[ $LLM == fake ]] && retrieval=fake
+  if [[ $ds == averitec ]]; then
+    echo "== AVeriTeC knowledge store for the test claims"
+    if [[ $LLM == openai ]]; then
+      $PY -m bench.fetch_averitec_store --claims bench/samples/averitec_test_claims.jsonl
+    else
+      $PY -m bench.fetch_averitec_store --claims bench/samples/averitec_test_claims.jsonl --dry-run || echo "(store check skipped: no network)"
+    fi
+  fi
+  cap=$(cap_for "$ds")
+  echo "== $ds: ${CONFIGS[*]} on 50 claims (cap \$$cap)"
+  $PY -m bench.harness --claims "bench/samples/${ds}_test_claims.jsonl" --configs "${CONFIGS[@]}" --split test \
+    --retrieval "$retrieval" --llm "$LLM" --cap-usd "$cap" --concurrency "$CONCURRENCY" --out "$RAW/$ds"
 
-echo "== 3/6 FEVER: ${CONFIGS[*]} on 50 claims (cap \$$FEVER_CAP)"
-$PY -m bench.harness --claims bench/samples/fever_test_claims.jsonl --configs "${CONFIGS[@]}" --split test \
-  --retrieval "$FEVER_RETRIEVAL" --llm "$LLM" --cap-usd "$FEVER_CAP" --concurrency "$CONCURRENCY" --out "$RAW/fever"
+  echo "== $ds: score and analyse"
+  out="$RESULTS/$ds"; mkdir -p "$out"
+  cp "$RAW/$ds/runs.jsonl" "$out/runs.jsonl"
+  cp "bench/samples/${ds}_test_gold.jsonl" "$out/gold.jsonl"
+  $PY -m bench.scorer --runs "$out/runs.jsonl" --gold "$out/gold.jsonl" --out "$out" > /dev/null
+  $PY -m bench.analyze --runs "$out/runs.jsonl" --gold "$out/gold.jsonl" --out "$out/analysis.md" > /dev/null
 
-echo "== 4/6 AVeriTeC: ${CONFIGS[*]} on 50 claims (cap \$$AVERITEC_CAP)"
-$PY -m bench.harness --claims bench/samples/averitec_test_claims.jsonl --configs "${CONFIGS[@]}" --split test \
-  --retrieval "$AVERITEC_RETRIEVAL" --llm "$LLM" --cap-usd "$AVERITEC_CAP" --concurrency "$CONCURRENCY" --out "$RAW/averitec"
-
-echo "== 5/6 score and analyse"
-mkdir -p "$RESULTS"
-cat "$RAW/fever/runs.jsonl" "$RAW/averitec/runs.jsonl" > "$RESULTS/runs.jsonl"
-cat bench/samples/fever_test_gold.jsonl bench/samples/averitec_test_gold.jsonl > "$RESULTS/gold.jsonl"
-$PY -m bench.scorer --runs "$RESULTS/runs.jsonl" --gold "$RESULTS/gold.jsonl" --out "$RESULTS" > /dev/null
-$PY -m bench.analyze --runs "$RESULTS/runs.jsonl" --gold "$RESULTS/gold.jsonl" --out "$RESULTS/analysis.md" > /dev/null
+  if [[ $LLM == openai ]]; then
+    zip_path="$HOME/Desktop/test_runs_${ds}.zip"
+    cp "$RAW/$ds/runs.sqlite" "/tmp/test_${ds}.sqlite"
+    (cd /tmp && rm -f "$zip_path" && zip "$zip_path" "test_${ds}.sqlite" > /dev/null)
+    echo "   raw event log: $zip_path"
+  fi
+done
 
 if [[ $LLM != openai ]]; then
-  echo; echo "Dry run OK: pipeline works end to end. Results (fake) in $RESULTS/results.md"; exit 0
+  echo; echo "Dry run OK: pipeline works end to end. Results (fake) in $RESULTS/"; exit 0
 fi
-
-echo "== 6/6 raw event logs"
-ZIP="$HOME/Desktop/test_runs.zip"
-cp "$RAW/fever/runs.sqlite" /tmp/test_fever.sqlite && cp "$RAW/averitec/runs.sqlite" /tmp/test_averitec.sqlite
-(cd /tmp && rm -f "$ZIP" && zip "$ZIP" test_fever.sqlite test_averitec.sqlite > /dev/null)
-
 echo
 echo "Done. Spend per dataset is in $RAW/*/summary.json."
-echo "Send $ZIP to Ceyda, then commit the results:"
-echo "  git add bench/results/test && git commit -m 'Final test benchmark: B0, B3, B4' && git pull --rebase && git push"
+echo "Send the zip(s) on your Desktop to Ceyda, then commit the results:"
+echo "  git add bench/results/test && git commit -m 'Final test benchmark ($DATASETS): B0, B3, B4' && git pull --rebase && git push"
