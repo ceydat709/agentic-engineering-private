@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import pytest
 
-from rumor_mill.agents.prompts import PROMPT_VERSIONS, SYSTEM, SYSTEM_V3
+from rumor_mill.agents.prompts import DEBATE_INSTRUCTIONS, PROMPT_VERSIONS, SYSTEM, SYSTEM_V3, debate_instructions
 from rumor_mill.orchestrator import run_investigation
 from rumor_mill.schemas import AgentRole, ConfigId, InvestigationStatus, RunConfig
 from rumor_mill.store import Store, make_engine
@@ -29,7 +29,7 @@ async def run(store, config, **script):
 
 
 def test_only_b4_uses_v3_prompts():
-    assert PROMPT_VERSIONS[ConfigId.B4] == "v3"
+    assert PROMPT_VERSIONS[ConfigId.B4] == "v3.1"
     assert all(PROMPT_VERSIONS[c] == "v2" for c in (ConfigId.B0, ConfigId.B1, ConfigId.B2, ConfigId.B3))
     for role in (AgentRole.SINGLE, AgentRole.SOURCE_EVALUATOR, AgentRole.CLAIM_EXTRACTOR):
         assert SYSTEM_V3[role] == SYSTEM[role]  # roles the round didn't touch
@@ -49,6 +49,21 @@ async def test_b4_agents_get_v3_prompts_and_b3_agents_do_not(store):
     assert "Verification questions" in research4 and "search DIFFERENTLY" in skeptic4
     assert "that label is your default" in llm4.calls_for(AgentRole.ADJUDICATOR)[0].messages[0].content
     assert llm3.calls_for(AgentRole.RESEARCH)[0].messages[0].content == SYSTEM[AgentRole.RESEARCH]
+
+
+def test_v3_1_hedges_need_a_reason_in_prompts_and_debate():
+    for role in (AgentRole.RESEARCH, AgentRole.SKEPTIC, AgentRole.ADJUDICATOR):
+        assert "Hedging needs a reason" in SYSTEM_V3[role] and "Hedging needs a reason" not in SYSTEM[role]
+    b4 = debate_instructions(RunConfig(config_id=ConfigId.B4))
+    assert "an approximate figure exactly is not such a reason" in b4
+    assert debate_instructions(RunConfig(config_id=ConfigId.B3)) == DEBATE_INSTRUCTIONS
+    b4.format(round=1, max_rounds=2, target="skeptic", followups=2)  # still a valid template
+
+
+async def test_b4_debaters_get_the_revision_rule(store):
+    _, llm = await run(store, ConfigId.B4)
+    debate_calls = [c for c in llm.calls_for(AgentRole.RESEARCH) if "Debate round" in c.text()]
+    assert debate_calls and all("not such a reason" in c.text() for c in debate_calls)
 
 
 async def test_guard_sends_an_override_back_and_accepts_the_consensus(store):
