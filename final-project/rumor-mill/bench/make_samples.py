@@ -133,12 +133,29 @@ def averitec(sizes: dict[str, int], seed: int, store: Path | None) -> dict[str, 
     return out
 
 
-def write(dataset: str, result: dict[str, tuple[list[dict], list[dict]]]) -> None:
+def _rows(rows: list[dict]) -> str:
+    return "".join(json.dumps(r, sort_keys=True) + "\n" for r in rows)
+
+
+def write(dataset: str, result: dict[str, tuple[list[dict], list[dict]]], only: set[str] | None = None) -> None:
+    """Write the sample files. With `only`, every other split must regenerate
+    byte-for-byte identical to its committed files (so a new split can be added
+    without touching frozen ones), and only the splits in `only` are written."""
     OUT.mkdir(parents=True, exist_ok=True)
+    if only is not None:
+        for split, (claims, gold) in result.items():
+            if split in only:
+                continue
+            for kind, rows in (("claims", claims), ("gold", gold)):
+                path = OUT / f"{dataset}_{split}_{kind}.jsonl"
+                if not path.exists() or path.read_text() != _rows(rows):
+                    raise SystemExit(f"{path.name} would change: the data files or seed differ from the frozen samples")
     for split, (claims, gold) in result.items():
+        if only is not None and split not in only:
+            continue
         for kind, rows in (("claims", claims), ("gold", gold)):
             path = OUT / f"{dataset}_{split}_{kind}.jsonl"
-            path.write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in rows))
+            path.write_text(_rows(rows))
         labels = defaultdict(int)
         for g in gold:
             labels[g["label"]] += 1
@@ -149,6 +166,9 @@ def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dev", type=int, default=10, help="dev claims per dataset (smoke test)")
     ap.add_argument("--heldout", type=int, default=20, help="held-out claims per dataset (minimum 20)")
+    ap.add_argument("--test", type=int, default=0,
+                    help="claims per dataset for a fresh final test split, disjoint from dev and held-out. "
+                         "Only the test files are written; dev and held-out must regenerate unchanged")
     ap.add_argument("--seed", type=int, default=4995)
     ap.add_argument("--datasets", nargs="+", default=["fever", "averitec"])
     ap.add_argument("--averitec-store", type=Path, default=None,
@@ -160,10 +180,14 @@ def main(argv: list[str] | None = None) -> None:
         add_averitec_qa()
         return
     sizes = {"dev": args.dev, "heldout": args.heldout}
+    only = None
+    if args.test:
+        sizes["test"] = args.test  # drawn after dev and held-out, from what's left
+        only = {"test"}
     if "fever" in args.datasets:
-        write("fever", fever(sizes, args.seed))
+        write("fever", fever(sizes, args.seed), only)
     if "averitec" in args.datasets:
-        write("averitec", averitec(sizes, args.seed, args.averitec_store))
+        write("averitec", averitec(sizes, args.seed, args.averitec_store), only)
 
 
 if __name__ == "__main__":
