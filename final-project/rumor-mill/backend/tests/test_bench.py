@@ -288,3 +288,26 @@ def test_meteor_matches_official_scorer_on_identical_evidence():
     gold = ["Who built the wall? The Ming dynasty.", "Is it visible from orbit? No."]
     assert scorer.hungarian_score(gold, gold, metric) == pytest.approx(1.0, abs=0.01)
     assert scorer.hungarian_score([], gold, metric) == 0.0
+
+
+# --- Held-out analysis (bench/analyze.py) -------------------------------------
+
+def test_mcnemar_exact_p():
+    from bench.analyze import mcnemar_p
+    assert mcnemar_p(5, 1) == pytest.approx(0.21875)
+    assert mcnemar_p(3, 0) == pytest.approx(0.25)
+    assert mcnemar_p(0, 0) == 1.0 and mcnemar_p(2, 2) == 1.0
+
+
+def test_committed_analysis_regenerates_from_recorded_runs(tmp_path):
+    """Like `bench.scorer --check`: analysis.md must be what the recorded runs produce,
+    and its accuracy must agree with the scorer's results."""
+    from bench import analyze
+    res = RUMOR_MILL / "bench" / "results"
+    out = tmp_path / "analysis.md"
+    analyze.main(["--runs", str(res / "heldout" / "runs.jsonl"), "--gold", str(res / "heldout" / "gold.jsonl"),
+                  "--repeats", str(res / "repeats" / "runs.jsonl"), "--out", str(out)])
+    assert out.read_text() == (res / "heldout" / "analysis.md").read_text()
+    a = json.loads(out.with_suffix(".json").read_text())
+    for row in json.loads((res / "heldout" / "results.json").read_text())["rows"]:
+        assert a["datasets"][row["dataset"]]["accuracy"][row["config"]] / row["n"] == pytest.approx(row["accuracy"])
