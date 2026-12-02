@@ -75,3 +75,8 @@ No change to any config, prompt, vote rule or test after this commit.
 
 Runs: `DATASETS=averitec bash bench/run_final.sh` (adds B5 and B0x3 to the finished B0/B3/B4 runs) and
 `DATASETS=fever bash bench/run_final.sh`; the pooled table is `bench/results/test/analysis_pooled.md`.
+
+**B5 dropped (Dec 1, ~22:45), before any B5 run.** Reason: cost (~$2.75 of a tight budget) and expected
+value. On the AVeriTeC test, B4's Adjudicator never overruled the debaters (B3: 4 times), so a vote on
+the same evidence had almost nothing to change, and a small B4-vs-B5 difference couldn't be detected at
+n = 50. Test 2 above is therefore not run; tests 1 and 3 stand as written.
