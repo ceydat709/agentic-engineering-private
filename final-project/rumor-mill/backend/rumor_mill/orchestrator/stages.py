@@ -6,7 +6,7 @@ from __future__ import annotations
 import asyncio
 import json
 
-from ..agents.prompts import CONSENSUS_GUARD_NOTE, DEBATE_INSTRUCTIONS, system_prompt
+from ..agents.prompts import CONSENSUS_GUARD_NOTE, debate_instructions, system_prompt
 from ..checks import corroboration_counts, run_hard_checks, validate_citations
 from ..events import (
     AgentFailed,
@@ -251,7 +251,7 @@ def _debate_context(ctx: RunContext, agent: AgentRole, other: AgentRole) -> str:
 
 async def _debate_turn(ctx: RunContext, agent: AgentRole, other: AgentRole, rnd: int) -> DebateMessage | None:
     lim = ctx.config.limits
-    instructions = DEBATE_INSTRUCTIONS.format(round=rnd, max_rounds=lim.debate_rounds, target=other, followups=lim.debate_followup_searches)
+    instructions = debate_instructions(ctx.config).format(round=rnd, max_rounds=lim.debate_rounds, target=other, followups=lim.debate_followup_searches)
     try:
         m = await ctx.call(agent, [
             Message("system", system_prompt(agent, ctx.config)),

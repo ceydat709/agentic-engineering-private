@@ -166,6 +166,9 @@ def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dev", type=int, default=10, help="dev claims per dataset (smoke test)")
     ap.add_argument("--heldout", type=int, default=20, help="held-out claims per dataset (minimum 20)")
+    ap.add_argument("--dev2", type=int, default=0,
+                    help="claims per dataset for an extra tuning split, drawn after the test split "
+                         "(pass the same --test as when it was frozen); only dev2 files are written")
     ap.add_argument("--test", type=int, default=0,
                     help="claims per dataset for a fresh final test split, disjoint from dev and held-out. "
                          "Only the test files are written; dev and held-out must regenerate unchanged")
@@ -184,6 +187,11 @@ def main(argv: list[str] | None = None) -> None:
     if args.test:
         sizes["test"] = args.test  # drawn after dev and held-out, from what's left
         only = {"test"}
+    if args.dev2:
+        if not args.test:
+            raise SystemExit("--dev2 needs --test with the frozen test size, so test claims are skipped")
+        sizes["dev2"] = args.dev2  # drawn after test: never overlaps it
+        only = {"dev2"}
     if "fever" in args.datasets:
         write("fever", fever(sizes, args.seed), only)
     if "averitec" in args.datasets:

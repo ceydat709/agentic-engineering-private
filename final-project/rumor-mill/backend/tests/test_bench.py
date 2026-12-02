@@ -338,5 +338,5 @@ def test_averitec_question_is_the_agents_question_when_it_recorded_one():
 async def test_b4_runs_record_prompt_v3_and_notes(tmp_path):
     _, records, _ = await bench(tmp_path, configs=[ConfigId.B3, ConfigId.B4])
     versions = {r["config_id"]: r["prompt_version"] for r in records}
-    assert versions == {"B3": "v2", "B4": "v3"}
+    assert versions == {"B3": "v2", "B4": "v3.1"}
     assert all("note" in c for r in records for c in r["citations"])
