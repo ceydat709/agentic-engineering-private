@@ -43,8 +43,10 @@ single agent on the OpenAI Agents SDK. **Model:** gpt-5.6-luna for every role.
 - 31 control-plane tests (gate rules, kill from another process, SIGKILL recovery, budget stop, least agency,
   injection fencing, HTTP API) plus a browser test of the review page; the full backend suite passes.
 - Every quote the gate accepts is re-checked in code against stored text; the arbiter is not a model.
-- Measured, pre-registered evaluation on the frozen test split: `bench/results/control/` (rules fixed in
-  [plan/5](../plan/5-control-plane.md) before any run).
+- Measured on the frozen AVeriTeC test split (rules fixed in [plan/5](../plan/5-control-plane.md) before the
+  run): the gate auto-accepted 30 of 50 claims and was right on 17 (57%, vs 52% for Rumor Mill alone);
+  it escalated the 20 harder ones. Over 3 runs of 20 claims, it never put out a wrong label on its own for
+  15 claims (pass^3 0.75). It caught a real misattributed quote. `bench/results/control/averitec/`.
 
 ## Highest unresolved risk
 
@@ -52,7 +54,8 @@ single agent on the OpenAI Agents SDK. **Model:** gpt-5.6-luna for every role.
 Rumor Mill's two investigators agreed after their first pass on 41 of 50 claims and were wrong *together* on
 22 of those (B4); when they disagreed, the final verdict was right 6 of 9 times. On FEVER held-out claims
 agreement was a good signal (B3: wrong together on 3 of 18 agreements). So on hard, real-world claims the gate can **accept a confidently wrong verdict that both
-workers share**. Quote checks prove the text exists, not that it supports the label. Mitigations not built:
+workers share**. Measured: **13 of its 30 automatic acceptances on AVeriTeC test claims were wrong**, mostly
+"not enough evidence" or "conflicting" claims that both workers called refuted. Quote checks prove the text exists, not that it supports the label. Mitigations not built:
 a worker on a different model (not allowed in this course), sampling accepted verdicts for human audit, and
 a support check on each quote.
 

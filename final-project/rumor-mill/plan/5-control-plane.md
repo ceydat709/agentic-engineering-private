@@ -61,9 +61,22 @@ Success is not required: if auto-accepted accuracy is no better than Rumor Mill 
 
 Budget: AVeriTeC step 1 ~$0.75, reliability ~$2.30; FEVER step 1 ~$0.35 (machine with the FEVER index).
 
+**Deviation, recorded after the first results (Dec 2):** item 4's control-plane "decision" row scored every
+escalation as wrong, so it always equalled the auto-accepted row. It was replaced by "never wrong on its own"
+(a run counts if the plane was right or asked a person); its same-answer column is the pre-registered
+decision consistency. Nothing else changed; the first, broken run (missing package) is episode E8.
+
+## Results (AVeriTeC, Dec 2; spend about $2.05)
+
+`bench/results/control/averitec/`. Auto-accepted 30 / 50 claims, 17 right (57%); Rumor Mill alone 26 / 50
+(52%), SDK alone 24 / 50 (48%) at a quarter of the cost; 20 escalated (13 disagreements, 7 failed quotes),
+Rumor Mill right on 9 of them. Reliability over 3 runs of 20 claims: pass^3 Rumor Mill 0.55, SDK 0.45, control
+plane right-and-auto-accepted 0.25, never wrong on its own 0.75. No difference is significant at this n.
+Analysis: [docs/SELF_ASSESSMENT.md](../docs/SELF_ASSESSMENT.md).
+
 ## Left
 
-- [ ] Run `DATASETS=averitec bash bench/run_control_eval.sh`; commit `bench/results/control/`.
+- [x] Run `DATASETS=averitec bash bench/run_control_eval.sh`; commit `bench/results/control/`.
 - [ ] FEVER: the test half (`DATASETS=fever bash bench/run_final.sh`) and then the control eval, on the FEVER-index machine.
 - [ ] `npm run e2e` on a Mac (includes the new control-plane browser test).
 - [ ] Each person writes their individual reflection (`docs/reflections/<name>.md`).
