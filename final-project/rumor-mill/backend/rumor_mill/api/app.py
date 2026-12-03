@@ -8,6 +8,10 @@ Environment:
     RUMOR_MILL_LLM        fake | openai          (default fake)
     RUMOR_MILL_RETRIEVAL  fake | web             (default fake; web is Part 3's adapter)
     RUMOR_MILL_FAKE_DELAY seconds per fake model call (default 0.4, so the graph animates)
+    RUMOR_MILL_CONTROL    1 | 0: run the control plane (two workers, gate, review queue) at /api/control (default 1)
+    RUMOR_MILL_CONTROL_DB sqlite URL for jobs, ledger and reviews (default: next to RUMOR_MILL_DB, *_control.sqlite)
+    RUMOR_MILL_CONTROL_BUDGET_USD  stop starting control-plane jobs past this spend (default 3.0 with openai)
+    RUMOR_MILL_CONTROL_CONFIG      Rumor Mill worker config, B3 or B4 (default B4)
 
 Binds to localhost only: the app has no authentication.
 """
@@ -67,26 +71,72 @@ def _default_retrieval() -> RetrievalAdapter:
     return default_corpus()
 
 
+def _control_plane(store: Store, llm_factory: Callable[[], LLMClient],
+                   retrieval_factory: Callable[[], RetrievalAdapter]):
+    """The control plane the app runs: the Rumor Mill worker shares the app's store, so
+    its investigations open in the graph viewer; the Agents SDK worker uses the same
+    model and retrieval settings."""
+    from ..control import ControlPlane, ControlStore, RumorMillWorker, make_control_engine
+    from ..control.production import AgentsSdkWorker
+    from ..llm.cost import Prices
+    from ..schemas import ConfigId
+
+    main_db = os.environ.get("RUMOR_MILL_DB", "sqlite:///rumor_mill.sqlite")
+    db = os.environ.get("RUMOR_MILL_CONTROL_DB") or (
+        main_db[: -len(".sqlite")] + "_control.sqlite" if main_db.endswith(".sqlite") else "sqlite://")
+    cstore = ControlStore(make_control_engine(db))
+    real = os.environ.get("RUMOR_MILL_LLM", "fake") == "openai"
+    prices = Prices.from_env() if real else None
+    if real:
+        model = os.environ.get("RUMOR_MILL_MODEL", "gpt-5.6-luna")
+    else:
+        from ..control.fakes import ScriptedSdkModel
+        model = ScriptedSdkModel()
+    workers = {
+        "rumor_mill": RumorMillWorker(llm_factory, lambda job: retrieval_factory(), store,
+                                      config_id=ConfigId(os.environ.get("RUMOR_MILL_CONTROL_CONFIG", "B4")),
+                                      prices=prices),
+        "agents_sdk": AgentsSdkWorker(lambda job: retrieval_factory(), model=model, prices=prices),
+    }
+    budget = os.environ.get("RUMOR_MILL_CONTROL_BUDGET_USD")
+    plane = ControlPlane(cstore, workers, concurrency=1,
+                         budget_usd=float(budget) if budget else (3.0 if real else None),
+                         est_cost_per_job=0.08 if real else 0.0)
+    return cstore, plane
+
+
 def create_app(
     store: Store | None = None,
     llm_factory: Callable[[], LLMClient] = _default_llm,
     retrieval_factory: Callable[[], RetrievalAdapter] = _default_retrieval,
     config: RunConfig | None = None,
+    control: bool | None = None,
 ) -> FastAPI:
+    if control is None:  # on for the real app; tests that inject a store opt in explicitly
+        control = store is None and os.environ.get("RUMOR_MILL_CONTROL", "1") == "1"
     store = store or Store(make_engine(os.environ.get("RUMOR_MILL_DB", "sqlite:///rumor_mill.sqlite")))
     config = config or RunConfig()
     tasks: dict[str, asyncio.Task] = {}
+    cstore, plane = _control_plane(store, llm_factory, retrieval_factory) if control else (None, None)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):
-        store.fail_unfinished()  # FR-20: nothing resumes after a restart
+        store.fail_unfinished()  # FR-20: a single investigation is not resumed...
+        dispatcher = asyncio.create_task(plane.run(until_idle=False, poll_s=0.5)) if plane else None
+        # ...but control-plane jobs are: plane.run() recovers jobs a dead process left running.
         yield
+        if dispatcher:
+            dispatcher.cancel()
         for t in tasks.values():
             t.cancel()
 
     app = FastAPI(title="Rumor Mill", lifespan=lifespan)
     app.state.store = store
     app.state.tasks = tasks
+    if plane:
+        from ..control.api import control_router
+        app.state.control = plane
+        app.include_router(control_router(cstore, plane))
     app.add_middleware(
         CORSMiddleware,
         allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],

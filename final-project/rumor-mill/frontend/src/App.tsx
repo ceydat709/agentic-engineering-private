@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import fixtureText from "../../backend/tests/fixtures/sample_run.jsonl?raw";
 import { api, streamEvents } from "./api";
+import { ControlView } from "./components/ControlView";
 import { GraphView, type Filters } from "./components/GraphView";
 import { Inspector, ReportView, Timeline } from "./components/Panels";
 import { buildGraph, parseJsonl } from "./graph";
@@ -25,6 +26,7 @@ export default function App() {
   const [tab, setTab] = useState<Tab>("timeline");
   const [error, setError] = useState<string | null>(null);
   const [past, setPast] = useState<Summary[]>([]);
+  const [view, setView] = useState<"investigate" | "control">("investigate");
   const [filters, setFilters] = useState<Filters>({
     agents: new Set(ALL_AGENTS), stances: new Set(ALL_STANCES), showExcluded: true, showSources: true,
   });
@@ -117,8 +119,15 @@ export default function App() {
             ))}
           </select>
           <button onClick={loadFixture} title="Play the recorded sample run (no backend needed)">Sample run</button>
+          <button aria-pressed={view === "control"} onClick={() => setView(view === "control" ? "investigate" : "control")}
+            title="Both workers check a claim; a gate verifies; a person decides when they can't agree">
+            {view === "control" ? "Back to investigation" : "Two-worker check"}
+          </button>
         </div>
       </header>
+
+      {view === "control" && <ControlView onOpenInvestigation={(id) => { setView("investigate"); open(id); }} />}
+      {view === "investigate" && <>
 
       {error && <div className="banner bad" onClick={() => setError(null)}>{error} (click to dismiss)</div>}
       <StatusBanner status={report.status} reason={report.statusReason} conn={conn}
@@ -165,6 +174,7 @@ export default function App() {
           </div>
         </aside>
       </main>
+      </>}
     </div>
   );
 }

@@ -73,5 +73,6 @@ def decide(requested: list[str], results: dict[str, WorkerResult | None], texts:
     if flags:
         return GateDecision("needs_review", next(iter(labels)), f"review flag: {', '.join(flags)}", checks)
     label = next(iter(labels))
-    who = " and ".join(requested)
-    return GateDecision("accepted", label, f"{who} agree on {label}; all citations verified", checks)
+    if len(requested) == 1:
+        return GateDecision("accepted", label, f"{requested[0]} verified: {label}; all citations checked", checks)
+    return GateDecision("accepted", label, f"{' and '.join(requested)} agree on {label}; all citations verified", checks)
