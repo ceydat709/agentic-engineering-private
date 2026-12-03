@@ -61,4 +61,23 @@ README.md
 ## Thu 12/3
 
 - [ ] AC-11 walkthrough by Jenna or Ceyda ([checklist](ac11-setup-walkthrough.md)); fix whatever README gaps it finds.
-- [ ] Choose 2–3 demo claims; rehearse with the demo reserve.
+- [x] **Demo claims chosen** (Dec 3; live B3 runs with `gpt-5.6-luna` + web search, about $0.08 for 4 runs, 25–50 s each).
+  All verdicts right, every citation validated:
+
+  | # | Claim | Verdict | Why it's in the demo |
+  |---|---|---|---|
+  | 1 | The Great Wall of China is visible from space with the naked eye. | Refuted | Safe opener: NASA page + China's first astronaut quoted ("I did not see the Great Wall from space") |
+  | 2 | Octopuses have three hearts. | Supported | Shows it doesn't just say "false"; three independent sources |
+  | 3 | Humans have five senses. | Conflicting evidence | Shows nuance: "true as the everyday list, misleading as science" (proprioception, vestibular sense) |
+
+  - **Backup / honest-failure example:** "Napoleon Bonaparte was unusually short." Refuted (right), but two cited French
+    measurement quotes are tagged *supports* although they put him at about 1.686 m (average); the rater's own warning says
+    the stance may be wrong. This is failure mode 6 in SELF_ASSESSMENT ("quote ≠ support"); use it only on purpose.
+  - **No live run showed disagreement:** the investigators agreed after the first pass on all four. To show escalation, use
+    the **Two-worker check** page or the benchmark numbers (they disagree on about 15% of claims).
+  - **Demo database:** `data/demo-live.sqlite` (gitignored), so **Past investigations** lists only these runs. Start the
+    backend with `RUMOR_MILL_LLM=openai RUMOR_MILL_RETRIEVAL=web RUMOR_MILL_DB=sqlite:///<abs path>/data/demo-live.sqlite`
+    plus the price env vars and both keys. Only one investigation runs at a time (the API returns 409 otherwise).
+  - **Found while testing:** a bad OpenAI key's error message (which includes part of the key) is stored and shown in the
+    app as-is; `usage.cost_usd` is 0 for app investigations (no cost meter outside the control plane; not shown in the UI).
+- [ ] Rehearse with the demo reserve.
