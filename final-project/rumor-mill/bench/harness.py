@@ -301,7 +301,7 @@ def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--claims", type=Path, required=True, help="JSONL of {claim_id, dataset, claim[, claim_date]}; no labels")
     ap.add_argument("--configs", nargs="+", default=["B0", "B1", "B2", "B3"], choices=[c.value for c in ConfigId])
-    ap.add_argument("--split", required=True, choices=["dev", "heldout", "test", "confirm"])
+    ap.add_argument("--split", required=True, choices=["dev", "heldout", "test", "confirm", "power"])
     ap.add_argument("--retrieval", default="fake", choices=["fake", "fever", "averitec"])
     ap.add_argument("--llm", default="fake", choices=["fake", "openai"])
     ap.add_argument("--model", default="gpt-5.6-luna")

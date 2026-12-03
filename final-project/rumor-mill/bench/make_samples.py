@@ -162,7 +162,7 @@ def write(dataset: str, result: dict[str, tuple[list[dict], list[dict]]], only: 
         print(f"{dataset} {split}: {len(claims)} claims {dict(labels)}")
 
 
-FROZEN_ORDER = ("dev", "heldout", "test", "dev2")  # the order splits were drawn in
+FROZEN_ORDER = ("dev", "heldout", "test", "dev2", "confirm")  # the order splits were drawn in
 
 
 def frozen_sizes(dataset: str) -> dict[str, int]:
@@ -175,16 +175,16 @@ def frozen_sizes(dataset: str) -> dict[str, int]:
     return sizes
 
 
-def confirm_split(n: dict[str, int], seed: int, store: Path | None) -> None:
-    """Draw the plan/6 confirmation split after every frozen split. `write` checks that
-    each frozen split regenerates byte for byte, so the new claims are disjoint from all
-    of them and nothing committed changes."""
+def new_split(name: str, n: dict[str, int], seed: int, store: Path | None) -> None:
+    """Draw a new split after every frozen split (plan/6 `confirm`, plan/7 `power`). `write`
+    checks that each frozen split regenerates byte for byte, so the new claims are disjoint
+    from all of them and nothing committed changes."""
     for dataset, size in n.items():
         if size <= 0:
             continue
-        sizes = {**frozen_sizes(dataset), "confirm": size}
+        sizes = {**{k: v for k, v in frozen_sizes(dataset).items() if k != name}, name: size}
         result = fever(sizes, seed) if dataset == "fever" else averitec(sizes, seed, store)
-        write(dataset, result, only={"confirm"})
+        write(dataset, result, only={name})
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -200,6 +200,8 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--confirm", nargs=2, type=int, default=None, metavar=("FEVER", "AVERITEC"),
                     help="claims for a confirmation split (plan/6), drawn after every frozen split. Frozen "
                          "sizes are read from the committed files, which must regenerate unchanged")
+    ap.add_argument("--power", type=int, default=None, metavar="FEVER",
+                    help="FEVER claims for the plan/7 split, drawn after every frozen split including confirm")
     ap.add_argument("--seed", type=int, default=4995)
     ap.add_argument("--datasets", nargs="+", default=["fever", "averitec"])
     ap.add_argument("--averitec-store", type=Path, default=None,
@@ -211,7 +213,10 @@ def main(argv: list[str] | None = None) -> None:
         add_averitec_qa()
         return
     if args.confirm:
-        confirm_split(dict(zip(("fever", "averitec"), args.confirm)), args.seed, args.averitec_store)
+        new_split("confirm", dict(zip(("fever", "averitec"), args.confirm)), args.seed, args.averitec_store)
+        return
+    if args.power:
+        new_split("power", {"fever": args.power}, args.seed, None)
         return
     sizes = {"dev": args.dev, "heldout": args.heldout}
     only = None
