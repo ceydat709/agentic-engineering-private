@@ -94,4 +94,13 @@ README.md
   | 2 | Octopuses have three hearts. | Supported | Three sources |
   | 3 | Humans have five senses. | Conflicting evidence | Everyday list vs. the science |
   | – | The Great Wall of China is visible from space with the naked eye. | Conflicting evidence | **Not the opener on B4.** B3 said Refuted; B4 cites Cernan and Ed Lu's reported low-orbit sightings as a real, unresolved disagreement. Defensible, and a good answer to "does it overclaim?", but not a clean opener. Not rerun to get a different label. |
+- [x] **Limitations slide, run live on B4** (Dec 3, one run each, not rerun; $0.07; both in `demo-b4.sqlite`):
+
+  | Failure mode | Claim | Gold | B4 said | What to point at |
+  |---|---|---|---|---|
+  | "Not mentioned" read as "false" | The Road to El Dorado stars three cats. (FEVER) | NOT ENOUGH INFO | Refuted | Its own uncertainty note: the cast list "does not independently prove that no cats appear", yet it still refutes. (Its Metacritic citation even lists a Jaguar.) |
+  | True-but-misleading read as "false" | Twitter now putting warnings on tweets that are just unedited clips of Biden saying he would end fracking (AVeriTeC) | Conflicting / cherry-picking | Refuted | Its qualifications admit Twitter *did* show a read-before-retweet prompt on election tweets; the claim is misleading, not false. |
+
+  Rates behind them: FEVER power split, B4 called 38 of 117 *NOT ENOUGH INFO* claims refuted; AVeriTeC test, 5 of 13
+  *Conflicting* claims refuted. Part of the first is FEVER's strict labelling (only explicit contradiction counts).
 - [ ] Rehearse with the demo reserve.
