@@ -16,8 +16,11 @@ Control-plane evaluation (FEVER): auto-accepted claims 30 / 37 right (81%) vs Ru
 and the SDK worker alone 36 / 50 (72%, at $0.0014 per claim); pass^3 over 20 claims: Rumor Mill 0.70,
 never-wrong-on-its-own 0.85. See `bench/results/control/fever/`.
 
+**Demo claims chosen and run live** (B3, web search): Great Wall → Refuted, octopus three hearts → Supported,
+"humans have five senses" → Conflicting evidence. Details and caveats in [plan/1](plan/1-core-nicole.md) "Thu 12/3".
+
 **Left:** `npm run e2e` on a Mac, reflections (`docs/reflections/<name>.md`, everyone), AC-11 walkthrough,
-demo claims and rehearsal (demo Fri 12/4), slides with the FEVER numbers.
+rehearsal (demo Fri 12/4), slides with the FEVER numbers.
 
 ## Status (Wed 12/2)
 
