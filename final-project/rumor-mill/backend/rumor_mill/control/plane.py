@@ -28,6 +28,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
+from ..redact import redact
 from . import gate
 from .db import ControlStore
 from .workers import Worker, WorkerError, WorkerResult
@@ -169,7 +170,7 @@ class ControlPlane:
             self.on_event(f"{job_id} cancelled")
         except Exception as e:  # noqa: BLE001 - a job must always end in a status
             self.store.set_job(job_id, status="failed", decision_reason=f"control plane error: {e}")
-            self.on_event(f"{job_id} failed: {e}")
+            self.on_event(redact(f"{job_id} failed: {e}"))
         finally:
             beat.cancel()
 

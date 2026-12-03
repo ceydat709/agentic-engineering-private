@@ -36,7 +36,9 @@ single agent on the OpenAI Agents SDK. **Model:** gpt-5.6-luna for every role.
   *(AC-7 suite and SDK injection test, fake)*
 - Show a citation the gate or the validator could not match to a retrieved passage. *(AC-3, gate tests)*
 - Use live search or see gold labels in benchmark runs. *(AC-8 scans)*
-- Send traces to the SDK vendor (tracing off) or put keys in prompts, logs or the repository.
+- Send traces to the SDK vendor (tracing off) or put keys in prompts, logs or the repository. Provider errors
+  that echo a key are redacted before they are stored, streamed, shown or returned to a model.
+  *(test_redact_keys.py)*
 
 ## Strongest evidence
 

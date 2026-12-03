@@ -15,6 +15,7 @@ from ..agents.prompts import system_prompt
 from ..checks.hard import find_span
 from ..events import DocumentRetrieved, EventType, EvidenceAdded, SearchHit, SearchIssued
 from ..llm import Message
+from ..redact import redact
 from ..retrieval import RetrievalError, SearchResult
 from ..schemas import (
     AgentRole,
@@ -59,7 +60,7 @@ async def _search(ctx: RunContext, agent: AgentRole, stage: Stage, query: str, s
     try:
         results = await ctx.retrieval.search(query, claim_id=ctx.claim_id)
     except RetrievalError as e:
-        return f"Search failed: {e}. Try a different query or finish."
+        return f"Search failed: {redact(str(e))}. Try a different query or finish."
     for r in results:
         st.results[r.result_id] = r
     ctx.usage.searches += 1
@@ -77,7 +78,7 @@ async def _open(ctx: RunContext, agent: AgentRole, stage: Stage, result_id: str,
     try:
         doc = await ctx.retrieval.open(result)
     except RetrievalError as e:
-        doc, err = None, str(e)
+        doc, err = None, redact(str(e))
     else:
         err = "document unavailable"
     if doc is None:

@@ -105,6 +105,15 @@ def _control_plane(store: Store, llm_factory: Callable[[], LLMClient],
     return cstore, plane
 
 
+def _app_cost_meter():  # noqa: ANN202
+    """Record what an app investigation costs when prices are configured (real models);
+    without one, usage.cost_usd stayed 0 for every app run. No cap: limits still apply."""
+    from ..llm.cost import CostMeter, Prices
+    if os.environ.get("RUMOR_MILL_PRICE_INPUT_PER_MTOK") and os.environ.get("RUMOR_MILL_PRICE_OUTPUT_PER_MTOK"):
+        return CostMeter(Prices.from_env())
+    return None
+
+
 def create_app(
     store: Store | None = None,
     llm_factory: Callable[[], LLMClient] = _default_llm,
@@ -163,7 +172,8 @@ def create_app(
         inv_id = f"inv_{uuid.uuid4().hex[:12]}"
         llm, retrieval = llm_factory(), retrieval_factory()
         task = asyncio.create_task(run_investigation(
-            body.claim, config, retrieval, llm, store, investigation_id=inv_id, original_url=body.original_url))
+            body.claim, config, retrieval, llm, store, investigation_id=inv_id, original_url=body.original_url,
+            cost_meter=_app_cost_meter()))
         tasks[inv_id] = task
         task.add_done_callback(lambda _: tasks.pop(inv_id, None))
         # Let the task create the investigation row before we return.

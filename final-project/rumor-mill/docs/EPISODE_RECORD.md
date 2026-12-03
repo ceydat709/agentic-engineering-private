@@ -80,6 +80,27 @@ remembering it.
   reliability step of that same run); `.gitignore` covers `*.sqlite-shm`, `*.sqlite-wal`, `*.sqlite-journal`;
   and the rule we now follow: read a results table before committing it, never chain commit after a paid run.
 
+## E9. A key in an error message (found by a person during demo prep)
+
+- **What went wrong:** while choosing demo claims with real keys, Nicole saw that a bad OpenAI key's error,
+  which echoes the start and end of the key, was stored as the run's failure reason and shown in the app. No
+  automated test had looked for it: every test ran with fake models and no keys.
+- **Correction:** one `redact()` applied wherever error text is persisted, streamed or handed to a model (event
+  log, run reason, control-plane worker errors, gate reasons, reviews, tool results).
+- **Preserved by:** `test_redact_keys.py`, which feeds a real-format OpenAI 401 message through a failing
+  investigation and a failing control-plane worker and checks nothing stored or streamed contains it (it fails
+  if the store's redaction is removed).
+
+## E10. The "flaky" test was a real race
+
+- **What went wrong:** the AC-5 crash test failed about 1 run in 10, always on a cold start. The agent first
+  wrote it off as flaky. It was a bug: SQLAlchemy's `create_all` checks then creates, so two processes opening a
+  new database together can both create a table and one crashes with "table already exists".
+- **Correction:** `create_tables()` retries that one error (the next pass sees the tables and skips them), used by
+  both stores.
+- **Preserved by:** `test_store_open_race.py` opens a new database from 8 threads at once, 10 times, for each
+  store; it failed every time before the fix.
+
 ## What the agent could not do alone
 
 Choose what "done" meant (E1), decide when a result was real (E2), run anything that costs money or needs

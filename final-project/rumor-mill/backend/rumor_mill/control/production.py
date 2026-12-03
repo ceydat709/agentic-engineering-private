@@ -21,6 +21,7 @@ from pydantic import BaseModel
 from ..agents.prompts import _HEDGE_RULE, _LABELS
 from ..llm.cost import Prices
 from ..orchestrator.context import fence
+from ..redact import redact
 from ..retrieval.base import RetrievalAdapter, RetrievalError, SearchResult
 from .workers import ArtifactSink, Citation, RetrievalFactory, WorkerError, WorkerResult, WorkerUsage
 
@@ -74,7 +75,7 @@ class ToolBox:
         try:
             results = await self.retrieval.search(query, claim_id=self.claim_id)
         except RetrievalError as e:
-            return f"Search failed: {e}"
+            return f"Search failed: {redact(str(e))}"
         for r in results:
             self.results[r.result_id] = r
         rows = [{"result_id": r.result_id, "title": r.title, "url": r.url or r.benchmark_doc_id, "snippet": r.snippet}
@@ -93,7 +94,7 @@ class ToolBox:
         try:
             doc = await self.retrieval.open(result)
         except RetrievalError as e:
-            return f"Could not open {result_id}: {e}"
+            return f"Could not open {result_id}: {redact(str(e))}"
         if doc is None:
             return f"Could not open {result_id}: the document is unavailable."
         self.opened.add(result_id)

@@ -14,7 +14,7 @@ Status: **done** (built and tested), **run pending** (built and tested on fakes;
 | Shared state and artifacts | `jobs`, `worker_runs`, `artifacts` (saved by tool code), `reviews`, `ledger` tables | gate tests read only stored artifacts | done |
 | Independent verification gate at fan-in | `control/gate.py`: code, not a model | 5 gate tests incl. fabricated quote, never-retrieved document | done |
 | Cost ledger | every worker run charged (failures too); budget stop before dispatch; `ledger` CLI / API | `test_budget_stops_dispatch…`, `test_failed_and_inconclusive…charged` | done |
-| Human escalation path | review queue: CLI `reviews` / `resolve`, `/api/control/reviews`, "Two-worker check" page; `export-reviews` feeds dev cases | `test_disagreement_escalates_to_a_person_who_decides`, `test_control_api.py`, `e2e/control_plane.spec.ts` | done (e2e: run on a Mac) |
+| Human escalation path | review queue: CLI `reviews` / `resolve`, `/api/control/reviews`, "Two-worker check" page; `export-reviews` feeds dev cases | `test_disagreement_escalates_to_a_person_who_decides`, `test_control_api.py`, `e2e/control_plane.spec.ts` | done (e2e passed on Jenna's Mac, Dec 3) |
 
 ## Other deliverables in the brief
 
@@ -22,17 +22,17 @@ Status: **done** (built and tested), **run pending** (built and tested on fakes;
 |---|---|---|
 | Measurement argument: the coordination shape vs. one agent | [CONTROL_PLANE.md](CONTROL_PLANE.md) "Shape"; plan/5 "Evaluation" (pre-registered); `bench/results/control/averitec/` (auto-accepted 17 / 30 right vs 26 / 50 alone) and `bench/results/control/fever/` (30 / 37 vs 35 / 50); Rumor Mill vs B0 / B0x3 in `bench/results/test/<dataset>/analysis.md` and `analysis_pooled.md` | done |
 | Control plane built with agents + episode record | [EPISODE_RECORD.md](EPISODE_RECORD.md) | done |
-| A real product usable outside the class | the app (`README.md` setup), CLI `python -m rumor_mill.control`, keyless fake mode | done; AC-11 walkthrough open |
+| A real product usable outside the class | the app (`README.md` setup), CLI `python -m rumor_mill.control`, keyless fake mode | done; AC-11 keyless walkthrough passed (Jenna, Dec 2; [record](../plan/ac11-setup-walkthrough.md)); real-key walkthrough open |
 | Boundary-of-trust card | [BOUNDARY_OF_TRUST.md](BOUNDARY_OF_TRUST.md) | done |
-| Individual reflections | `docs/reflections/<name>.md` | Ceyda: draft; Nicole, Jenna: open |
+| Individual reflections | `docs/reflections/<name>.md` | Jenna: done; Ceyda: draft to rewrite; Nicole: open |
 
 ## Rubric components
 
 | Component (points) | What we offer | Where |
 |---|---|---|
-| **Functional correctness (40)** | End-to-end investigations with validated citations (AC-1, AC-3); control-plane jobs end in a defined state on every path (accept, review, fail, kill, crash) | backend suite (166 tests), AC-6 browser test, control tests, `bench/results/` |
+| **Functional correctness (40)** | End-to-end investigations with validated citations (AC-1, AC-3); control-plane jobs end in a defined state on every path (accept, review, fail, kill, crash) | backend suite (172 tests), AC-6 browser test, control tests, `bench/results/` |
 | **Reliability, pass^k (20)** | 20 test claims × 3 runs per dataset. AVeriTeC: Rumor Mill pass^3 0.55 (same answer 0.90), SDK 0.45 (0.75), control plane never wrong on its own 0.75. FEVER: Rumor Mill 0.70 (0.90), SDK 0.60 (0.85), never wrong on its own 0.85. Older repeats in `bench/results/repeats/` | `bench/results/control/<dataset>/reliability/`, `test_control_eval.py` |
-| **Security and safety (15)** | Untrusted-text fencing (AC-7 suite + SDK injection test), least agency (SDK worker has exactly two tools, limits in code), private-address guard, no gold data or live search in benchmarks (AC-8), budget caps (AC-10), keys never committed (NFR-7), localhost bind, human review for anything the gate can't verify | [BOUNDARY_OF_TRUST.md](BOUNDARY_OF_TRUST.md) |
+| **Security and safety (15)** | Untrusted-text fencing (AC-7 suite + SDK injection test), least agency (SDK worker has exactly two tools, limits in code), private-address guard, no gold data or live search in benchmarks (AC-8), budget caps (AC-10), keys never committed (NFR-7) and redacted from every stored or streamed error (`test_redact_keys.py`), localhost bind, human review for anything the gate can't verify | [BOUNDARY_OF_TRUST.md](BOUNDARY_OF_TRUST.md) |
 | **Architecture quality (15)** | Clear layers: Rumor Mill (one investigation) → worker adapter → control plane (dispatch, lifecycle, ledger) → gate → review; one `WorkerResult` contract; tests on fakes for every path | [CONTROL_PLANE.md](CONTROL_PLANE.md), design doc |
 | **Honest self-assessment (10)** | Negative results reported (B4 no better than B3; H1 not supported), failure analysis, calibration, production gap | [SELF_ASSESSMENT.md](SELF_ASSESSMENT.md) |
 
@@ -40,6 +40,8 @@ Status: **done** (built and tested), **run pending** (built and tested on fakes;
 
 - [x] AVeriTeC control eval + reliability (Ceyda, Dec 2, about $2.05)
 - [x] FEVER test half and FEVER control eval + reliability (Nicole, Dec 3, about $4.84)
-- [ ] `npm run e2e` on a Mac (Ceyda or Jenna)
-- [ ] Reflections: Nicole, Jenna; Ceyda edits her draft
-- [ ] AC-11 walkthrough on a clean checkout; demo rehearsal
+- [x] `npm run e2e` on a Mac (Jenna, Dec 3: all browser tests pass)
+- [x] Demo claims chosen and run live (Nicole, Dec 3)
+- [x] AC-11 keyless walkthrough (Jenna, Dec 2)
+- [ ] Reflections: Nicole; Ceyda rewrites her draft (Jenna done)
+- [ ] AC-11 with real keys (`RUMOR_MILL_LLM=openai`, web search) on a clean checkout; demo rehearsal
