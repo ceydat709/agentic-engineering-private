@@ -1,0 +1,288 @@
+{
+  "configs": [
+    "B0",
+    "B3",
+    "B4"
+  ],
+  "datasets": {
+    "fever": {
+      "accuracy": {
+        "B0": 34,
+        "B0x3": 33,
+        "B3": 34,
+        "B4": 35,
+        "ENS": 35
+      },
+      "b0x3_cost_per_claim": 0.0193,
+      "confusion": {
+        "B0": {
+          "gold NOT ENOUGH INFO -> NOT ENOUGH INFO": 5,
+          "gold NOT ENOUGH INFO -> REFUTES": 9,
+          "gold NOT ENOUGH INFO -> SUPPORTS": 3,
+          "gold REFUTES -> NOT ENOUGH INFO": 1,
+          "gold REFUTES -> REFUTES": 16,
+          "gold SUPPORTS -> NOT ENOUGH INFO": 1,
+          "gold SUPPORTS -> REFUTES": 2,
+          "gold SUPPORTS -> SUPPORTS": 13
+        },
+        "B3": {
+          "gold NOT ENOUGH INFO -> NOT ENOUGH INFO": 11,
+          "gold NOT ENOUGH INFO -> REFUTES": 4,
+          "gold NOT ENOUGH INFO -> SUPPORTS": 2,
+          "gold REFUTES -> NOT ENOUGH INFO": 6,
+          "gold REFUTES -> REFUTES": 11,
+          "gold SUPPORTS -> NOT ENOUGH INFO": 2,
+          "gold SUPPORTS -> REFUTES": 2,
+          "gold SUPPORTS -> SUPPORTS": 12
+        },
+        "B4": {
+          "gold NOT ENOUGH INFO -> NOT ENOUGH INFO": 10,
+          "gold NOT ENOUGH INFO -> REFUTES": 5,
+          "gold NOT ENOUGH INFO -> SUPPORTS": 2,
+          "gold REFUTES -> NOT ENOUGH INFO": 4,
+          "gold REFUTES -> REFUTES": 13,
+          "gold SUPPORTS -> NOT ENOUGH INFO": 3,
+          "gold SUPPORTS -> REFUTES": 1,
+          "gold SUPPORTS -> SUPPORTS": 12
+        }
+      },
+      "cost": {
+        "B0": {
+          "latency_s": 57.6,
+          "searches_per_run": 4.6,
+          "tokens_per_run": 23357,
+          "usd_per_run": 0.0061
+        },
+        "B3": {
+          "latency_s": 110.2,
+          "searches_per_run": 13.2,
+          "tokens_per_run": 71513,
+          "usd_per_run": 0.0202
+        },
+        "B4": {
+          "latency_s": 110.8,
+          "searches_per_run": 13.9,
+          "tokens_per_run": 80275,
+          "usd_per_run": 0.0217
+        }
+      },
+      "debate": {
+        "B3": {
+          "adjudicator_overrides": 4,
+          "agree_but_wrong": 12,
+          "agree_verdict_right": 29,
+          "agree_wrong_fixed": 3,
+          "disagree": 7,
+          "disagree_converged": 7,
+          "disagree_verdict_right": 5,
+          "first_pass_agree": 43,
+          "harmful": 7,
+          "harmful_cases": [
+            {
+              "agent": "research",
+              "claim_id": "108281",
+              "from": "refuted",
+              "investigation_id": "bench_fever_108281_B3_1_a1",
+              "to": "insufficient_evidence",
+              "verdict": "insufficient_evidence",
+              "verdict_right": false
+            },
+            {
+              "agent": "skeptic",
+              "claim_id": "108281",
+              "from": "refuted",
+              "investigation_id": "bench_fever_108281_B3_1_a1",
+              "to": "insufficient_evidence",
+              "verdict": "insufficient_evidence",
+              "verdict_right": false
+            },
+            {
+              "agent": "research",
+              "claim_id": "127225",
+              "from": "refuted",
+              "investigation_id": "bench_fever_127225_B3_1_a1",
+              "to": "insufficient_evidence",
+              "verdict": "insufficient_evidence",
+              "verdict_right": false
+            },
+            {
+              "agent": "skeptic",
+              "claim_id": "127225",
+              "from": "refuted",
+              "investigation_id": "bench_fever_127225_B3_1_a1",
+              "to": "insufficient_evidence",
+              "verdict": "insufficient_evidence",
+              "verdict_right": false
+            },
+            {
+              "agent": "research",
+              "claim_id": "147936",
+              "from": "supported",
+              "investigation_id": "bench_fever_147936_B3_1_a1",
+              "to": "conflicting_evidence",
+              "verdict": "supported",
+              "verdict_right": true
+            },
+            {
+              "agent": "skeptic",
+              "claim_id": "152694",
+              "from": "refuted",
+              "investigation_id": "bench_fever_152694_B3_1_a1",
+              "to": "insufficient_evidence",
+              "verdict": "insufficient_evidence",
+              "verdict_right": false
+            },
+            {
+              "agent": "skeptic",
+              "claim_id": "177856",
+              "from": "supported",
+              "investigation_id": "bench_fever_177856_B3_1_a1",
+              "to": "insufficient_evidence",
+              "verdict": "insufficient_evidence",
+              "verdict_right": false
+            }
+          ],
+          "helpful": 9,
+          "overrides_right": 1,
+          "positions": 100,
+          "revision_moves": {
+            "decisive -> decisive": 1,
+            "decisive -> hedge": 15,
+            "hedge -> decisive": 1,
+            "same benchmark label": 5
+          },
+          "revisions": 22,
+          "runs_with_revisions": 15
+        },
+        "B4": {
+          "adjudicator_overrides": 0,
+          "agree_but_wrong": 10,
+          "agree_verdict_right": 33,
+          "agree_wrong_fixed": 1,
+          "disagree": 8,
+          "disagree_converged": 8,
+          "disagree_verdict_right": 2,
+          "first_pass_agree": 42,
+          "harmful": 4,
+          "harmful_cases": [
+            {
+              "agent": "skeptic",
+              "claim_id": "127225",
+              "from": "refuted",
+              "investigation_id": "bench_fever_127225_B4_1_a1",
+              "to": "insufficient_evidence",
+              "verdict": "insufficient_evidence",
+              "verdict_right": false
+            },
+            {
+              "agent": "research",
+              "claim_id": "149179",
+              "from": "refuted",
+              "investigation_id": "bench_fever_149179_B4_1_a1",
+              "to": "insufficient_evidence",
+              "verdict": "insufficient_evidence",
+              "verdict_right": false
+            },
+            {
+              "agent": "research",
+              "claim_id": "177856",
+              "from": "supported",
+              "investigation_id": "bench_fever_177856_B4_1_a1",
+              "to": "insufficient_evidence",
+              "verdict": "insufficient_evidence",
+              "verdict_right": false
+            },
+            {
+              "agent": "skeptic",
+              "claim_id": "195910",
+              "from": "insufficient_evidence",
+              "investigation_id": "bench_fever_195910_B4_1_a1",
+              "to": "refuted",
+              "verdict": "refuted",
+              "verdict_right": false
+            }
+          ],
+          "helpful": 5,
+          "overrides_right": 0,
+          "positions": 100,
+          "revision_moves": {
+            "decisive -> hedge": 11,
+            "hedge -> decisive": 5
+          },
+          "revisions": 16,
+          "runs_with_revisions": 11
+        }
+      },
+      "evidence": {
+        "B0": {
+          "citations": 67,
+          "cited_items_sharing_a_source": 11,
+          "evidence_excluded": 1,
+          "evidence_total": 91,
+          "mean_citations": 1.34
+        },
+        "B3": {
+          "citations": 95,
+          "cited_items_sharing_a_source": 21,
+          "evidence_excluded": 5,
+          "evidence_total": 291,
+          "mean_citations": 1.9
+        },
+        "B4": {
+          "citations": 97,
+          "cited_items_sharing_a_source": 23,
+          "evidence_excluded": 5,
+          "evidence_total": 299,
+          "mean_citations": 1.94
+        }
+      },
+      "n": 50,
+      "paired": {
+        "B0->B3": {
+          "gains": 6,
+          "losses": 6,
+          "p": 1.0
+        },
+        "B0->B4": {
+          "gains": 5,
+          "losses": 4,
+          "p": 1.0
+        },
+        "B0x3->B3": {
+          "gains": 7,
+          "losses": 6,
+          "p": 1.0
+        },
+        "B0x3->B4": {
+          "gains": 6,
+          "losses": 4,
+          "p": 0.754
+        },
+        "B3->B4": {
+          "gains": 2,
+          "losses": 1,
+          "p": 1.0
+        },
+        "ENS->B4": {
+          "gains": 0,
+          "losses": 0,
+          "p": 1.0
+        }
+      },
+      "scored": [
+        "B0",
+        "B3",
+        "B4",
+        "B0x3",
+        "ENS"
+      ],
+      "vote_runs_per_claim": [
+        3
+      ]
+    }
+  },
+  "debate_configs": [
+    "B3",
+    "B4"
+  ]
+}
