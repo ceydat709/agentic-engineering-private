@@ -23,7 +23,7 @@ for ds in $DATASETS; do
   [[ -f bench/results/test/$ds/runs.jsonl ]] || { echo "no recorded $ds test runs: run bench/run_final.sh first"; exit 1; }
 
   echo "== $ds: control plane on all test claims (Agents SDK live, Rumor Mill replayed)"
-  $PY -m bench.control_eval --dataset "$ds" --claims "$claims" --gold "$gold" \
+  "$PY" -m bench.control_eval --dataset "$ds" --claims "$claims" --gold "$gold" \
     --replay "bench/results/test/$ds/runs.jsonl" --llm openai --budget-usd "${CONTROL_CAP_USD:-1.5}" --out "$out" > /dev/null
 
   if [[ $N -gt 0 ]]; then
@@ -31,7 +31,7 @@ for ds in $DATASETS; do
     mkdir -p "$raw/${ds}-b4x3"
     head -n "$N" "$claims" > "$raw/${ds}-b4x3/claims.jsonl"
     if [[ ! -f "$raw/${ds}-b4x3/runs.jsonl" ]]; then  # seed with the test run's repeat 1, so only 2 and 3 run
-      $PY - "$ds" "$N" <<'PYEOF'
+      "$PY" - "$ds" "$N" <<'PYEOF'
 import json, sys
 ds, n = sys.argv[1], int(sys.argv[2])
 ids = [json.loads(l)["claim_id"] for l in open(f"bench/samples/{ds}_test_claims.jsonl")][:n]
@@ -39,10 +39,10 @@ rows = [l for l in open(f"bench/results/test/{ds}/runs.jsonl") if json.loads(l)[
 open(f"bench/runs/raw/test/{ds}-b4x3/runs.jsonl", "w").writelines(rows)
 PYEOF
     fi
-    $PY -m bench.harness --claims "$raw/${ds}-b4x3/claims.jsonl" --configs B4 --repeats 3 --split test \
+    "$PY" -m bench.harness --claims "$raw/${ds}-b4x3/claims.jsonl" --configs B4 --repeats 3 --split test \
       --retrieval "$ds" --llm openai --cap-usd "${RELIABILITY_CAP_USD:-2.5}" --out "$raw/${ds}-b4x3"
     echo "== $ds: reliability, control plane x3 (Agents SDK live for repeats 2-3)"
-    $PY -m bench.control_eval --dataset "$ds" --claims "$claims" --gold "$gold" --limit "$N" --repeats 3 \
+    "$PY" -m bench.control_eval --dataset "$ds" --claims "$claims" --gold "$gold" --limit "$N" --repeats 3 \
       --replay "$raw/${ds}-b4x3/runs.jsonl" --llm openai --budget-usd "${CONTROL_CAP_USD:-1.5}" --out "$out/reliability" > /dev/null
     cp "$raw/${ds}-b4x3/runs.jsonl" "$out/reliability/b4_runs.jsonl"
   fi
