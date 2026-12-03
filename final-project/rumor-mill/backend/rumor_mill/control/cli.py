@@ -119,6 +119,8 @@ def main(argv: list[str] | None = None) -> None:
     rs.add_argument("--reviewer", required=True)
     rs.add_argument("--note", default="")
     sub.add_parser("ledger", help="spend per worker kind")
+    ex = sub.add_parser("export-reviews", help="resolved reviews as labelled dev cases (JSONL): the feedback loop")
+    ex.add_argument("--out", type=Path, required=True)
     args = ap.parse_args(argv)
 
     store = ControlStore(make_control_engine(args.db))
@@ -170,6 +172,18 @@ def main(argv: list[str] | None = None) -> None:
     elif args.cmd == "resolve":
         store.resolve_review(args.job_id, args.label, args.reviewer, args.note)
         print(f"{args.job_id}: resolved as {args.label} by {args.reviewer}")
+    elif args.cmd == "export-reviews":
+        rows = []
+        for rv in store.reviews(open_only=False):
+            if not rv["resolved_at"]:
+                continue
+            job = store.job(rv["job_id"])
+            runs = {r["worker"]: r["label"] for r in store.worker_runs(rv["job_id"]) if r["status"] == "succeeded"}
+            rows.append({"claim": job["claim"], "claim_id": job["claim_id"] or rv["job_id"], "label": rv["resolved_label"],
+                         "why_escalated": rv["reason"], "worker_labels": runs, "reviewer": rv["reviewer"],
+                         "note": rv["note"], "resolved_at": rv["resolved_at"]})
+        args.out.write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in rows))
+        print(f"{len(rows)} resolved reviews -> {args.out} (gold labels: keep this file out of anything a worker reads)")
     elif args.cmd == "ledger":
         _print_table(store.ledger_rows(), ["worker", "runs", "input_tokens", "output_tokens", "cost_usd"])
         print(f"total ${store.spent():.4f}")

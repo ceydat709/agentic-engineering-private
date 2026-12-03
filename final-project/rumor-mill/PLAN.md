@@ -4,6 +4,22 @@ Team: Nicole Pi, Jenna Cai, Ceyda Topcu (`gigglers-jnc`)
 Written: November 28, 2026. Demo: **Friday, December 4, 2026** (optional presentation to Google).
 Requirements: [spec](../design/spec-template.md). Design: [design](../design/design-template.md).
 
+## Status (Wed 12/2)
+
+**Control plane (L4) built** to meet the final-project brief: two worker kinds (Rumor Mill B4 and an OpenAI
+Agents SDK agent), persistent queue and dispatch, start / watch / kill / resume with crash recovery, a code
+verification gate at fan-in, a cost ledger with a budget stop, and a human review queue, in the CLI, the API and
+the app's **Two-worker check** page. Part 5: [plan/5-control-plane.md](plan/5-control-plane.md). Rubric map:
+[docs/RUBRIC.md](docs/RUBRIC.md); also [CONTROL_PLANE](docs/CONTROL_PLANE.md),
+[BOUNDARY_OF_TRUST](docs/BOUNDARY_OF_TRUST.md), [EPISODE_RECORD](docs/EPISODE_RECORD.md),
+[SELF_ASSESSMENT](docs/SELF_ASSESSMENT.md).
+
+Final test benchmark (AVeriTeC, 50 claims): B0 44%, B3 54%, B4 52%, B0x3 46%, ENS 52%; no difference
+significant. FEVER test half still to run on the FEVER-index machine.
+
+**Left:** control eval + reliability run (~$3, Ceyda), FEVER test half, `npm run e2e` on a Mac, reflections
+(`docs/reflections/<name>.md`, everyone), AC-11 walkthrough, demo rehearsal. Details in plan/5 "Left".
+
 ## Status (Sun 11/29, evening)
 
 **Built, real-model tested, and benchmarked.** Everything is on `main`: backend, API, frontend, web/FEVER/AVeriTeC retrieval, harness, scorer. 115 backend tests, 3 frontend unit tests, and the AC-6 browser test pass.
@@ -53,6 +69,8 @@ The parts:
 1. [Backend core: Nicole](plan/1-core-nicole.md)
 2. [Frontend: Jenna](plan/2-frontend-jenna.md)
 3. [Retrieval and evaluation: Ceyda](plan/3-retrieval-eval-ceyda.md)
+4. [Improvement round](plan/4-improvement-round.md)
+5. [Control plane (L4): Ceyda](plan/5-control-plane.md)
 
 ## Team checkpoints
 
@@ -65,6 +83,8 @@ The parts:
 | **Wed 12/2** | Benchmark finished (both datasets), reliability repeats, results table committed | Done early, Nov 29 |
 | **Thu 12/3** | Analysis, demo claims chosen, README setup walkthrough by a teammate (AC-11), full rehearsal | |
 | **Fri 12/4** | **Demo** | |
+| **Wed 12/2** (added) | Control plane built and tested on fakes; rubric docs | **Done** |
+| **Before Dec 11** | Control eval run, FEVER test half, reflections, AC-11, rehearsal | |
 
 ## Repository layout
 
