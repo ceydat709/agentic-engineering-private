@@ -68,6 +68,18 @@ remembering it.
 - **Correction:** each call builds its own scripted worker (`test_control_eval.py`, commented in place).
 - **Preserved by:** the test checks exact per-claim scores and pass^k, so a shared-state regression fails it.
 
+## E8. The first control-plane evaluation run: a missing package
+
+- **What went wrong:** `openai-agents` was added to `pyproject.toml` after Ceyda's environment was installed,
+  so the first real run had every Agents SDK job fail at import ($0 spent on it). The gate did its job: it
+  accepted nothing and escalated all 50 claims ("failed verification"). But the run script went on, and the
+  broken table (plus SQLite `-shm` / `-wal` side files the ignore rules missed) was committed and pushed by a
+  `git add && commit && push` line queued after the script.
+- **Correction:** removed the results and side files, reinstalled, reran.
+- **Preserved by:** `bench/control_eval.py` now refuses to start if the SDK can't be imported (it fired on the
+  reliability step of that same run); `.gitignore` covers `*.sqlite-shm`, `*.sqlite-wal`, `*.sqlite-journal`;
+  and the rule we now follow: read a results table before committing it, never chain commit after a paid run.
+
 ## What the agent could not do alone
 
 Choose what "done" meant (E1), decide when a result was real (E2), run anything that costs money or needs
