@@ -13,6 +13,7 @@ dependencies = [
     "openai>=1.50",
     "httpx>=0.27",
     "trafilatura>=1.12",
+    "openai-agents>=0.26",  # control plane: production-harness worker (rumor_mill/control/production.py)
 ]
 
 [project.optional-dependencies]
