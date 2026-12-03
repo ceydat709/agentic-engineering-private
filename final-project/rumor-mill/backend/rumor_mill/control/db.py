@@ -226,6 +226,12 @@ class ControlStore:
                 artifacts.c.job_id == job_id, artifacts.c.worker == worker)).all()
         return {ref: text for ref, text in rows}
 
+    def artifact_meta(self, job_id: str, worker: str) -> dict[str, dict[str, str | None]]:
+        with self.engine.connect() as c:
+            rows = c.execute(select(artifacts.c.source_ref, artifacts.c.url, artifacts.c.title).where(
+                artifacts.c.job_id == job_id, artifacts.c.worker == worker)).all()
+        return {ref: {"url": url, "title": title} for ref, url, title in rows}
+
     # -- human review -------------------------------------------------------------
 
     def open_review(self, job_id: str, reason: str) -> None:
