@@ -80,4 +80,7 @@ README.md
     plus the price env vars and both keys. Only one investigation runs at a time (the API returns 409 otherwise).
   - **Found while testing:** a bad OpenAI key's error message (which includes part of the key) is stored and shown in the
     app as-is; `usage.cost_usd` is 0 for app investigations (no cost meter outside the control plane; not shown in the UI).
+    **Both fixed Dec 3 (Ceyda):** keys are redacted before anything is stored, streamed or returned to a model
+    (`rumor_mill/redact.py`, `tests/test_redact_keys.py`); app runs get a cost meter when prices are set
+    (`test_app_runs_record_their_cost_when_prices_are_set`).
 - [ ] Rehearse with the demo reserve.

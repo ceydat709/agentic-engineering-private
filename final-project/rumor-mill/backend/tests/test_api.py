@@ -110,3 +110,15 @@ async def test_claim_validation(claim):
     _, _, client = make()
     async with client:
         assert (await client.post("/api/investigations", json={"claim": claim})).status_code == 422
+
+
+async def test_app_runs_record_their_cost_when_prices_are_set(monkeypatch):
+    # Found in demo prep: app investigations had no cost meter, so usage.cost_usd was always 0.
+    monkeypatch.setenv("RUMOR_MILL_PRICE_INPUT_PER_MTOK", "0.20")
+    monkeypatch.setenv("RUMOR_MILL_PRICE_OUTPUT_PER_MTOK", "1.20")
+    store, _, client = make()
+    async with client:
+        inv = (await client.post("/api/investigations", json={"claim": CLAIM})).json()["id"]
+        assert await wait_done(client, inv) == "completed"
+    usage = store.get_investigation(inv).usage
+    assert usage["input_tokens"] > 0 and usage["cost_usd"] > 0

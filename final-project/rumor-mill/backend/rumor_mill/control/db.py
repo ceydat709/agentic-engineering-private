@@ -14,6 +14,9 @@ from sqlalchemy import (
 )
 from sqlalchemy.engine import Engine
 
+from ..redact import redact
+from ..store.db import create_tables
+
 meta = MetaData()
 
 jobs = Table(
@@ -103,7 +106,7 @@ def make_control_engine(url: str = "sqlite:///rumor_mill_control.sqlite") -> Eng
             cur.execute("PRAGMA busy_timeout=5000")
             cur.close()
 
-    meta.create_all(engine)
+    create_tables(meta, engine)
     return engine
 
 
@@ -153,6 +156,8 @@ class ControlStore:
 
     def set_job(self, job_id: str, **values: Any) -> None:
         values["updated_at"] = now()
+        if "decision_reason" in values:
+            values["decision_reason"] = redact(values["decision_reason"])
         with self.engine.begin() as c:
             c.execute(update(jobs).where(jobs.c.id == job_id).values(**values))
 
@@ -175,7 +180,7 @@ class ControlStore:
         with self.engine.begin() as c:
             c.execute(update(worker_runs).where(worker_runs.c.id == run_id).values(
                 status=status, label=label, result=json.dumps(result) if result is not None else None,
-                error=error, finished_at=now()))
+                error=redact(error), finished_at=now()))
 
     def worker_runs(self, job_id: str) -> list[dict[str, Any]]:
         with self.engine.connect() as c:
@@ -235,6 +240,7 @@ class ControlStore:
     # -- human review -------------------------------------------------------------
 
     def open_review(self, job_id: str, reason: str) -> None:
+        reason = redact(reason)
         with self.engine.begin() as c:
             if c.execute(select(reviews.c.job_id).where(reviews.c.job_id == job_id)).first():
                 c.execute(update(reviews).where(reviews.c.job_id == job_id).values(

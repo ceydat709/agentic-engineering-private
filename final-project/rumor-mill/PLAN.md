@@ -19,7 +19,10 @@ never-wrong-on-its-own 0.85. See `bench/results/control/fever/`.
 **Demo claims chosen and run live** (B3, web search): Great Wall → Refuted, octopus three hearts → Supported,
 "humans have five senses" → Conflicting evidence. Details and caveats in [plan/1](plan/1-core-nicole.md) "Thu 12/3".
 
-**Left:** `npm run e2e` on a Mac, reflections (`docs/reflections/<name>.md`, everyone), AC-11 walkthrough,
+Dec 3 fixes (Ceyda): API keys redacted from stored and streamed errors; app runs record their cost; a
+race when two processes open a new database at once (the occasional AC-5 test failure). 172 backend tests.
+
+**Left:** reflections (Nicole; Ceyda rewrites her draft), AC-11 with real keys,
 rehearsal (demo Fri 12/4), slides with the FEVER numbers.
 
 ## Status (Wed 12/2)
