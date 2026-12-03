@@ -45,5 +45,5 @@ Status: **done** (built and tested), **run pending** (built and tested on fakes;
 - [x] `npm run e2e` on a Mac (Jenna, Dec 3: all browser tests pass)
 - [x] Demo claims chosen and run live (Nicole, Dec 3)
 - [x] AC-11 keyless walkthrough (Jenna, Dec 2)
-- [ ] Reflections: Nicole; Ceyda rewrites her draft (Jenna done)
+- [ ] Reflections: Ceyda rewrites her draft (Jenna and Nicole done)
 - [ ] AC-11 with real keys (`RUMOR_MILL_LLM=openai`, web search) on a clean checkout; demo rehearsal
