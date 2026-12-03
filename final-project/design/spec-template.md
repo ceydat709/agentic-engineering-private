@@ -156,11 +156,41 @@ Each criterion needs an executable test or a recorded check. A test run against 
 
 No accuracy target is required, and B3 does not have to beat B0. Accuracy is reported rather than gated, so a negative result can still pass.
 
+## Scope change (Dec 2): the L4 control plane
+
+The final-project brief asks for a control plane over at least two kinds of worker; this spec was written
+before we had it and put concurrency and resume out of scope. Those items stay out of scope **for a single
+Rumor Mill investigation**; the control plane adds them one level up, around whole investigations.
+Design: [docs/CONTROL_PLANE.md](../rumor-mill/docs/CONTROL_PLANE.md). Plan and pre-registered evaluation:
+[plan/5](../rumor-mill/plan/5-control-plane.md).
+
+- **FR-C1 (Workers):** each claim job runs through two worker kinds: Rumor Mill (config B4) and a single agent
+  on the OpenAI Agents SDK, both returning the same result contract.
+- **FR-C2 (Dispatch):** jobs wait in a persistent queue and are dispatched by priority, then age, up to a
+  concurrency limit.
+- **FR-C3 (Lifecycle):** jobs can be started, watched (status, heartbeats), killed from any process, and resumed;
+  after a crash, unfinished jobs are requeued and workers that already succeeded are not run again.
+- **FR-C4 (Gate):** a code gate accepts a job only if every worker returned a verdict, decisive verdicts cite
+  passages, every quote is found in a document that worker's tools retrieved, labels agree, and no review flag
+  was raised.
+- **FR-C5 (Ledger):** every worker run is charged, failed ones included; dispatch stops before a job could exceed
+  the budget.
+- **FR-C6 (Escalation):** every job the gate doesn't accept waits for a named reviewer, whose label and note
+  are stored and can be exported as labelled dev cases.
+- **FR-C7 (Least agency):** the production worker has exactly two tools (search, open) with limits enforced in
+  code, retrieved text fenced as untrusted data, and vendor tracing off.
+- **AC-13 (FR-C1 to FR-C6):** control-plane tests on fakes, including a SIGKILL-and-resume test and a
+  cross-process kill. *Fails if* any job can end outside a defined state or a fabricated quote is accepted.
+- **AC-14 (FR-C7, NFR-3):** the production worker can't call a tool it wasn't given, and an injected page can't
+  close its data fence.
+- **AC-15:** the control-plane evaluation follows the rules fixed in plan/5 before any run, and its tables
+  regenerate from recorded rows (`control_eval --check`). A negative result passes.
+
 ## Out of Scope
 
 - Public hosting, user accounts, and multi-user access.
-- Concurrent investigations.
-- Resuming an interrupted investigation.
+- Concurrent investigations *inside one Rumor Mill run* (the control plane runs jobs concurrently; see the scope change above).
+- Resuming an interrupted investigation *mid-run* (the control plane resumes jobs at the worker level).
 - Downloadable reports.
 - User-directed investigations, where the user steers the agents during a run.
 - Larger security suites beyond the injection fixtures in AC-7.

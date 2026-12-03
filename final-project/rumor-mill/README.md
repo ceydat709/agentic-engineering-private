@@ -100,6 +100,59 @@ result = await run_investigation(claim, RunConfig(config_id="B2"), retrieval, ll
 - `backend/rumor_mill/retrieval/base.py`: the `RetrievalAdapter` interface real adapters implement.
 - `backend/tests/fixtures/sample_run.jsonl`: a complete recorded run. Regenerate with `python -m tests.fixtures.make_sample_run` from `backend/`.
 
+## Control plane (two-worker check)
+
+Each claim can run as a **job** through two kinds of worker, Rumor Mill (config B4) and a single agent on the
+OpenAI Agents SDK; a code gate accepts the verdict only when both workers' quotes are found in what their tools
+retrieved and their labels agree, and sends everything else to a person. Design:
+[docs/CONTROL_PLANE.md](docs/CONTROL_PLANE.md). Trust card: [docs/BOUNDARY_OF_TRUST.md](docs/BOUNDARY_OF_TRUST.md).
+Rubric map: [docs/RUBRIC.md](docs/RUBRIC.md).
+
+**In the app:** it starts with the backend; click **Two-worker check** in the header to submit a claim, watch
+the jobs, kill or resume one, and resolve reviews. Keyless by default (scripted workers).
+
+**From the command line** (from `backend/`; state in `rumor_mill_control.sqlite`, gitignored):
+
+```bash
+.venv/bin/python -m rumor_mill.control submit --claim "The Great Wall of China is visible from space."
+.venv/bin/python -m rumor_mill.control run --llm fake --retrieval fake      # dispatch until the queue is empty
+.venv/bin/python -m rumor_mill.control status                               # or: watch
+.venv/bin/python -m rumor_mill.control reviews
+.venv/bin/python -m rumor_mill.control resolve JOB_ID --label refuted --reviewer NAME --note "why"
+.venv/bin/python -m rumor_mill.control kill JOB_ID                          # from any terminal
+.venv/bin/python -m rumor_mill.control resume JOB_ID
+.venv/bin/python -m rumor_mill.control ledger
+.venv/bin/python -m rumor_mill.control export-reviews --out cases.jsonl     # reviews -> labelled dev cases
+```
+
+Real models: `run --llm openai --retrieval web --budget-usd 1` (the budget is required) with the key and
+prices loaded as above.
+
+| Env var | Values | Default |
+|---|---|---|
+| `RUMOR_MILL_CONTROL` | `1`, `0`: run the control plane inside the app | `1` |
+| `RUMOR_MILL_CONTROL_DB` | SQLite URL for jobs, artifacts, ledger, reviews | next to `RUMOR_MILL_DB`, `*_control.sqlite` |
+| `RUMOR_MILL_CONTROL_BUDGET_USD` | stop starting jobs past this spend | `3.0` with `openai` |
+| `RUMOR_MILL_CONTROL_CONFIG` | Rumor Mill worker config | `B4` |
+
+| Endpoint | Purpose |
+|---|---|
+| `POST /api/control/jobs` `{"claim": "..."}`, `GET /api/control/jobs` | Submit; list with status and spend |
+| `GET /api/control/jobs/{id}` | Worker results with verified quotes, gate decision, review |
+| `POST /api/control/jobs/{id}/kill`, `/resume` | Lifecycle (`409` when not allowed) |
+| `GET /api/control/reviews`, `POST /api/control/reviews/{id}` | Open reviews; resolve with label, reviewer, note |
+| `GET /api/control/ledger` | Spend per worker kind |
+
+**Evaluation** (rules fixed before any run in [plan/5](plan/5-control-plane.md)): `bench/run_control_eval.sh`
+runs both workers on the frozen test claims (the Rumor Mill worker replays the recorded B4 runs, the SDK
+worker runs live) and then the pass^k reliability repeats; results land in `bench/results/control/<dataset>/`.
+
+```bash
+DATASETS=averitec bash bench/run_control_eval.sh     # ~$3; needs the OpenAI key loaded
+backend/.venv/bin/python -m bench.control_eval --check --dataset averitec --claims bench/samples/averitec_test_claims.jsonl \
+  --gold bench/samples/averitec_test_gold.jsonl --replay bench/results/test/averitec/runs.jsonl --out bench/results/control/averitec
+```
+
 ## Benchmark
 
 Run from `final-project/rumor-mill/`. Claims files have no labels; gold labels live in a separate file that only the scorer reads.

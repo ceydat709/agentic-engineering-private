@@ -30,3 +30,5 @@ Shared plan: [PLAN.md](../PLAN.md). Demo: Friday, December 4.
   - Cost: B3 costs 3-4x B0 in tokens ($0.021 vs $0.006 per FEVER run; $0.034 vs $0.015 AVeriTeC) and about 2x the latency.
   - Reliability: B0 agreed on all 3 runs for 3 of 5 claims, B3 for 3 of 5 claims (both 0.67 on the rest).
   - AVeriTeC score is low partly by construction: our "questions" are search queries, not generated questions.
+- [x] **Improvement round and final test benchmark** (Ceyda, Dec 1-2): see [plan/4](4-improvement-round.md). AVeriTeC test (50 claims): B0 44%, B3 54%, B4 52%, B0x3 46%, ENS 52%; nothing significant. FEVER test half still to run on the FEVER-index machine.
+- [x] **Control plane (L4)** (Ceyda with the coding agent, Dec 2): see [plan/5](5-control-plane.md) and `docs/`. **Still to do:** `DATASETS=averitec bash bench/run_control_eval.sh` (~$3), commit `bench/results/control/`; edit `docs/reflections/ceyda.md` into your own words.

@@ -313,3 +313,19 @@ def test_cli_end_to_end_keyless(tmp_path, capsys):
     main(db + ["status"])
     out = capsys.readouterr().out
     assert "accepted" in out and "rumor_mill and agents_sdk agree on refuted" in out
+
+
+def test_resolved_reviews_export_as_labelled_cases(tmp_path):
+    """The feedback loop: a person's decision on an escalated claim becomes a labelled
+    case for the next round of dev tuning."""
+    from rumor_mill.control.cli import main
+    db = f"sqlite:///{tmp_path}/c.sqlite"
+    store = ControlStore(make_control_engine(db))
+    p = plane(store, ScriptedWorker("a", "refuted"), ScriptedWorker("b", "supported"))
+    jid = p.submit(CLAIM)
+    asyncio.run(p.run(poll_s=0.01))
+    store.resolve_review(jid, "refuted", reviewer="ceyda", note="NASA page")
+    out = tmp_path / "cases.jsonl"
+    main(["--db", db, "export-reviews", "--out", str(out)])
+    [case] = [json.loads(line) for line in out.read_text().splitlines()]
+    assert case["claim"] == CLAIM and case["label"] == "refuted" and case["worker_labels"] == {"a": "refuted", "b": "supported"}

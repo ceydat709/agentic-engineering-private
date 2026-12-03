@@ -28,8 +28,8 @@ Three constraints shape the design: a total API budget of $25, demos on December
 **Non-goals**
 
 - Beating the single-agent baseline as a project requirement. The benchmark is meant to test that question, and a negative result is acceptable.
-- Public hosting, accounts, or concurrent investigations.
-- Resuming interrupted runs.
+- Public hosting or accounts.
+- Concurrency and resume inside one investigation (the control plane provides both at the job level; see below).
 - Comparing models or providers. All roles use `gpt-5.6-luna`, so that benchmark differences come from the architecture.
 - Live web search in benchmark runs.
 - A written technical report.
@@ -250,6 +250,17 @@ if result is valid and every citation resolves: save verdict; status = completed
 else: status = inconclusive; report what is missing
 ```
 
+### Control plane (added Dec 2)
+
+Around whole investigations sits an L4 control plane (`backend/rumor_mill/control/`): each claim becomes a job
+that runs through two worker kinds, Rumor Mill (B4) and a single agent on the OpenAI Agents SDK. A persistent
+SQLite queue dispatches jobs by priority under a concurrency limit and a budget; heartbeats, kill, crash
+recovery and resume manage the workers; a code gate at fan-in accepts a verdict only when both workers' quotes
+are found in what their own tools retrieved and their labels agree; everything else waits for a named
+reviewer. The shape (redundant workers arbitrated by a code gate) follows from our results: a single verdict is
+unreliable on real-world claims, and our model adjudicator was the main failure point, so the arbiter is code.
+Full design, diagrams and lifecycle: [docs/CONTROL_PLANE.md](../rumor-mill/docs/CONTROL_PLANE.md).
+
 ## Alternatives considered
 
 - **Single strong agent:** the simplest and cheapest design, and often the right place to start. It can't test our research question or keep investigators independent. We keep it as baseline B0 instead of discarding it.
@@ -263,6 +274,12 @@ else: status = inconclusive; report what is missing
 - **Live web search in benchmarks:** closer to real use, but less reproducible, and it can surface the fact-check article a claim came from. The trade-off is that benchmarks don't directly test the live search path.
 - **WebSockets instead of SSE:** two-way communication isn't needed, because user commands use REST. SSE is simpler and reconnects naturally by sequence number.
 - **Cytoscape.js instead of React Flow:** stronger layouts and better for large graphs, but custom React node UIs take more work. Filtering and grouping should keep our graphs manageable.
+- **A model judge at the control plane's fan-in:** could weigh two verdicts, but our adjudicator overrode both
+  debaters 7 times on held-out claims and was right once. The gate is code: quote checks and label agreement,
+  with people deciding the rest.
+- **Parallel split work or a specialist pipeline as the L4 shape:** a claim is one indivisible job, and the
+  specialist pipeline already lives inside the Rumor Mill worker, so redundancy plus a gate is the shape that adds
+  an independent check.
 - **Postgres instead of SQLite:** unnecessary for one local user and one active investigation.
 
 ## Cross-cutting concerns
