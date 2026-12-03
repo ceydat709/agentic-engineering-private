@@ -1,0 +1,90 @@
+{"claim_id": "111637", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "60039", "dataset": "fever", "evidence": [[["Superhuman", 6]]], "label": "REFUTES"}
+{"claim_id": "188571", "dataset": "fever", "evidence": [[["Pitch_Perfect_2", 2]]], "label": "SUPPORTS"}
+{"claim_id": "95104", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "120133", "dataset": "fever", "evidence": [[["Chris_Bosh", 1], ["Georgia_Institute_of_Technology", 0]]], "label": "REFUTES"}
+{"claim_id": "141370", "dataset": "fever", "evidence": [[["Recovery_-LRB-Eminem_album-RRB-", 13]], [["Recovery_-LRB-Eminem_album-RRB-", 0]]], "label": "SUPPORTS"}
+{"claim_id": "206462", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "140923", "dataset": "fever", "evidence": [[["The_Winds_of_Winter", 0]]], "label": "REFUTES"}
+{"claim_id": "157196", "dataset": "fever", "evidence": [[["Johann_Wolfgang_von_Goethe", 13]]], "label": "SUPPORTS"}
+{"claim_id": "56425", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "63686", "dataset": "fever", "evidence": [[["Mary_of_Teck", 12]]], "label": "REFUTES"}
+{"claim_id": "13668", "dataset": "fever", "evidence": [[["Elizabeth_Olsen", 0]], [["Elizabeth_Olsen", 1]], [["Elizabeth_Olsen", 2]]], "label": "SUPPORTS"}
+{"claim_id": "84956", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "17628", "dataset": "fever", "evidence": [[["Jack_Lowden", 0]], [["Jack_Lowden", 1]], [["Jack_Lowden", 4]], [["Jack_Lowden", 5], ["Laurence_Olivier_Award_for_Best_Actor_in_a_Supporting_Role", 0]], [["Jack_Lowden", 9]], [["Jack_Lowden", 12]]], "label": "REFUTES"}
+{"claim_id": "62053", "dataset": "fever", "evidence": [[["Ellen_DeGeneres", 0], ["The_Ellen_Show", 0]]], "label": "SUPPORTS"}
+{"claim_id": "139796", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "787", "dataset": "fever", "evidence": [[["Shawn_Carlson", 0]]], "label": "REFUTES"}
+{"claim_id": "201738", "dataset": "fever", "evidence": [[["North_Vietnam", 0]]], "label": "SUPPORTS"}
+{"claim_id": "123367", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "202059", "dataset": "fever", "evidence": [[["Tamerlan_Tsarnaev", 8]], [["Tamerlan_Tsarnaev", 13]]], "label": "REFUTES"}
+{"claim_id": "39605", "dataset": "fever", "evidence": [[["Neil_Diamond", 0]], [["Neil_Diamond", 2]], [["Neil_Diamond", 3]], [["Neil_Diamond", 6]]], "label": "SUPPORTS"}
+{"claim_id": "18615", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "105304", "dataset": "fever", "evidence": [[["Brazzers", 0]]], "label": "REFUTES"}
+{"claim_id": "34766", "dataset": "fever", "evidence": [[["Duff_McKagan", 11]], [["Duff_McKagan", 12]]], "label": "SUPPORTS"}
+{"claim_id": "152108", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "149042", "dataset": "fever", "evidence": [[["Sarah_Hyland", 1]]], "label": "REFUTES"}
+{"claim_id": "107192", "dataset": "fever", "evidence": [[["Floppy_disk", 0]]], "label": "SUPPORTS"}
+{"claim_id": "33634", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "208440", "dataset": "fever", "evidence": [[["Excuse_My_French_-LRB-album-RRB-", 0]]], "label": "REFUTES"}
+{"claim_id": "203393", "dataset": "fever", "evidence": [[["Goosebumps_-LRB-film-RRB-", 1]]], "label": "SUPPORTS"}
+{"claim_id": "97642", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "219190", "dataset": "fever", "evidence": [[["Species_distribution", 14]]], "label": "REFUTES"}
+{"claim_id": "174602", "dataset": "fever", "evidence": [[["Artpop", 13]]], "label": "SUPPORTS"}
+{"claim_id": "106417", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "166506", "dataset": "fever", "evidence": [[["Roswell_-LRB-TV_series-RRB-", 0]]], "label": "REFUTES"}
+{"claim_id": "61817", "dataset": "fever", "evidence": [[["Ronaldinho", 10]], [["Brazil_national_football_team", 0], ["Ronaldinho", 10]]], "label": "SUPPORTS"}
+{"claim_id": "123886", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "66146", "dataset": "fever", "evidence": [[["Bloods", 0]]], "label": "REFUTES"}
+{"claim_id": "12683", "dataset": "fever", "evidence": [[["CONCACAF_Champions_League", 0]]], "label": "SUPPORTS"}
+{"claim_id": "61400", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "185413", "dataset": "fever", "evidence": [[["CHiPs_-LRB-film-RRB-", 0]]], "label": "REFUTES"}
+{"claim_id": "165904", "dataset": "fever", "evidence": [[["Alice_Cooper", 0]]], "label": "SUPPORTS"}
+{"claim_id": "175653", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "38750", "dataset": "fever", "evidence": [[["Henry_Cavill", 8]]], "label": "REFUTES"}
+{"claim_id": "28862", "dataset": "fever", "evidence": [[["Prescott,_Arizona", 0]], [["Prescott,_Arizona", 3]], [["Prescott,_Arizona", 5]], [["Prescott,_Arizona", 11]]], "label": "SUPPORTS"}
+{"claim_id": "162673", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "171084", "dataset": "fever", "evidence": [[["Lalla_Ward", 0]]], "label": "REFUTES"}
+{"claim_id": "226122", "dataset": "fever", "evidence": [[["Richard_Dawkins", 16]]], "label": "SUPPORTS"}
+{"claim_id": "121739", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "184054", "dataset": "fever", "evidence": [[["Kenneth_Lonergan", 0]], [["Kenneth_Lonergan", 1]], [["Gangs_of_New_York", 1], ["Kenneth_Lonergan", 2]], [["Kenneth_Lonergan", 3], ["Manchester_by_the_Sea_-LRB-film-RRB-", 0]]], "label": "REFUTES"}
+{"claim_id": "50924", "dataset": "fever", "evidence": [[["Andrew_Kevin_Walker", 0]]], "label": "SUPPORTS"}
+{"claim_id": "85060", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "70099", "dataset": "fever", "evidence": [[["United_Nations_Charter", 1]]], "label": "REFUTES"}
+{"claim_id": "40643", "dataset": "fever", "evidence": [[["Tangled", 0]], [["Tangled", 12]]], "label": "SUPPORTS"}
+{"claim_id": "71166", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "205648", "dataset": "fever", "evidence": [[["St._Anger", 0]]], "label": "REFUTES"}
+{"claim_id": "55065", "dataset": "fever", "evidence": [[["Ripon_College_-LRB-Wisconsin-RRB-", 0]]], "label": "SUPPORTS"}
+{"claim_id": "160309", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "102079", "dataset": "fever", "evidence": [[["Zoey_Deutch", 1]]], "label": "REFUTES"}
+{"claim_id": "105236", "dataset": "fever", "evidence": [[["Mirny_-LRB-sloop-of-war-RRB-", 0]], [["Circumnavigation", 0], ["Mirny_-LRB-sloop-of-war-RRB-", 0]]], "label": "SUPPORTS"}
+{"claim_id": "78160", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "94660", "dataset": "fever", "evidence": [[["Jed_Whedon", 0]]], "label": "REFUTES"}
+{"claim_id": "135499", "dataset": "fever", "evidence": [[["Martin_Van_Buren", 0]], [["Martin_Van_Buren", 1]]], "label": "SUPPORTS"}
+{"claim_id": "135903", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "136274", "dataset": "fever", "evidence": [[["Luke_Cage", 6]], [["Luke_Cage", 8]], [["Luke_Cage", 12], ["The_Defenders_-LRB-miniseries-RRB-", 0]], [["Luke_Cage", 8], ["The_New_Avengers_-LRB-comics-RRB-", 0]]], "label": "REFUTES"}
+{"claim_id": "108889", "dataset": "fever", "evidence": [[["Blade_Runner_2049", 0]], [["Blade_Runner", 0], ["Blade_Runner_2049", 1]], [["Blade_Runner_2049", 2]], [["Blade_Runner_2049", 4]]], "label": "SUPPORTS"}
+{"claim_id": "93664", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "112163", "dataset": "fever", "evidence": [[["Knocked_Up", 0]], [["Knocked_Up", 4]]], "label": "REFUTES"}
+{"claim_id": "166474", "dataset": "fever", "evidence": [[["Roswell_-LRB-TV_series-RRB-", 0]]], "label": "SUPPORTS"}
+{"claim_id": "121152", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "181827", "dataset": "fever", "evidence": [[["Don_Hall_-LRB-filmmaker-RRB-", 0]]], "label": "REFUTES"}
+{"claim_id": "73715", "dataset": "fever", "evidence": [[["Queen_-LRB-band-RRB-", 0]]], "label": "SUPPORTS"}
+{"claim_id": "30641", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "97028", "dataset": "fever", "evidence": [[["The_SpongeBob_SquarePants_Movie", 1]]], "label": "REFUTES"}
+{"claim_id": "89707", "dataset": "fever", "evidence": [[["P.S._I_Love_You_-LRB-film-RRB-", 0]], [["Hilary_Swank", 10], ["P.S._I_Love_You_-LRB-film-RRB-", 2]]], "label": "SUPPORTS"}
+{"claim_id": "61843", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "4916", "dataset": "fever", "evidence": [[["Paul_Nicholls_-LRB-actor-RRB-", 1]]], "label": "REFUTES"}
+{"claim_id": "37281", "dataset": "fever", "evidence": [[["Stan_Beeman", 0], ["The_Americans_-LRB-2013_TV_series-RRB-", 0]]], "label": "SUPPORTS"}
+{"claim_id": "196977", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "148149", "dataset": "fever", "evidence": [[["Shut_Up_-LRB-Stormzy_song-RRB-", 0]]], "label": "REFUTES"}
+{"claim_id": "106668", "dataset": "fever", "evidence": [[["Sean_Penn", 5], ["Sean_Penn", 6], ["Sean_Penn", 7], ["Sean_Penn", 8], ["Sean_Penn", 11]], [["Sean_Penn", 5], ["Sean_Penn", 6], ["Sean_Penn", 7], ["Sean_Penn", 8], ["Sean_Penn", 11], ["Sean_Penn", 12], ["Sean_Penn", 13]]], "label": "SUPPORTS"}
+{"claim_id": "161244", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "140776", "dataset": "fever", "evidence": [[["Natasha_Lyonne", 0]]], "label": "REFUTES"}
+{"claim_id": "214790", "dataset": "fever", "evidence": [[["The_Tracey_Fragments_-LRB-film-RRB-", 6]]], "label": "SUPPORTS"}
+{"claim_id": "215225", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "38585", "dataset": "fever", "evidence": [[["Spider-Man_2", 0]]], "label": "REFUTES"}
+{"claim_id": "211775", "dataset": "fever", "evidence": [[["Brick_-LRB-film-RRB-", 0]]], "label": "SUPPORTS"}
+{"claim_id": "11115", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "94724", "dataset": "fever", "evidence": [[["Daag_-LRB-1973_film-RRB-", 5]]], "label": "REFUTES"}
+{"claim_id": "41850", "dataset": "fever", "evidence": [[["Bret_Easton_Ellis", 20]]], "label": "SUPPORTS"}

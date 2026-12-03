@@ -162,6 +162,31 @@ def write(dataset: str, result: dict[str, tuple[list[dict], list[dict]]], only: 
         print(f"{dataset} {split}: {len(claims)} claims {dict(labels)}")
 
 
+FROZEN_ORDER = ("dev", "heldout", "test", "dev2")  # the order splits were drawn in
+
+
+def frozen_sizes(dataset: str) -> dict[str, int]:
+    """Sizes of the committed splits, in drawing order (absent splits are skipped)."""
+    sizes = {}
+    for split in FROZEN_ORDER:
+        path = OUT / f"{dataset}_{split}_claims.jsonl"
+        if path.exists():
+            sizes[split] = sum(1 for line in path.read_text().split("\n") if line.strip())
+    return sizes
+
+
+def confirm_split(n: dict[str, int], seed: int, store: Path | None) -> None:
+    """Draw the plan/6 confirmation split after every frozen split. `write` checks that
+    each frozen split regenerates byte for byte, so the new claims are disjoint from all
+    of them and nothing committed changes."""
+    for dataset, size in n.items():
+        if size <= 0:
+            continue
+        sizes = {**frozen_sizes(dataset), "confirm": size}
+        result = fever(sizes, seed) if dataset == "fever" else averitec(sizes, seed, store)
+        write(dataset, result, only={"confirm"})
+
+
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dev", type=int, default=10, help="dev claims per dataset (smoke test)")
@@ -172,6 +197,9 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--test", type=int, default=0,
                     help="claims per dataset for a fresh final test split, disjoint from dev and held-out. "
                          "Only the test files are written; dev and held-out must regenerate unchanged")
+    ap.add_argument("--confirm", nargs=2, type=int, default=None, metavar=("FEVER", "AVERITEC"),
+                    help="claims for a confirmation split (plan/6), drawn after every frozen split. Frozen "
+                         "sizes are read from the committed files, which must regenerate unchanged")
     ap.add_argument("--seed", type=int, default=4995)
     ap.add_argument("--datasets", nargs="+", default=["fever", "averitec"])
     ap.add_argument("--averitec-store", type=Path, default=None,
@@ -181,6 +209,9 @@ def main(argv: list[str] | None = None) -> None:
     args = ap.parse_args(argv)
     if args.add_averitec_qa:
         add_averitec_qa()
+        return
+    if args.confirm:
+        confirm_split(dict(zip(("fever", "averitec"), args.confirm)), args.seed, args.averitec_store)
         return
     sizes = {"dev": args.dev, "heldout": args.heldout}
     only = None
