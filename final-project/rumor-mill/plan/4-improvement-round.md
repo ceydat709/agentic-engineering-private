@@ -40,9 +40,9 @@ investigators disagree or in B3).
     All 30 dev claims: B3 14, B4 14.
   - **Decision (Dec 1): freeze B4 at v3.1.** 30 claims can't separate the configs; more tuning would chase noise. No
     prompt or code change to B0-B4 after this line until the test split has run.
-- [ ] Final run on the test split, one dataset per machine if needed: `DATASETS=averitec bash bench/run_final.sh` (Ceyda's Mac, ~$4.50, cap $7) and `DATASETS=fever bash bench/run_final.sh` (machine with the FEVER index, ~$2.50, cap $4). Each pushes `bench/results/test/<dataset>/` and leaves `test_runs_<dataset>.zip` on the Desktop.
-- [ ] Analysis of B0 vs B3 vs B4 on the test split; update findings and slides.
-- [ ] If B4 wins, decide whether the live demo uses B4 (the API defaults to B3).
+- [x] Final run on the test split (AVeriTeC Dec 2, FEVER Dec 3), one dataset per machine if needed: `DATASETS=averitec bash bench/run_final.sh` (Ceyda's Mac, ~$4.50, cap $7) and `DATASETS=fever bash bench/run_final.sh` (machine with the FEVER index, ~$2.50, cap $4). Each pushes `bench/results/test/<dataset>/` and leaves `test_runs_<dataset>.zip` on the Desktop.
+- [ ] Analysis of B0 vs B3 vs B4 on the test split; update findings and slides. Tables are generated (`bench/results/test/*/analysis.md`, `analysis_pooled.md`); slides still need them.
+- [ ] If B4 wins, decide whether the live demo uses B4 (the API defaults to B3). B4 did not win: AVeriTeC B3 27 / B4 26, FEVER B3 34 / B4 35, pooled 3 gained / 3 lost.
 
 ## Experiment 2: is it the agents, or just more compute? (rules fixed Dec 1, ~22:00, before results)
 
