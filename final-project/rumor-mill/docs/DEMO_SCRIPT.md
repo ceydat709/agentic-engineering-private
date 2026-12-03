@@ -13,8 +13,10 @@ Stage directions are in *italics*. Button and tab names match the app exactly.
       `RUMOR_MILL_DB=.../data/demo-b4.sqlite`, web search on, both keys loaded.
 - [ ] Frontend at http://127.0.0.1:5173; browser zoom so node text is readable from the back of the room.
 - [ ] **Past investigations…** lists: Einstein, octopus, five senses, Great Wall, El Dorado cats, Twitter/Biden.
-- [ ] **Two-worker check** page has at least one finished job (run one in rehearsal; each takes 1–2 minutes and
-      about $0.03). Ideally one *accepted* and one *needs review*.
+- [ ] **Two-worker check** page shows the two prepared jobs (run Dec 3, $0.05): **Octopuses have three hearts**
+      = *needs review* (Rumor Mill: Supported, 4 quotes; SDK agent: Insufficient evidence, no quotes) and **The
+      Great Wall…** = *accepted* as Refuted (both agree, all quotes verified). **Do not resolve the octopus
+      review in rehearsal**: a decision can only be recorded once, and section 4 records it live.
 - [ ] Results slide and limitations slide open in another window.
 - [ ] Fallback ready: **Sample run** plays a recorded investigation with no backend and no network.
 
@@ -76,18 +78,29 @@ fact-checker would get this wrong either way.
 
 ## 4. The safety layer (A drives; about 1.5 min)
 
-*A clicks* **Two-worker check** *and selects the finished job in the* **Jobs** *table.*
+*A clicks* **Two-worker check** *and selects* **The Great Wall…** *(accepted) in the* **Jobs** *table.*
 
 **B:** For anything going out to real users, we don't trust one system. The control plane sends each claim to
 **two different workers**: Rumor Mill and a single agent built on OpenAI's Agents SDK. A code gate checks
 every quote both of them cite. If they agree and every quote checks out, it's accepted. If not, it goes to a
 person.
 
-*A points at the two worker cards: each verdict, its quotes, and the decision line under the claim.*
+*A points at the two worker cards: both say Refuted, each with its verified quotes, and the decision line
+"agree on refuted; all citations verified".*
 
-**A:** *(If a job is* **needs review***)* Here they disagreed, so it's waiting for a human. *A types a name and a
-note in* **Human review** *and clicks* **Record decision**. That decision is stored with who made it and why,
-and it can be exported as a labeled test case for the next round of improvements.
+**A:** Both agreed and every quote checked out, so this one was accepted automatically.
+
+*A selects* **Octopuses have three hearts.** *(needs review).*
+
+**A:** This one they disagreed on. Rumor Mill says Supported with four verified quotes; the single SDK agent
+says "insufficient evidence" and cited nothing. Neither gets to win on its own, so it's waiting for a person.
+
+*A picks* **Supported** *in* **Human review***, types a name and a note like "Rumor Mill's four quotes all
+check out", and clicks* **Record decision**.
+
+**B:** That decision is stored with who made it and why, and it can be exported as a labeled test case for the
+next round of improvements. Notice the disagreement here was the *weaker* worker's miss; that's exactly what
+our evaluation found: escalations often flag the second worker's mistakes, not Rumor Mill's.
 
 **B:** It also keeps a cost ledger with a budget stop, and jobs can be killed, resumed, and survive a crash.
 
@@ -143,8 +156,11 @@ to run a claim of yours.
   tested: 77% vs 73% for one agent on the same model, on 350 unseen claims.
 - **"Why do the agents usually agree?"** They share one model, so they share blind spots. That's our biggest
   known risk; the fix is a second worker on a different model family (not allowed in this course).
-- **"Does it overclaim?"** Show the **Great Wall** run: it called it *Conflicting*, not flatly false, because
-  astronauts Eugene Cernan and Ed Lu reported seeing parts of it from low orbit.
+- **"Does it overclaim?"** Show the **Great Wall** run in **Past investigations…**: it called it *Conflicting*,
+  not flatly false, because astronauts Eugene Cernan and Ed Lu reported seeing parts of it from low orbit.
+  Be ready for the follow-up: the same claim on the Two-worker check page came back *Refuted*. Same system,
+  different run: on borderline claims the label varies (Rumor Mill gives the same answer on about 90% of
+  claims across three runs), which is why the report states its uncertainty.
 - **"How much does it cost?"** About 2 cents a claim for Rumor Mill in the benchmark (2–4 cents with live web
   search) vs 0.15 cents for the single SDK agent.
 - **"Why should I trust your numbers?"** The tests were committed before the runs, the claims were drawn after
