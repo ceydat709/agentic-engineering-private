@@ -50,3 +50,21 @@ test("the sample run presents its verdict and inspectable citations without the 
   await page.getByRole("button", { name: "Inspect passage" }).first().click();
   await expect(page.getByRole("button", { name: "inspector" })).toHaveAttribute("aria-pressed", "true");
 });
+
+test("fitting the evidence graph keeps labels at full size on a projector", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.route("**/api/**", (route) => route.abort());
+  await page.goto("/");
+  await page.getByLabel("Replay speed").selectOption("16");
+  await page.getByRole("button", { name: "Sample run" }).click();
+  await expect(page.locator(".verdict-card .verdict")).toHaveText("Refuted");
+
+  const viewport = page.locator(".react-flow__viewport");
+  const zoom = () => viewport.evaluate((element) => new DOMMatrix(getComputedStyle(element).transform).a);
+  await expect.poll(zoom).toBeGreaterThanOrEqual(1);
+
+  await page.locator(".react-flow__controls-zoomout").click();
+  await expect.poll(zoom).toBeLessThan(1);
+  await page.locator(".react-flow__controls-fitview").click();
+  await expect.poll(zoom).toBeGreaterThanOrEqual(1);
+});
