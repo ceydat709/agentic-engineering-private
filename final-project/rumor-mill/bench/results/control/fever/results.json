@@ -1,0 +1,17 @@
+{
+  "accepted": 37,
+  "accepted_correct": 30,
+  "agents_sdk_correct": 36,
+  "agents_sdk_cost_per_run": 0.0014,
+  "escalated": 13,
+  "escalated_agents_sdk_correct": 6,
+  "escalated_rumor_mill_correct": 5,
+  "escalation_reasons": {
+    "failed verification": 1,
+    "workers disagree": 12
+  },
+  "fallback_correct": 35,
+  "n_claims": 50,
+  "rumor_mill_correct": 35,
+  "rumor_mill_recorded_cost_per_run": 0.0217
+}

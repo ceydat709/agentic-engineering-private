@@ -1,0 +1,50 @@
+{"claim_id": "123822", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "39801", "dataset": "fever", "evidence": [[["The_Quiet", 0]]], "label": "REFUTES"}
+{"claim_id": "193450", "dataset": "fever", "evidence": [[["Captain_America's_shield", 1]]], "label": "SUPPORTS"}
+{"claim_id": "117510", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "149179", "dataset": "fever", "evidence": [[["David_Spade", 2]]], "label": "REFUTES"}
+{"claim_id": "119935", "dataset": "fever", "evidence": [[["Due_Date", 2]]], "label": "SUPPORTS"}
+{"claim_id": "53948", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "141561", "dataset": "fever", "evidence": [[["Carlos_Santana", 0]]], "label": "REFUTES"}
+{"claim_id": "116391", "dataset": "fever", "evidence": [[["Basildon", 13]]], "label": "SUPPORTS"}
+{"claim_id": "64985", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "152694", "dataset": "fever", "evidence": [[["Ricardo_Montalba\u0301n", 0]]], "label": "REFUTES"}
+{"claim_id": "45302", "dataset": "fever", "evidence": [[["Battle_of_the_Trebia", 6]], [["Battle_of_the_Trebia", 0], ["Battle_of_the_Trebia", 6]]], "label": "SUPPORTS"}
+{"claim_id": "132490", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "174013", "dataset": "fever", "evidence": [[["The_Endless_River", 0]]], "label": "REFUTES"}
+{"claim_id": "50354", "dataset": "fever", "evidence": [[["Flaked", 2]]], "label": "SUPPORTS"}
+{"claim_id": "28330", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "121454", "dataset": "fever", "evidence": [[["Bessie_Smith", 0]]], "label": "REFUTES"}
+{"claim_id": "171616", "dataset": "fever", "evidence": [[["Dave_Gibbons", 0]]], "label": "SUPPORTS"}
+{"claim_id": "193461", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "144200", "dataset": "fever", "evidence": [[["Heroes_-LRB-TV_series-RRB-", 8]]], "label": "REFUTES"}
+{"claim_id": "51290", "dataset": "fever", "evidence": [[["Camden,_New_Jersey", 40]]], "label": "SUPPORTS"}
+{"claim_id": "159690", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "44061", "dataset": "fever", "evidence": [[["Jed_Whedon", 0]]], "label": "REFUTES"}
+{"claim_id": "5972", "dataset": "fever", "evidence": [[["Poseidon_-LRB-film-RRB-", 6]]], "label": "SUPPORTS"}
+{"claim_id": "171483", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "103307", "dataset": "fever", "evidence": [[["Shannon_Lee", 0]]], "label": "REFUTES"}
+{"claim_id": "1729", "dataset": "fever", "evidence": [[["Joni_Mitchell", 20]]], "label": "SUPPORTS"}
+{"claim_id": "110695", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "217684", "dataset": "fever", "evidence": [[["The_Pelican_Brief_-LRB-film-RRB-", 0]], [["The_Pelican_Brief_-LRB-film-RRB-", 1]], [["The_Pelican_Brief_-LRB-film-RRB-", 2]], [["The_Pelican_Brief_-LRB-film-RRB-", 3]], [["Julia_Roberts", 5], ["The_Pelican_Brief_-LRB-film-RRB-", 1]]], "label": "REFUTES"}
+{"claim_id": "135928", "dataset": "fever", "evidence": [[["Dulquer_Salmaan", 5]]], "label": "SUPPORTS"}
+{"claim_id": "177187", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "200395", "dataset": "fever", "evidence": [[["Tom_DeLonge", 2]]], "label": "REFUTES"}
+{"claim_id": "60095", "dataset": "fever", "evidence": [[["Blade_Runner_2049", 1]]], "label": "SUPPORTS"}
+{"claim_id": "195910", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "94056", "dataset": "fever", "evidence": [[["Aaron_Burr", 9]]], "label": "REFUTES"}
+{"claim_id": "177856", "dataset": "fever", "evidence": [[["Milk_-LRB-film-RRB-", 0]]], "label": "SUPPORTS"}
+{"claim_id": "184072", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "108281", "dataset": "fever", "evidence": [[["Andrew_Kevin_Walker", 0]]], "label": "REFUTES"}
+{"claim_id": "147936", "dataset": "fever", "evidence": [[["Bloods", 2]]], "label": "SUPPORTS"}
+{"claim_id": "114946", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "127225", "dataset": "fever", "evidence": [[["Noah_Cyrus", 4]]], "label": "REFUTES"}
+{"claim_id": "155814", "dataset": "fever", "evidence": [[["Make_It_or_Break_It", 0]]], "label": "SUPPORTS"}
+{"claim_id": "92568", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "170004", "dataset": "fever", "evidence": [[["Brat_Pack_-LRB-actors-RRB-", 0]]], "label": "REFUTES"}
+{"claim_id": "163812", "dataset": "fever", "evidence": [[["Ukrainian_Soviet_Socialist_Republic", 7]]], "label": "SUPPORTS"}
+{"claim_id": "138595", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "219675", "dataset": "fever", "evidence": [[["Corsica", 5]], [["Corsica", 0]]], "label": "REFUTES"}
+{"claim_id": "177487", "dataset": "fever", "evidence": [[["Pythagoras", 0], ["Pythagoreanism", 0]]], "label": "SUPPORTS"}
+{"claim_id": "76543", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "121723", "dataset": "fever", "evidence": [[["Qui-Gon_Jinn", 0]]], "label": "REFUTES"}
