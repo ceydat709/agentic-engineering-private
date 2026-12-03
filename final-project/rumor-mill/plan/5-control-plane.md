@@ -88,5 +88,5 @@ is larger on FEVER's cleaner claims.
 - [x] Run `DATASETS=averitec bash bench/run_control_eval.sh`; commit `bench/results/control/`.
 - [x] FEVER: the test half (`DATASETS=fever bash bench/run_final.sh`) and then the control eval, on the FEVER-index machine (Dec 3).
 - [x] `npm run e2e` on a Mac (includes the new control-plane browser test): Jenna, Dec 3.
-- [ ] Each person writes their individual reflection (`docs/reflections/<name>.md`): Jenna done; Nicole open; Ceyda rewrites her draft.
+- [ ] Each person writes their individual reflection (`docs/reflections/<name>.md`): Jenna and Nicole done; Ceyda rewrites her draft.
 - [x] AC-11 keyless walkthrough (Jenna, Dec 2). [ ] Real-key walkthrough and demo rehearsal (before the Dec 4 demo).
