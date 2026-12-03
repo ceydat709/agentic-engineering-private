@@ -15,6 +15,7 @@ and exact paired tests and claim no significance we don't have.
 | H2: debate amplifies correlated errors | Investigators agree on 80–95% of claims; when they agree and are wrong, debate almost never fixes it (2 of 19, 1 of 22) | **Supported**: the main failure is shared blind spots, not debate spreading them. |
 | Control plane: does a second, different worker plus a code gate beat one agent? | AVeriTeC test, 50 claims: auto-accepted right 17 / 30 (57%) vs Rumor Mill alone 26 / 50 (52%); escalated claims are harder (Rumor Mill right on 9 / 20). FEVER test, 50 claims: auto-accepted right 30 / 37 (81%) vs Rumor Mill alone 35 / 50 (70%); Rumor Mill right on 5 / 13 escalated (`bench/results/control/<dataset>/`) | **In the expected direction on both datasets, larger on FEVER; not tested for significance.** The gate accepts 13 (AVeriTeC) and 7 (FEVER) wrong verdicts that both workers shared. |
 | A single SDK agent is a much cheaper worker | AVeriTeC: Agents SDK alone 24 / 50 (48%) at $0.008 per claim vs Rumor Mill 26 / 50 at $0.035. FEVER: SDK 36 / 50 (72%) at $0.0014 vs Rumor Mill 35 / 50 at $0.022 | **Close accuracy at a quarter (AVeriTeC) to a fifteenth (FEVER) of the cost**: the multi-agent harness buys little on these splits. |
+| Is the control plane's auto-accept a confidence signal? (pre-registered, plan/6) | Exploratory on the 100 test claims: Rumor Mill right on 47 / 67 accepted vs 14 / 33 escalated (p = 0.014, stratified). **Confirmation on 120 fresh claims** (90 FEVER + 30 AVeriTeC, `bench/results/confirm/`): 56 / 88 accepted (64%) vs 22 / 32 escalated (69%), **p = 0.91** | **No: did not replicate.** On fresh claims the SDK worker was weaker (FEVER 58% vs 72% before), so disagreements flagged its errors rather than Rumor Mill's. We also searched six rules (voting, a refutation audit) for one that beats Rumor Mill alone without a person; none did (plan/6). |
 | Reliability (pass^k), 20 claims × 3 runs | AVeriTeC: Rumor Mill pass^1 0.60, pass^3 0.55, same answer 0.90; SDK 0.55 / 0.45 / 0.75; control plane right-and-auto-accepted 0.38 / 0.25; never wrong on its own 0.87 / 0.75. FEVER: Rumor Mill 0.75 / 0.70 / 0.90; SDK 0.67 / 0.60 / 0.85; right-and-auto-accepted 0.55 / 0.45; never wrong on its own 0.87 / 0.85 | **Rumor Mill is the more consistent worker; the control plane trades answers for safety**: it answers alone less often, and it never put out a wrong label in 3 runs on 15 of 20 AVeriTeC and 17 of 20 FEVER claims. |
 
 ## Where it fails (failure analysis)
@@ -79,6 +80,10 @@ sharing a model limits it.
 | Learning from reviews | `export-reviews` → labelled dev cases | Scheduled re-evaluation on those cases before any prompt change ships |
 
 ## What we'd grade ourselves down on
+
+- Our best-looking control-plane result (accepted verdicts right far more often than escalated ones) was
+  found after the fact and **failed its pre-registered confirmation** (p = 0.91 on 120 fresh claims). We
+  report the confirmation, not the exploratory number.
 
 - The FEVER half of the final test benchmark and its control eval ran a day after AVeriTeC (Dec 3), because
   they need the machine with the FEVER index. On FEVER test claims, B3 did no better than B0 (34 / 50 each).
