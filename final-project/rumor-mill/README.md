@@ -56,6 +56,7 @@ Then try the claim "The Great Wall of China is visible from space with the naked
 | `TAVILY_API_KEY` | only with `RUMOR_MILL_RETRIEVAL=web` | unset |
 | `RUMOR_MILL_USER_AGENT` | User-Agent for fetching web pages. Wikipedia refuses clients without a contact URL or email in it ([policy](https://w.wiki/4wJS)), so the default carries the team repo URL | `RumorMill/0.1 (https://github.com/ceydat709/agentic-engineering-private)` |
 | `RUMOR_MILL_MODEL` | model for `openai` runs | `gpt-5.6-luna` |
+| `RUMOR_MILL_CONFIG` | config for app investigations (`B0`–`B5`); `B4` is the one tested in plan/7 and used for the demo | `B3` |
 | `RUMOR_MILL_PRICE_INPUT_PER_MTOK`, `RUMOR_MILL_PRICE_OUTPUT_PER_MTOK` | USD per million tokens, for spend caps | unset |
 | `RUMOR_MILL_FEVER_DB` | FEVER index path | `data/fever/fever.sqlite` |
 | `RUMOR_MILL_AVERITEC_STORE` | AVeriTeC knowledge store folder (one `<claim_id>.json` per claim) | `data/averitec/knowledge_store/dev` |

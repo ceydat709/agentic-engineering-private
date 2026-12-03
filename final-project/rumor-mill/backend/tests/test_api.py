@@ -10,7 +10,7 @@ import pytest
 
 from rumor_mill.api.app import create_app
 from rumor_mill.graph import build_graph
-from rumor_mill.schemas import RunConfig
+from rumor_mill.schemas import ConfigId, RunConfig
 from rumor_mill.store import Store, make_engine
 from tests.fakes import default_corpus, default_llm
 
@@ -122,3 +122,20 @@ async def test_app_runs_record_their_cost_when_prices_are_set(monkeypatch):
         assert await wait_done(client, inv) == "completed"
     usage = store.get_investigation(inv).usage
     assert usage["input_tokens"] > 0 and usage["cost_usd"] > 0
+
+
+async def test_app_config_comes_from_the_environment(monkeypatch):
+    # Demo prep (Dec 3): the significant result (plan/7) is for B4, but the app always ran B3.
+    from rumor_mill.api.app import default_config
+    assert default_config().config_id == ConfigId.B3 and default_config().prompt_version == "v2"
+    monkeypatch.setenv("RUMOR_MILL_CONFIG", "B4")
+    store = Store(make_engine("sqlite://"))
+    app = create_app(store, lambda: default_llm(delay=0.0), default_corpus)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
+        inv = (await client.post("/api/investigations", json={"claim": CLAIM})).json()["id"]
+        assert await wait_done(client, inv) == "completed"
+    cfg = store.get_investigation(inv).config
+    assert cfg["config_id"] == "B4" and cfg["prompt_version"] == "v3.1"
+    monkeypatch.setenv("RUMOR_MILL_CONFIG", "B9")
+    with pytest.raises(ValueError):
+        default_config()
