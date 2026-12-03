@@ -51,9 +51,49 @@ def test_confirm_split_is_disjoint_from_every_frozen_split():
     for ds in ("fever", "averitec"):
         confirm = [json.loads(line) for line in (SAMPLES / f"{ds}_confirm_claims.jsonl").read_text().splitlines()]
         used = set()
-        for split in make_samples.FROZEN_ORDER:
+        for split in (s for s in make_samples.FROZEN_ORDER if s != "confirm"):
             path = SAMPLES / f"{ds}_{split}_claims.jsonl"
             if path.exists():
                 used |= {json.loads(line)["claim_id"] for line in path.read_text().splitlines() if line.strip()}
         assert confirm and not {c["claim_id"] for c in confirm} & used
         assert not any({"label", "qa", "evidence"} & set(c) for c in confirm)
+
+
+# -- plan/7: multi-agent vs single-agent power test -------------------------------------
+
+from bench import power_test  # noqa: E402
+
+
+def test_one_sided_mcnemar_and_holm():
+    assert power_test.mcnemar_one_sided(5, 0) == 1 / 32
+    assert power_test.mcnemar_one_sided(0, 0) == 1.0
+    assert power_test.mcnemar_one_sided(3, 3) > 0.5
+    assert power_test.holm({"a": 0.02, "b": 0.04}) == {"a": True, "b": True}
+    assert power_test.holm({"a": 0.03, "b": 0.04}) == {"a": False, "b": False}  # smallest must beat 0.025
+    assert power_test.holm({"a": 0.001, "b": 0.06}) == {"a": True, "b": False}
+
+
+def test_power_scoring_counts_missing_and_failed_as_wrong():
+    gold = {"1": "REFUTES", "2": "SUPPORTS", "3": "REFUTES"}
+    runs = [{"claim_id": "1", "config_id": "B4", "repeat": 1, "label": "refuted"},
+            {"claim_id": "1", "config_id": "B0", "repeat": 1, "label": "supported"},
+            {"claim_id": "2", "config_id": "B4", "repeat": 1, "label": None},
+            {"claim_id": "2", "config_id": "B0", "repeat": 1, "label": "supported"},
+            {"claim_id": "3", "config_id": "B4", "repeat": 2, "label": "refuted"}]  # repeat 2 ignored
+    control = [{"claim_id": "1", "repeat": 1, "workers": {"agents_sdk": {"status": "failed", "label": "refuted"}}},
+               {"claim_id": "2", "repeat": 1, "workers": {"agents_sdk": {"status": "succeeded", "label": "supported"}}}]
+    by = power_test.correctness(runs, control, gold, "fever")
+    assert by == {"1": {"B4": True, "B0": False, "SDK": False}, "2": {"B4": False, "B0": True, "SDK": True},
+                  "3": {"B4": False, "B0": False, "SDK": False}}
+    res = power_test.analyse(by)
+    assert res["tests"]["H1_B4_vs_SDK"]["wins"] == 1 and res["tests"]["H1_B4_vs_SDK"]["losses"] == 1
+
+
+def test_power_split_is_disjoint_from_every_earlier_split():
+    power = {json.loads(line)["claim_id"] for line in (SAMPLES / "fever_power_claims.jsonl").read_text().splitlines()}
+    used = set()
+    for split in make_samples.FROZEN_ORDER:
+        path = SAMPLES / f"fever_{split}_claims.jsonl"
+        if path.exists():
+            used |= {json.loads(line)["claim_id"] for line in path.read_text().splitlines() if line.strip()}
+    assert len(power) == 350 and not power & used

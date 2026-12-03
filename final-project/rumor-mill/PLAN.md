@@ -100,6 +100,7 @@ The parts:
 4. [Improvement round](plan/4-improvement-round.md)
 5. [Control plane (L4): Ceyda](plan/5-control-plane.md)
 6. [Trust-signal confirmation (pre-registered Dec 3)](plan/6-trust-signal.md)
+7. [Multi-agent vs single agent, powered (pre-registered Dec 3)](plan/7-power-test.md)
 
 ## Team checkpoints
 
