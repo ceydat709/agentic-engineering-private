@@ -61,20 +61,20 @@ for ds in $DATASETS; do
   if [[ $ds == averitec ]]; then
     echo "== AVeriTeC knowledge store for the test claims"
     if [[ $LLM == openai ]]; then
-      $PY -m bench.fetch_averitec_store --claims bench/samples/averitec_test_claims.jsonl
+      "$PY" -m bench.fetch_averitec_store --claims bench/samples/averitec_test_claims.jsonl
     else
-      $PY -m bench.fetch_averitec_store --claims bench/samples/averitec_test_claims.jsonl --dry-run || echo "(store check skipped: no network)"
+      "$PY" -m bench.fetch_averitec_store --claims bench/samples/averitec_test_claims.jsonl --dry-run || echo "(store check skipped: no network)"
     fi
   fi
   cap=$(cap_for "$ds"); configs=$(configs_for "$ds")
   echo "== $ds: $configs on 50 claims (cap \$$cap)"
   # shellcheck disable=SC2086  # configs is a word list on purpose
-  $PY -m bench.harness --claims "bench/samples/${ds}_test_claims.jsonl" --configs $configs --split test \
+  "$PY" -m bench.harness --claims "bench/samples/${ds}_test_claims.jsonl" --configs $configs --split test \
     --retrieval "$retrieval" --llm "$LLM" --cap-usd "$cap" --concurrency "$CONCURRENCY" --out "$RAW/$ds"
 
   vcap=$(vote_cap_for "$ds")
   echo "== $ds: B0x3 voting baseline, B0 three times per claim (cap \$$vcap)"
-  $PY -m bench.harness --claims "bench/samples/${ds}_test_claims.jsonl" --configs B0 --repeats 3 --split test \
+  "$PY" -m bench.harness --claims "bench/samples/${ds}_test_claims.jsonl" --configs B0 --repeats 3 --split test \
     --retrieval "$retrieval" --llm "$LLM" --cap-usd "$vcap" --concurrency "$CONCURRENCY" --out "$RAW/${ds}-b0x3"
 
   echo "== $ds: score and analyse"
@@ -82,8 +82,8 @@ for ds in $DATASETS; do
   cp "$RAW/$ds/runs.jsonl" "$out/runs.jsonl"
   cp "$RAW/${ds}-b0x3/runs.jsonl" "$out/b0x3_runs.jsonl"
   cp "bench/samples/${ds}_test_gold.jsonl" "$out/gold.jsonl"
-  $PY -m bench.scorer --runs "$out/runs.jsonl" --gold "$out/gold.jsonl" --out "$out" > /dev/null
-  $PY -m bench.analyze --runs "$out/runs.jsonl" --gold "$out/gold.jsonl" --vote-runs "$out/b0x3_runs.jsonl" \
+  "$PY" -m bench.scorer --runs "$out/runs.jsonl" --gold "$out/gold.jsonl" --out "$out" > /dev/null
+  "$PY" -m bench.analyze --runs "$out/runs.jsonl" --gold "$out/gold.jsonl" --vote-runs "$out/b0x3_runs.jsonl" \
     --out "$out/analysis.md" > /dev/null
 
   if [[ $LLM == openai ]]; then
@@ -96,7 +96,7 @@ done
 
 if [[ -f $RESULTS/fever/runs.jsonl && -f $RESULTS/averitec/runs.jsonl ]]; then
   echo "== both datasets: pooled analysis"
-  $PY -m bench.analyze --runs "$RESULTS/fever/runs.jsonl" "$RESULTS/averitec/runs.jsonl" \
+  "$PY" -m bench.analyze --runs "$RESULTS/fever/runs.jsonl" "$RESULTS/averitec/runs.jsonl" \
     --gold "$RESULTS/fever/gold.jsonl" "$RESULTS/averitec/gold.jsonl" \
     --vote-runs "$RESULTS/fever/b0x3_runs.jsonl" "$RESULTS/averitec/b0x3_runs.jsonl" --pooled \
     --out "$RESULTS/analysis_pooled.md" > /dev/null
