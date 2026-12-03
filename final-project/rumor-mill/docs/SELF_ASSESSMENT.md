@@ -8,14 +8,14 @@ and exact paired tests and claim no significance we don't have.
 
 | Result | Evidence | Verdict |
 |---|---|---|
-| Multi-agent Rumor Mill beats one agent | Held-out: B0 → B3 FEVER 13 → 17 / 20, AVeriTeC 8 → 12 / 20; test (AVeriTeC): B0 22 / 50 → B3 27 / 50 (7 gained, 2 lost, p = 0.18) | **Consistent direction, not significant.** About 2.3× the cost per run. |
-| Our improvement round (B4: v3.1 prompts + consensus guard) helps | Test (AVeriTeC): B3 27 / 50 → B4 26 / 50 (1 gained, 2 lost) | **No.** It removed adjudicator overrides (4 → 0) and harmful revisions (3 → 0), but accuracy did not move. |
-| The gain is just "more samples" | B0x3 (majority of 3 single-agent runs) 23 / 50 vs B3 27 / 50 | **Not only that.** Structure did better than voting at similar cost; still p = 0.29. |
+| Multi-agent Rumor Mill beats one agent | Held-out: B0 → B3 FEVER 13 → 17 / 20, AVeriTeC 8 → 12 / 20; test: AVeriTeC B0 22 / 50 → B3 27 / 50 (7 gained, 2 lost, p = 0.18), FEVER 34 / 50 → 34 / 50 (6 gained, 6 lost); pooled 13 gained, 8 lost (p = 0.38) | **Helps on AVeriTeC, not on FEVER test claims; not significant.** About 2.3–3.3× the cost per run. |
+| Our improvement round (B4: v3.1 prompts + consensus guard) helps | Test: AVeriTeC B3 27 / 50 → B4 26 / 50 (1 gained, 2 lost); FEVER 34 → 35 / 50 (2 gained, 1 lost); pooled 3 / 3 | **No.** It removed adjudicator overrides (AVeriTeC 4 → 0, FEVER 4 → 0) and cut harmful revisions (3 → 0, 7 → 4), but accuracy did not move. |
+| The gain is just "more samples" | B0x3 (majority of 3 single-agent runs) vs B3: AVeriTeC 23 vs 27 / 50, FEVER 33 vs 34 / 50; pooled 13 gained, 8 lost (p = 0.38) | **Not only that, but close.** Structure did a little better than voting at similar cost; not significant. |
 | H1: source evaluation reduces duplicated sources | Cited items sharing a source rose (B3 68, B4 92 on AVeriTeC test) | **Not supported** as measured. |
 | H2: debate amplifies correlated errors | Investigators agree on 80–95% of claims; when they agree and are wrong, debate almost never fixes it (2 of 19, 1 of 22) | **Supported**: the main failure is shared blind spots, not debate spreading them. |
-| Control plane: does a second, different worker plus a code gate beat one agent? | AVeriTeC test, 50 claims (`bench/results/control/averitec/`): auto-accepted claims right 17 / 30 (57%) vs Rumor Mill alone 26 / 50 (52%); escalated claims are harder (Rumor Mill right on 9 / 20, 45%) | **Small, in the expected direction, not significant.** The gate accepts 13 wrong verdicts that both workers shared. |
-| A single SDK agent is a much cheaper worker | Agents SDK alone 24 / 50 (48%) at $0.008 per claim vs Rumor Mill 26 / 50 at $0.035 | **Close accuracy at a quarter of the cost**: the multi-agent harness buys little on this split. |
-| Reliability (pass^k), 20 claims × 3 runs | Rumor Mill pass^1 0.60, pass^3 0.55, same answer 0.90; SDK 0.55 / 0.45 / 0.75; control plane right-and-auto-accepted 0.38 / 0.25; control plane never wrong on its own 0.87 / 0.75 | **Rumor Mill is the more consistent worker; the control plane trades answers for safety**: it answers alone less often, and on 15 of 20 claims it never put out a wrong label in 3 runs. |
+| Control plane: does a second, different worker plus a code gate beat one agent? | AVeriTeC test, 50 claims: auto-accepted right 17 / 30 (57%) vs Rumor Mill alone 26 / 50 (52%); escalated claims are harder (Rumor Mill right on 9 / 20). FEVER test, 50 claims: auto-accepted right 30 / 37 (81%) vs Rumor Mill alone 35 / 50 (70%); Rumor Mill right on 5 / 13 escalated (`bench/results/control/<dataset>/`) | **In the expected direction on both datasets, larger on FEVER; not tested for significance.** The gate accepts 13 (AVeriTeC) and 7 (FEVER) wrong verdicts that both workers shared. |
+| A single SDK agent is a much cheaper worker | AVeriTeC: Agents SDK alone 24 / 50 (48%) at $0.008 per claim vs Rumor Mill 26 / 50 at $0.035. FEVER: SDK 36 / 50 (72%) at $0.0014 vs Rumor Mill 35 / 50 at $0.022 | **Close accuracy at a quarter (AVeriTeC) to a fifteenth (FEVER) of the cost**: the multi-agent harness buys little on these splits. |
+| Reliability (pass^k), 20 claims × 3 runs | AVeriTeC: Rumor Mill pass^1 0.60, pass^3 0.55, same answer 0.90; SDK 0.55 / 0.45 / 0.75; control plane right-and-auto-accepted 0.38 / 0.25; never wrong on its own 0.87 / 0.75. FEVER: Rumor Mill 0.75 / 0.70 / 0.90; SDK 0.67 / 0.60 / 0.85; right-and-auto-accepted 0.55 / 0.45; never wrong on its own 0.87 / 0.85 | **Rumor Mill is the more consistent worker; the control plane trades answers for safety**: it answers alone less often, and it never put out a wrong label in 3 runs on 15 of 20 AVeriTeC and 17 of 20 FEVER claims. |
 
 ## Where it fails (failure analysis)
 
@@ -56,11 +56,13 @@ The control plane auto-accepts when both workers agree, so this is the question 
 | AVeriTeC test, B3 | 40 / 50 | 19 | 10 | 5 / 10 |
 | FEVER held-out, B3 | 18 / 20 | 3 | 2 | 2 / 2 |
 | FEVER held-out, B2 | 19 / 20 | 4 | 1 | 1 / 1 |
+| FEVER test, B4 | 42 / 50 | 10 | 8 | 2 / 8 |
+| FEVER test, B3 | 43 / 50 | 12 | 7 | 5 / 7 |
 
-On clean, encyclopedic claims (FEVER) agreement is a good signal. On real-world claims (AVeriTeC) it is
+On clean, encyclopedic claims (FEVER) agreement is a better signal (right on about 75% of agreed test claims, about 80% on held-out). On real-world claims (AVeriTeC) it is
 barely better than a coin: same-model agents agree confidently and are wrong together about half the time.
 Across harnesses it is a little better: when Rumor Mill and the SDK worker agreed with verified quotes, they
-were right 17 of 30 times (57%), against 52% for Rumor Mill overall. Searching independently helps a little;
+were right 17 of 30 times (57%), against 52% for Rumor Mill overall; on FEVER, 30 of 37 (81%) against 70%. Searching independently helps a little;
 sharing a model limits it.
 
 ## Production gap analysis
@@ -78,10 +80,11 @@ sharing a model limits it.
 
 ## What we'd grade ourselves down on
 
-- The FEVER half of the final test benchmark was not run on time (it needs the machine with the FEVER index).
+- The FEVER half of the final test benchmark and its control eval ran a day after AVeriTeC (Dec 3), because
+  they need the machine with the FEVER index. On FEVER test claims, B3 did no better than B0 (34 / 50 each).
 - Our improvement round didn't improve accuracy; we kept it because it removed two failure modes, not
   because it scored better.
-- The control-plane evaluation ran on AVeriTeC only. Its first run was broken (a missing package; all 50 SDK
+- The control-plane evaluation's first AVeriTeC run was broken (a missing package; all 50 SDK
   jobs failed and the broken table was pushed before we read it; episode E8). One reliability row was added
   after the results because the pre-registered "decision" row could never differ from the row above it
   (plan/5 says so).

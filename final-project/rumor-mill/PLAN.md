@@ -4,6 +4,21 @@ Team: Nicole Pi, Jenna Cai, Ceyda Topcu (`gigglers-jnc`)
 Written: November 28, 2026. Demo: **Friday, December 4, 2026** (optional presentation to Google).
 Requirements: [spec](../design/spec-template.md). Design: [design](../design/design-template.md).
 
+## Status (Thu 12/3)
+
+**FEVER test half and FEVER control eval done** (Nicole, Dec 3, about $4.84; all jobs finished, none failed).
+
+Final test benchmark (FEVER, 50 claims): B0 68%, B3 68%, B4 70%, B0x3 66%, ENS 70%; no difference significant.
+Pooled over both datasets (100 claims): B0 → B3 13 gained, 8 lost (p = 0.38); B3 → B4 3 / 3 (p = 1.0).
+See `bench/results/test/fever/analysis.md` and `bench/results/test/analysis_pooled.md`.
+
+Control-plane evaluation (FEVER): auto-accepted claims 30 / 37 right (81%) vs Rumor Mill alone 35 / 50 (70%)
+and the SDK worker alone 36 / 50 (72%, at $0.0014 per claim); pass^3 over 20 claims: Rumor Mill 0.70,
+never-wrong-on-its-own 0.85. See `bench/results/control/fever/`.
+
+**Left:** `npm run e2e` on a Mac, reflections (`docs/reflections/<name>.md`, everyone), AC-11 walkthrough,
+demo claims and rehearsal (demo Fri 12/4), slides with the FEVER numbers.
+
 ## Status (Wed 12/2)
 
 **Control plane (L4) built** to meet the final-project brief: two worker kinds (Rumor Mill B4 and an OpenAI
@@ -87,7 +102,7 @@ The parts:
 | **Thu 12/3** | Analysis, demo claims chosen, README setup walkthrough by a teammate (AC-11), full rehearsal | |
 | **Fri 12/4** | **Demo** | |
 | **Wed 12/2** (added) | Control plane built and tested on fakes; rubric docs | **Done** |
-| **Before Dec 11** | Control eval run, FEVER test half, reflections, AC-11, rehearsal | |
+| **Before Dec 11** | Control eval run, FEVER test half, reflections, AC-11, rehearsal | Control eval and FEVER test half **done** (Dec 3) |
 
 ## Repository layout
 
