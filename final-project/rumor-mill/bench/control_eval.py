@@ -201,6 +201,11 @@ def main(argv: list[str] | None = None) -> None:
         raise SystemExit(0 if same else "committed control-plane results differ from control_runs.jsonl")
     if args.llm == "openai" and args.budget_usd is None:
         raise SystemExit("--budget-usd is required for real model runs")
+    try:  # fail before any job, not 50 failed SDK runs later
+        import agents  # noqa: F401
+    except ImportError:
+        raise SystemExit("openai-agents is not installed in this environment: "
+                         "uv pip install --python backend/.venv/bin/python -e 'backend[dev]'")
 
     from rumor_mill.control.cli import retrieval_factory
     from rumor_mill.control.production import AgentsSdkWorker

@@ -1,5 +1,8 @@
 # Local state and data: never commit
 *.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite-journal
 *.sqlite3
 *.db
 data/
