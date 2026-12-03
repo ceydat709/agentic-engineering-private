@@ -16,6 +16,10 @@ Control-plane evaluation (FEVER): auto-accepted claims 30 / 37 right (81%) vs Ru
 and the SDK worker alone 36 / 50 (72%, at $0.0014 per claim); pass^3 over 20 claims: Rumor Mill 0.70,
 never-wrong-on-its-own 0.85. See `bench/results/control/fever/`.
 
+**Trust-signal confirmation (plan/6), pre-registered then run on 120 fresh claims ($3.50): not supported.**
+Rumor Mill right on 64% of auto-accepted claims vs 69% of escalated ones (p = 0.91); the exploratory gap on the
+test split did not replicate. No rule we tried beats Rumor Mill alone without a person.
+
 **Demo claims chosen and run live** (B3, web search): Great Wall → Refuted, octopus three hearts → Supported,
 "humans have five senses" → Conflicting evidence. Details and caveats in [plan/1](plan/1-core-nicole.md) "Thu 12/3".
 

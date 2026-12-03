@@ -80,3 +80,33 @@ same night, with the p-value and the counts. A null result is reported as a null
 ## Results
 
 (Filled in after the run, below this line, without editing anything above.)
+
+### Results (Dec 3, afternoon; run exactly as registered; spend $3.50 of the $4.50 cap)
+
+All 120 B4 runs and 120 control-plane jobs finished; no cap was reached, no claim was dropped.
+`bench/results/confirm/` (`trust_test.md`, per-dataset `results.md`, `control_runs.jsonl`, `runs.jsonl`).
+
+| Dataset | Claims | Auto-accepted | Rumor Mill right when accepted | Rumor Mill right when escalated | Rumor Mill right overall |
+|---|---|---|---|---|---|
+| FEVER | 90 | 76 (84%) | 50 / 76 (66%) | 11 / 14 (79%) | 61 / 90 (68%) |
+| AVeriTeC | 30 | 12 (40%) | 6 / 12 (50%) | 11 / 18 (61%) | 17 / 30 (57%) |
+| Both | 120 | 88 (73%) | 56 / 88 (64%) | 22 / 32 (69%) | 78 / 120 (65%) |
+
+**Primary test: p = 0.91. H-T is not supported.** On fresh claims, accepted verdicts were *not* more
+often right than escalated ones; the point estimate goes the other way on both datasets. The
+exploratory gap on the test split (70% vs 42%) did not replicate.
+
+Descriptive (not tested, read after the result):
+- The auto-accept is still wrong on shared blind spots: 14 of FEVER's 26 wrong accepts are gold
+  *NOT ENOUGH INFO* claims both workers called *refuted* (failure mode 1 in SELF_ASSESSMENT); on
+  AVeriTeC 4 of 6 are *Conflicting* claims accepted as *refuted*.
+- Escalations here were driven by the SDK worker's errors: on FEVER it was right on only 2 of the
+  14 disagreements (Rumor Mill 11), and alone it scored 52 / 90 (58%), against 36 / 50 (72%) on the
+  test split. When the second worker is the weaker one, disagreement flags *its* mistakes, not
+  Rumor Mill's, so "escalated" no longer means "Rumor Mill is likely wrong".
+- Rumor Mill alone: FEVER 68% (test split 70%), AVeriTeC 57% (52%): stable. SDK alone: FEVER 58%,
+  AVeriTeC 43% (test split 72%, 48%).
+
+What we conclude: the control plane's agreement rule is **not** a reliable confidence signal for
+Rumor Mill's verdicts. Its value is the verification gate (fabricated or altered quotes never pass)
+and a human path for disagreements, not better accuracy on what it accepts alone.
