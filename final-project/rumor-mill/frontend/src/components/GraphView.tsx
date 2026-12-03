@@ -32,6 +32,9 @@ const X = [0, 210, 440, 740, 980];
 const ROW = 100;
 const GROUP_GAP = 24;
 const EVIDENCE_ORDER = ["supports", "refutes", "context", "excluded"];
+// Keep fitted labels at their CSS font size or larger. Pan to reach nodes
+// outside the viewport, or use the zoom controls for an overview.
+const FIT_VIEW_OPTIONS = { padding: 0.08, minZoom: 1, maxZoom: 1.2 };
 
 function evidenceGroup(n: GraphNode) {
   return EVIDENCE_ORDER.indexOf(n.data.eligible === false ? "excluded" : n.data.stance);
@@ -86,8 +89,7 @@ type GraphProps = {
 
 export function GraphView(props: GraphProps) {
   // Remount (and so re-fit the view) whenever the number of visible nodes
-  // changes: new nodes always land on screen, and once a run is finished the
-  // user's own zoom and pan are left alone.
+  // changes. Once a run is finished, the user can zoom and pan freely.
   const count = useMemo(() => visibleGraph(props.graph, props.filters).nodes.length, [props.graph, props.filters]);
   return <ReactFlowProvider key={count}><GraphInner {...props} /></ReactFlowProvider>;
 }
@@ -134,10 +136,10 @@ function GraphInner(props: GraphProps) {
 
   return (
     <div className="graph">
-      <ReactFlow nodes={nodes} edges={edges} fitView fitViewOptions={{ padding: 0.08, maxZoom: 1.2 }} minZoom={0.15} proOptions={{ hideAttribution: true }}
+      <ReactFlow nodes={nodes} edges={edges} fitView fitViewOptions={FIT_VIEW_OPTIONS} minZoom={0.15} proOptions={{ hideAttribution: true }}
         onNodeClick={(_, n) => onSelect("node", n.id)} onEdgeClick={(_, e) => onSelect("edge", e.id)}>
         <Background gap={24} />
-        <Controls showInteractive={false} />
+        <Controls showInteractive={false} fitViewOptions={FIT_VIEW_OPTIONS} />
       </ReactFlow>
       {graph.nodes.length === 0
         ? <div className="graph-empty">Investigate a claim or play the sample run to see how the evidence connects.</div>
