@@ -94,6 +94,8 @@ class ToolBox:
             doc = await self.retrieval.open(result)
         except RetrievalError as e:
             return f"Could not open {result_id}: {e}"
+        if doc is None:
+            return f"Could not open {result_id}: the document is unavailable."
         self.opened.add(result_id)
         self.save_artifact(result_id, doc.text, url=doc.url or doc.benchmark_doc_id, title=doc.title)
         return (f'<retrieved_document result_id="{result_id}" title={json.dumps(fence(doc.title or ""))} untrusted="true">\n'
