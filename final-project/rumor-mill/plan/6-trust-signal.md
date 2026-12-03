@@ -110,3 +110,20 @@ Descriptive (not tested, read after the result):
 What we conclude: the control plane's agreement rule is **not** a reliable confidence signal for
 Rumor Mill's verdicts. Its value is the verification gate (fabricated or altered quotes never pass)
 and a human path for disagreements, not better accuracy on what it accepts alone.
+
+### Deviation, recorded after the results (Dec 3, evening)
+
+The `git pull --rebase` that published this registration (13:33) also brought in a teammate's commit
+(`94f99d8`, key redaction and an app cost meter), so the batch ran on that code, not on the exact
+plan/5 code the "System (frozen)" section promises. What it changed for these runs:
+- **Workers and gate:** only error text is redacted (search / open failures, worker errors, review
+  reasons). No B4 or SDK tool result in the batch contained a key, so what the models saw and what the
+  gate checked are unchanged.
+- **Event log only:** the first redaction pattern had no word boundary and mangled 28 URL / note
+  strings in the AVeriTeC runs' *stored events* (e.g. `face-mask-…` → `face-ma[redacted key]`). The
+  orchestrator reads sources and evidence from their own tables (clean), and the committed
+  `runs.jsonl` records contain no mangled ID, so verdicts, citations and gate checks are unaffected;
+  the 4 failed verifications are the SDK worker's own quote mismatches. Fixed the same evening
+  (`redact.py` now anchors keys at a token start; regression test with these URLs).
+
+No result above changes.

@@ -28,6 +28,16 @@ def test_redact_masks_provider_keys_and_configured_values(monkeypatch):
     assert redact("no keys here; task-list and sk- alone are fine") == "no keys here; task-list and sk- alone are fine"
 
 
+def test_words_ending_in_sk_are_not_keys():
+    # real URLs from the Dec 3 confirm runs that the first version of the pattern mangled
+    text = ("https://www.usatoday.com/story/news/factcheck/2020/05/30/fact-check-wearing-face-mask-co2/ "
+            "https://www.armscontrol.org/issue-briefs/2019-12/assessing-risk-nuclear "
+            "https://foreignaffairs.house.gov/wp-content/uploads/2020/11/China-Task-Force-Report.pdf "
+            "a desk-based kiosk-mode review")
+    assert redact(text) == text
+    assert redact("key=sk-proj-abcdef123456 and (tvly-dev-abcdef123456)") == f"key={MASK} and ({MASK})"
+
+
 class _BadKeyLLM:
     async def complete(self, request, response_model):  # noqa: ANN001
         raise RuntimeError(OPENAI_ERR)

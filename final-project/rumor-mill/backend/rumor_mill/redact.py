@@ -11,8 +11,10 @@ import re
 from typing import Any
 
 _PATTERNS = [
-    re.compile(r"sk-[A-Za-z0-9_\-*.]{6,}"),          # OpenAI keys, full or masked
-    re.compile(r"tvly-[A-Za-z0-9_\-*.]{6,}"),        # Tavily keys
+    # A key starts a token: without the lookbehind, "face-mask-..." or "assessing-risk-..." in a URL
+    # became "face-ma[redacted key]" (found Dec 3 in the confirm runs' event logs).
+    re.compile(r"(?<![A-Za-z0-9])sk-[A-Za-z0-9_\-*.]{6,}"),    # OpenAI keys, full or masked
+    re.compile(r"(?<![A-Za-z0-9])tvly-[A-Za-z0-9_\-*.]{6,}"),  # Tavily keys
     re.compile(r"(?i)(bearer\s+)[A-Za-z0-9_\-.=]{8,}"),
 ]
 _ENV_KEYS = ("OPENAI_API_KEY", "TAVILY_API_KEY")
