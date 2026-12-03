@@ -17,7 +17,10 @@ the app's **Two-worker check** page. Part 5: [plan/5-control-plane.md](plan/5-co
 Final test benchmark (AVeriTeC, 50 claims): B0 44%, B3 54%, B4 52%, B0x3 46%, ENS 52%; no difference
 significant. FEVER test half still to run on the FEVER-index machine.
 
-**Left:** control eval + reliability run (~$3, Ceyda), FEVER test half, `npm run e2e` on a Mac, reflections
+Control-plane evaluation (AVeriTeC): auto-accepted claims 17 / 30 right (57%) vs Rumor Mill alone 26 / 50
+(52%); pass^3 over 20 claims: Rumor Mill 0.55, never-wrong-on-its-own 0.75. See plan/5 "Results".
+
+**Left:** FEVER test half and FEVER control eval, `npm run e2e` on a Mac, reflections
 (`docs/reflections/<name>.md`, everyone), AC-11 walkthrough, demo rehearsal. Details in plan/5 "Left".
 
 ## Status (Sun 11/29, evening)

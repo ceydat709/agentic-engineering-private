@@ -1,0 +1,45 @@
+{
+  "accepted": 14,
+  "accepted_correct": 9,
+  "agents_sdk_correct": 10,
+  "agents_sdk_cost_per_run": 0.0088,
+  "escalated": 6,
+  "escalated_agents_sdk_correct": 1,
+  "escalated_rumor_mill_correct": 3,
+  "escalation_reasons": {
+    "failed verification": 2,
+    "workers disagree": 4
+  },
+  "fallback_correct": 12,
+  "n_claims": 20,
+  "reliability": {
+    "agents_sdk": {
+      "pass^1": 0.55,
+      "pass^3": 0.45,
+      "same_answer_all_runs": 0.75
+    },
+    "claims": 20,
+    "control_plane_auto": {
+      "pass^1": 0.3833,
+      "pass^3": 0.25,
+      "same_answer_all_runs": 0.5
+    },
+    "control_plane_safe": {
+      "pass^1": 0.8667,
+      "pass^3": 0.75,
+      "same_answer_all_runs": 0.5
+    },
+    "escalation_reasons_all_runs": {
+      "failed verification": 11,
+      "workers disagree": 18
+    },
+    "k": 3,
+    "rumor_mill": {
+      "pass^1": 0.6,
+      "pass^3": 0.55,
+      "same_answer_all_runs": 0.9
+    }
+  },
+  "rumor_mill_correct": 12,
+  "rumor_mill_recorded_cost_per_run": 0.0327
+}

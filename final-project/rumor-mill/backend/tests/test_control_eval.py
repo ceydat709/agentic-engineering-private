@@ -73,6 +73,9 @@ def test_pass_k_over_repeats(tmp_path):
     assert rel["k"] == 3 and rel["claims"] == 2
     assert rel["rumor_mill"]["pass^3"] == 0.5 and rel["agents_sdk"]["pass^3"] == 0.5
     assert rel["control_plane_auto"]["pass^3"] == 0.0 and rel["control_plane_auto"]["pass^1"] == round(4 / 6, 4)
+    # each claim's third run escalates (workers disagree): never wrong on its own, but not the same decision
+    assert rel["control_plane_safe"]["pass^3"] == 1.0 and rel["control_plane_safe"]["same_answer_all_runs"] == 0.0
+    assert rel["escalation_reasons_all_runs"] == {"workers disagree": 2} and r["escalation_reasons"] == {}
     assert "pass^3" in control_eval.to_markdown("fever", r)
 
 

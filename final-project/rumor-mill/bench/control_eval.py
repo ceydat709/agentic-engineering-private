@@ -91,7 +91,8 @@ def export_rows(store: ControlStore, dataset: str) -> list[dict[str, Any]]:
 def score(store: ControlStore | list[dict[str, Any]], dataset: str, gold: dict[str, str],
           replay_cost: dict[str, float]) -> dict[str, Any]:
     job_rows = export_rows(store, dataset) if isinstance(store, ControlStore) else store
-    reasons: dict[str, int] = defaultdict(int)
+    reasons: dict[str, int] = defaultdict(int)  # repeat 1, matching the table above them
+    reasons_all: dict[str, int] = defaultdict(int)
     per_claim: dict[str, list[dict]] = defaultdict(list)
     sdk_cost = [row["cost_usd"] for row in job_rows]
     for j in job_rows:
@@ -100,7 +101,9 @@ def score(store: ControlStore | list[dict[str, Any]], dataset: str, gold: dict[s
                for w, r in j["workers"].items()}
         decided = mapped(dataset, j["decision_label"]) if j["status"] == "accepted" else None
         if j["status"] == "needs_review":
-            reasons[j["decision_reason"].split(":")[0]] += 1
+            reasons_all[j["decision_reason"].split(":")[0]] += 1
+            if j["repeat"] == 1:
+                reasons[j["decision_reason"].split(":")[0]] += 1
         per_claim[j["claim_id"]].append({
             "repeat": j["repeat"], "status": j["status"], "gold": g,
             "rumor_mill": lab.get("rumor_mill"), "agents_sdk": lab.get("agents_sdk"), "accepted_label": decided})
@@ -129,10 +132,12 @@ def score(store: ControlStore | list[dict[str, Any]], dataset: str, gold: dict[s
 
     k = min((len(v) for v in per_claim.values()), default=1)
     if k > 1:
-        def passk(pred) -> dict[str, Any]:
-            all_ok = sum(all(pred(x) == x["gold"] for x in sorted(v, key=lambda y: y["repeat"])[:k]) for v in per_claim.values())
-            same = sum(len({pred(x) for x in sorted(v, key=lambda y: y["repeat"])[:k]}) == 1 for v in per_claim.values())
-            mean = sum(pred(x) == x["gold"] for v in per_claim.values() for x in sorted(v, key=lambda y: y["repeat"])[:k])
+        def passk(pred, ok=None) -> dict[str, Any]:
+            ok = ok or (lambda x: pred(x) == x["gold"])
+            runs = [sorted(v, key=lambda y: y["repeat"])[:k] for v in per_claim.values()]
+            all_ok = sum(all(ok(x) for x in v) for v in runs)
+            same = sum(len({pred(x) for x in v}) == 1 for v in runs)
+            mean = sum(ok(x) for v in runs for x in v)
             return {"pass^1": round(mean / (k * len(per_claim)), 4), f"pass^{k}": round(all_ok / len(per_claim), 4),
                     "same_answer_all_runs": round(same / len(per_claim), 4)}
         rows["reliability"] = {
@@ -141,8 +146,13 @@ def score(store: ControlStore | list[dict[str, Any]], dataset: str, gold: dict[s
             "agents_sdk": passk(lambda x: x["agents_sdk"]),
             # the control plane's autonomous output: right only if accepted with the right label
             "control_plane_auto": passk(lambda x: x["accepted_label"]),
-            "control_plane_decision": passk(lambda x: x["accepted_label"] or "ESCALATED"),
+            # Added after the first results (the pre-registered "decision" row scored every
+            # escalation as wrong, so it always equalled the row above): a run is safe if the plane
+            # did not put out a wrong label on its own, i.e. it was right or it asked a person.
+            "control_plane_safe": passk(lambda x: x["accepted_label"] or "ESCALATED",
+                                        ok=lambda x: x["accepted_label"] in (None, x["gold"])),
         }
+        rows["reliability"]["escalation_reasons_all_runs"] = dict(reasons_all)
     return rows
 
 
@@ -165,10 +175,14 @@ def to_markdown(dataset: str, r: dict[str, Any]) -> str:
                 f"| System | pass^1 | {pk} | Same answer every run |", "|---|---|---|---|"]
         for key, name in [("rumor_mill", "Rumor Mill worker (B4)"), ("agents_sdk", "Agents SDK worker"),
                           ("control_plane_auto", "Control plane, right and auto-accepted"),
-                          ("control_plane_decision", "Control plane decision (label or escalate)")]:
+                          ("control_plane_safe", "Control plane, never wrong on its own (right, or asked a person)")]:
             v = rel[key]
-            out.append(f"| {name} | {v['pass^1']:.2f} | {v[pk]:.2f} | {v['same_answer_all_runs']:.2f} |")
-        out.append("")
+            same = "–" if key == "control_plane_auto" else f"{v['same_answer_all_runs']:.2f}"
+            out.append(f"| {name} | {v['pass^1']:.2f} | {v[pk]:.2f} | {same} |")
+        out += ["", "Same answer for the control plane = same decision (the same accepted label, or escalated) "
+                "on every run. The last row was added after the first results; see plan/5.",
+                "Escalation reasons over all runs: "
+                + (", ".join(f"{k}: {v}" for k, v in rel["escalation_reasons_all_runs"].items()) or "none"), ""]
     return "\n".join(out) + "\n"
 
 
@@ -188,6 +202,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--check", action="store_true",
                     help="recompute results from the committed control_runs.jsonl and fail if they differ")
+    ap.add_argument("--rescore", action="store_true", help="rewrite results from the committed control_runs.jsonl")
     args = ap.parse_args(argv)
     gold = {g["claim_id"]: g["label"] for g in load_jsonl(args.gold) if g["dataset"] == args.dataset}
     records = load_jsonl(args.replay)
@@ -195,6 +210,12 @@ def main(argv: list[str] | None = None) -> None:
     ids = {c["claim_id"] for c in claims}
     replay_cost = {r["key"]: r["usage"].get("cost_usd", 0.0) for r in records
                    if r["config_id"] == args.replay_config and r["claim_id"] in ids and r["repeat"] == 1}
+    if args.rescore:  # rebuild the tables from the committed rows after a scoring change; no model calls
+        result = score(load_jsonl(args.out / "control_runs.jsonl"), args.dataset, gold, replay_cost)
+        (args.out / "results.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+        (args.out / "results.md").write_text(to_markdown(args.dataset, result))
+        print(to_markdown(args.dataset, result))
+        return
     if args.check:
         result = score(load_jsonl(args.out / "control_runs.jsonl"), args.dataset, gold, replay_cost)
         same = (args.out / "results.json").read_text() == json.dumps(result, indent=2, sort_keys=True) + "\n"

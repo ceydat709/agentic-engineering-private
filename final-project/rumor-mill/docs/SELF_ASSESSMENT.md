@@ -13,7 +13,9 @@ and exact paired tests and claim no significance we don't have.
 | The gain is just "more samples" | B0x3 (majority of 3 single-agent runs) 23 / 50 vs B3 27 / 50 | **Not only that.** Structure did better than voting at similar cost; still p = 0.29. |
 | H1: source evaluation reduces duplicated sources | Cited items sharing a source rose (B3 68, B4 92 on AVeriTeC test) | **Not supported** as measured. |
 | H2: debate amplifies correlated errors | Investigators agree on 80–95% of claims; when they agree and are wrong, debate almost never fixes it (2 of 19, 1 of 22) | **Supported**: the main failure is shared blind spots, not debate spreading them. |
-| Control plane: does a second, different worker plus a code gate beat one agent? | Pre-registered in plan/5; results in `bench/results/control/` | **Pending at the time of writing** (AVeriTeC run ~$3, FEVER needs the index machine). Whatever it shows is reported as is. |
+| Control plane: does a second, different worker plus a code gate beat one agent? | AVeriTeC test, 50 claims (`bench/results/control/averitec/`): auto-accepted claims right 17 / 30 (57%) vs Rumor Mill alone 26 / 50 (52%); escalated claims are harder (Rumor Mill right on 9 / 20, 45%) | **Small, in the expected direction, not significant.** The gate accepts 13 wrong verdicts that both workers shared. |
+| A single SDK agent is a much cheaper worker | Agents SDK alone 24 / 50 (48%) at $0.008 per claim vs Rumor Mill 26 / 50 at $0.035 | **Close accuracy at a quarter of the cost**: the multi-agent harness buys little on this split. |
+| Reliability (pass^k), 20 claims × 3 runs | Rumor Mill pass^1 0.60, pass^3 0.55, same answer 0.90; SDK 0.55 / 0.45 / 0.75; control plane right-and-auto-accepted 0.38 / 0.25; control plane never wrong on its own 0.87 / 0.75 | **Rumor Mill is the more consistent worker; the control plane trades answers for safety**: it answers alone less often, and on 15 of 20 claims it never put out a wrong label in 3 runs. |
 
 ## Where it fails (failure analysis)
 
@@ -30,6 +32,20 @@ and exact paired tests and claim no significance we don't have.
 6. **Quote ≠ support.** Every citation is verified to exist in retrieved text, but nothing checks that the
    passage actually supports the label. A real quote can back a wrong verdict.
 
+## What the gate caught and what it let through
+
+- **Let through (13 wrong auto-accepts of 30):** gold *Not Enough Evidence* accepted as refuted (4) or
+  conflicting (3); gold *Conflicting* accepted as refuted (4); one supported → conflicting, one refuted →
+  insufficient. These are the same confusions as failure modes 1 and 2 above: both workers make them together.
+- **Caught (7 quote failures, all from the SDK worker):** one real misattribution (claim 73: the worker
+  wrote "Police say there is no report…", but the source attributes it to someone else); one added word
+  ("Donald" before "Trump Jr."); five formatting near-misses: an en dash returned as a control character,
+  an "ff" ligature from a PDF, and a missing or extra quotation mark or full stop. The gate is
+  strict by design; normalizing ligatures and edge punctuation would cut false escalations, but we did not
+  change it after seeing results.
+- **Disagreements (13):** sent to a person; Rumor Mill was right on 9 of all 20 escalated claims, the SDK
+  worker on 7.
+
 ## Is agreement a confidence signal? (calibration)
 
 The control plane auto-accepts when both workers agree, so this is the question that matters.
@@ -43,8 +59,9 @@ The control plane auto-accepts when both workers agree, so this is the question 
 
 On clean, encyclopedic claims (FEVER) agreement is a good signal. On real-world claims (AVeriTeC) it is
 barely better than a coin: same-model agents agree confidently and are wrong together about half the time.
-We expect the cross-harness gate to escalate more usefully than within-harness agreement because the SDK
-worker searches on its own, but it shares the model, so we do not claim that until the control eval runs.
+Across harnesses it is a little better: when Rumor Mill and the SDK worker agreed with verified quotes, they
+were right 17 of 30 times (57%), against 52% for Rumor Mill overall. Searching independently helps a little;
+sharing a model limits it.
 
 ## Production gap analysis
 
@@ -64,7 +81,10 @@ worker searches on its own, but it shares the model, so we do not claim that unt
 - The FEVER half of the final test benchmark was not run on time (it needs the machine with the FEVER index).
 - Our improvement round didn't improve accuracy; we kept it because it removed two failure modes, not
   because it scored better.
-- The control-plane evaluation is pre-registered but, at the time of writing, not yet run.
+- The control-plane evaluation ran on AVeriTeC only. Its first run was broken (a missing package; all 50 SDK
+  jobs failed and the broken table was pushed before we read it; episode E8). One reliability row was added
+  after the results because the pre-registered "decision" row could never differ from the row above it
+  (plan/5 says so).
 - The original spec put concurrency and resume out of scope because it was written before we had the
   brief; the control plane was added late (Dec 2). It is fully tested on fakes but has less real-model
   mileage than the Rumor Mill core.
