@@ -62,3 +62,33 @@ counts and p-values. A null result is reported as a null result.
 ## Results
 
 (Filled in after the run, below this line, without editing anything above.)
+
+### Results (Dec 3, evening; run exactly as registered; spend $10.07 of the $13.90 cap)
+
+All 700 B4 / B0 runs and 350 SDK jobs finished (B0: 346 verdicts, 4 inconclusive); no cap was
+reached, no claim was dropped. `bench/results/power/fever/` (`power_test.md`, `runs.jsonl`,
+`control_runs.jsonl`, `results.md`).
+
+| System | Correct (350 fresh FEVER claims) | Cost per claim |
+|---|---|---|
+| Rumor Mill (B4) | 268 (77%) | $0.021 |
+| Single agent, same model (B0) | 255 (73%) | $0.006 |
+| Agents SDK agent | 243 (69%) | $0.0015 |
+
+| Hypothesis | Rumor Mill right, other wrong | Other right, Rumor Mill wrong | One-sided p | Holm (0.05) |
+|---|---|---|---|---|
+| **H1:** B4 beats the SDK agent | 42 | 17 | **0.0008** | **significant** |
+| **H2:** B4 beats B0 | 31 | 18 | **0.043** | **significant** |
+
+**Both hypotheses are supported.** The multi-agent harness is right on more claims than either
+single agent, on claims no one had seen, under the analysis fixed before the run.
+
+How strong (descriptive, read after the result):
+- **H1 is robust:** 42 vs 17, p = 0.0008, and unchanged by any scoring choice (every SDK job succeeded).
+- **H2 is marginal:** it passes as registered, but only just (p = 0.043 against Holm's 0.05), and it
+  depends on the registered rule that a run without a verdict counts as wrong. B0 gave no verdict on
+  4 claims (B4 was right on 3 of them); excluding those 4 claims instead gives 28 vs 18, p = 0.092.
+- Effect size: +4 points over B0 and +7 over the SDK agent, for 3.5x and 14x the cost per claim.
+- Control plane (descriptive): auto-accepted 276 / 350 claims, right on 220 (80%); escalated 74 (66
+  disagreements, 8 failed quote checks), Rumor Mill right on 48 of those (65%). No test was
+  registered for this; plan/6 already showed the accepted / escalated gap does not replicate reliably.

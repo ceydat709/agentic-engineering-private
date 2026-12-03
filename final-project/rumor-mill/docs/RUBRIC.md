@@ -21,6 +21,7 @@ Status: **done** (built and tested), **run pending** (built and tested on fakes;
 | Deliverable | Where | Status |
 |---|---|---|
 | Measurement argument: the coordination shape vs. one agent | [CONTROL_PLANE.md](CONTROL_PLANE.md) "Shape"; plan/5 "Evaluation" (pre-registered); `bench/results/control/averitec/` (auto-accepted 17 / 30 right vs 26 / 50 alone) and `bench/results/control/fever/` (30 / 37 vs 35 / 50); Rumor Mill vs B0 / B0x3 in `bench/results/test/<dataset>/analysis.md` and `analysis_pooled.md` | done |
+| Pre-registered, powered test: multi-agent vs single agent | [plan/7](../plan/7-power-test.md), `bench/power_test.py`, `bench/results/power/fever/` | done: **supported** (B4 vs SDK p = 0.0008, B4 vs B0 p = 0.043, Holm; 350 fresh FEVER claims) |
 | Pre-registered confirmation of the trust signal (does auto-accept separate right from wrong?) | [plan/6](../plan/6-trust-signal.md), `bench/trust_test.py`, `bench/results/confirm/` | done: **not supported** (p = 0.91 on 120 fresh claims) |
 | Control plane built with agents + episode record | [EPISODE_RECORD.md](EPISODE_RECORD.md) | done |
 | A real product usable outside the class | the app (`README.md` setup), CLI `python -m rumor_mill.control`, keyless fake mode | done; AC-11 keyless walkthrough passed (Jenna, Dec 2; [record](../plan/ac11-setup-walkthrough.md)); real-key walkthrough open |
