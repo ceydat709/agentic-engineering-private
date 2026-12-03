@@ -16,6 +16,10 @@ Control-plane evaluation (FEVER): auto-accepted claims 30 / 37 right (81%) vs Ru
 and the SDK worker alone 36 / 50 (72%, at $0.0014 per claim); pass^3 over 20 claims: Rumor Mill 0.70,
 never-wrong-on-its-own 0.85. See `bench/results/control/fever/`.
 
+**Multi-agent vs single agent, powered (plan/7), pre-registered then run on 350 fresh FEVER claims ($10.07, own
+key): supported.** B4 268 / 350 (77%) vs B0 255 (73%) vs Agents SDK agent 243 (69%); B4 vs SDK p = 0.0008, B4 vs
+B0 p = 0.043 (Holm). H2 is marginal (see plan/7).
+
 **Trust-signal confirmation (plan/6), pre-registered then run on 120 fresh claims ($3.50): not supported.**
 Rumor Mill right on 64% of auto-accepted claims vs 69% of escalated ones (p = 0.91); the exploratory gap on the
 test split did not replicate. No rule we tried beats Rumor Mill alone without a person.

@@ -1,0 +1,22 @@
+{
+  "correct": {
+    "B0": 255,
+    "B4": 268,
+    "SDK": 243
+  },
+  "n": 350,
+  "tests": {
+    "H1_B4_vs_SDK": {
+      "losses": 17,
+      "p": 0.000774,
+      "significant_holm": true,
+      "wins": 42
+    },
+    "H2_B4_vs_B0": {
+      "losses": 18,
+      "p": 0.042717,
+      "significant_holm": true,
+      "wins": 31
+    }
+  }
+}
