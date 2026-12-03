@@ -83,4 +83,15 @@ README.md
     **Both fixed Dec 3 (Ceyda):** keys are redacted before anything is stored, streamed or returned to a model
     (`rumor_mill/redact.py`, `tests/test_redact_keys.py`); app runs get a cost meter when prices are set
     (`test_app_runs_record_their_cost_when_prices_are_set`).
+- [x] **Demo switched to B4** (Dec 3, evening): the configuration the plan/7 result is about. The app now reads
+  `RUMOR_MILL_CONFIG` (default B3; `test_app_config_comes_from_the_environment`). Demo backend: `RUMOR_MILL_CONFIG=B4`,
+  `RUMOR_MILL_DB=sqlite:///<abs path>/data/demo-b4.sqlite` (the B3 runs stay in `demo-live.sqlite`), Nicole's own key.
+  Live B4 runs, about $0.12 for 4:
+
+  | # | Claim | B4 verdict | Notes |
+  |---|---|---|---|
+  | 1 | Albert Einstein failed math in school. | Refuted | New opener: his 1896 grades (top marks in algebra, geometry, physics), the myth's origin (Time) |
+  | 2 | Octopuses have three hearts. | Supported | Three sources |
+  | 3 | Humans have five senses. | Conflicting evidence | Everyday list vs. the science |
+  | – | The Great Wall of China is visible from space with the naked eye. | Conflicting evidence | **Not the opener on B4.** B3 said Refuted; B4 cites Cernan and Ed Lu's reported low-orbit sightings as a real, unresolved disagreement. Defensible, and a good answer to "does it overclaim?", but not a clean opener. Not rerun to get a different label. |
 - [ ] Rehearse with the demo reserve.

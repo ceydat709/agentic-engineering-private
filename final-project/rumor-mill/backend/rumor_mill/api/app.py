@@ -12,6 +12,8 @@ Environment:
     RUMOR_MILL_CONTROL_DB sqlite URL for jobs, ledger and reviews (default: next to RUMOR_MILL_DB, *_control.sqlite)
     RUMOR_MILL_CONTROL_BUDGET_USD  stop starting control-plane jobs past this spend (default 3.0 with openai)
     RUMOR_MILL_CONTROL_CONFIG      Rumor Mill worker config, B3 or B4 (default B4)
+    RUMOR_MILL_CONFIG     config for app investigations, B0-B5 (default B3; B4 is the configuration
+                          tested in plan/7)
 
 Binds to localhost only: the app has no authentication.
 """
@@ -29,14 +31,14 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from sse_starlette.sse import EventSourceResponse
 
-from ..agents.prompts import SYSTEM
+from ..agents.prompts import PROMPT_VERSIONS, SYSTEM
 from ..events import Event, EventType
 from ..graph import build_graph
 from ..llm import LLMClient, LLMRequest, Message
 from ..orchestrator import run_investigation
 from ..report import build_report
 from ..retrieval import RetrievalAdapter, SearchResult
-from ..schemas import TERMINAL_STATUSES, AgentRole, ClaimExtraction, RunConfig
+from ..schemas import TERMINAL_STATUSES, AgentRole, ClaimExtraction, ConfigId, RunConfig
 from ..store import Store, make_engine
 
 
@@ -114,6 +116,13 @@ def _app_cost_meter():  # noqa: ANN202
     return None
 
 
+def default_config() -> RunConfig:
+    """The app's investigation config: RUMOR_MILL_CONFIG (default B3), recorded with the prompt
+    version that config really uses (a bare RunConfig() recorded "v0")."""
+    cid = ConfigId(os.environ.get("RUMOR_MILL_CONFIG", "B3"))
+    return RunConfig(config_id=cid, prompt_version=PROMPT_VERSIONS[cid])
+
+
 def create_app(
     store: Store | None = None,
     llm_factory: Callable[[], LLMClient] = _default_llm,
@@ -124,7 +133,7 @@ def create_app(
     if control is None:  # on for the real app; tests that inject a store opt in explicitly
         control = store is None and os.environ.get("RUMOR_MILL_CONTROL", "1") == "1"
     store = store or Store(make_engine(os.environ.get("RUMOR_MILL_DB", "sqlite:///rumor_mill.sqlite")))
-    config = config or RunConfig()
+    config = config or default_config()
     tasks: dict[str, asyncio.Task] = {}
     cstore, plane = _control_plane(store, llm_factory, retrieval_factory) if control else (None, None)
 
