@@ -95,6 +95,7 @@ The parts:
 3. [Retrieval and evaluation: Ceyda](plan/3-retrieval-eval-ceyda.md)
 4. [Improvement round](plan/4-improvement-round.md)
 5. [Control plane (L4): Ceyda](plan/5-control-plane.md)
+6. [Trust-signal confirmation (pre-registered Dec 3)](plan/6-trust-signal.md)
 
 ## Team checkpoints
 
