@@ -42,9 +42,11 @@ whether that's actually better than one agent. Let's run one live.
 
 *Nodes appear in the evidence graph.*
 
-**B:** Every box on the left is a source; each quote they pull out becomes a node, colored by whether it
-supports or refutes the claim. Before any quote is allowed in, code checks that the exact text exists on the
-page the agent actually opened. An agent can't invent a citation.
+**B:** Read it left to right, like the numbered guide above it: (1) each card on the left is a quote an agent
+pulled from a page, with the site it came from, grouped by whether it supports or refutes the claim; (2) the
+claim; (3) what each agent concluded and the verdict. Before any quote is allowed in, code checks that the
+exact text exists on the page the agent actually opened, so a made-up citation never reaches the report.
+*(To show the pages themselves as a column, tick* **sources** *under* **Filters***.)*
 
 **B:** Then they state positions and debate, and an **Adjudicator** writes the verdict.
 
