@@ -105,7 +105,7 @@ export default function App() {
   return (
     <div className="app">
       <header>
-        <h1>Rumor Mill</h1>
+        <h1><span className="brand-mark" aria-hidden="true">✳</span>Rumor Mill</h1>
         <ClaimBar disabled={running} onStart={async (claim, url) => {
           try { open((await api.start(claim, url)).id); } catch (e) { setError(String((e as Error).message)); }
         }} onError={setError} />
@@ -119,10 +119,11 @@ export default function App() {
             ))}
           </select>
           <button onClick={loadFixture} title="Play the recorded sample run (no backend needed)">Sample run</button>
-          <button aria-pressed={view === "control"} onClick={() => setView(view === "control" ? "investigate" : "control")}
-            title="Both workers check a claim; a gate verifies; a person decides when they can't agree">
-            {view === "control" ? "Back to investigation" : "Two-worker check"}
-          </button>
+          <nav className="views" aria-label="Views">
+            <button aria-pressed={view === "investigate"} onClick={() => setView("investigate")}>Investigation</button>
+            <button aria-pressed={view === "control"} onClick={() => setView("control")}
+              title="Both workers check a claim; a gate verifies; a person decides when they can't agree">Two-worker check</button>
+          </nav>
         </div>
       </header>
 
@@ -138,11 +139,10 @@ export default function App() {
           <div className="workspace-heading">
             <h2>Evidence graph</h2>
             {graph.nodes.length > 0 && <span className="muted">
-              {graph.nodes.filter((node) => node.type === "evidence").length} evidence items from {graph.nodes.filter((node) => node.type === "source").length} sources
-              <span className="hint"> · click the verdict or any card to trace its links</span>
+              {graph.nodes.filter((node) => node.type === "evidence").length} quotes from {graph.nodes.filter((node) => node.type === "source").length} sources
             </span>}
-            {graph.nodes.length > 0 && <GraphLegend />}
-          </div>
+            <details className="filter-menu">
+              <summary>Filters</summary>
           <div className="filters">
             <div className="group"><span>Found by</span>
               {ALL_AGENTS.filter((a) => a !== "single" || graph.nodes.some((n) => n.data.retrieved_by === "single")).map((a) => (
@@ -156,6 +156,14 @@ export default function App() {
               <label><input type="checkbox" checked={filters.showSources} onChange={() => setFilters((f) => ({ ...f, showSources: !f.showSources }))} />sources</label>
             </div>
           </div>
+            </details>
+          </div>
+          <ol className="steps" aria-label="How to read the graph">
+            <li><i>1</i><span><b>Sources</b><span className="step-more">pages opened</span></span></li>
+            <li><i>2</i><span><b>Quotes</b>{graph.nodes.length > 0 ? <GraphLegend /> : "what each passage says"}</span></li>
+            <li><i>3</i><span><b>Claim</b><span className="step-more">being checked</span></span></li>
+            <li><i>4</i><span><b>Verdict</b>click it to trace</span></li>
+          </ol>
           <GraphView graph={graph} filters={filters} selected={selected?.id ?? null} onSelect={select} />
           <div className="replay">
             <button disabled={!maxSeq} onClick={() => { if (cursor !== null && cursor >= maxSeq) setCursor(0); setPlaying((p) => !p); if (cursor === null) setCursor(0); }}>

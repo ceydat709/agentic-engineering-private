@@ -30,7 +30,9 @@ const COL_X = { source: 0, evidence: 200, claim: 540, assessment: 806 };
 const WIDTH = { source: 180, evidence: 304, claim: 230, assessment: 226, heading: 304 };
 const ROW = { source: 92, evidence: 124, assessment: 92 };
 // Card heights for fitting the view (the layout knows them; no need to wait for the browser to measure).
-const HEIGHT: Record<string, number> = { source: 74, evidence: 112, claim: 160, assessment: 80, verdict: 104, heading: 30 };
+const HEIGHT: Record<string, number> = { source: 74, evidence: 112, claim: 160, assessment: 80, verdict: 104, heading: 30, colhead: 30 };
+const COLUMN_TITLE = { source: "Sources", evidence: "Quotes", claim: "Claim", assessment: "Positions and verdict" };
+const COLUMN_STEP = { source: 1, evidence: 2, claim: 3, assessment: 4 };
 const VERDICT_HEIGHT = 104; // a two-line label ("Insufficient evidence") at the verdict's size
 const GROUP_GAP = 56; // room for a group heading between stance groups
 const EVIDENCE_ORDER = ["supports", "refutes", "context", "excluded"];
@@ -187,6 +189,14 @@ function layout(g: Graph) {
   [...below, ...others].forEach((n, i) => placed.push({ node: n, id: n.id, kind: "assessment", x: COL_X.assessment,
     y: verdictY + VERDICT_HEIGHT + 14 + i * ROW.assessment, width: WIDTH.assessment }));
 
+  // A numbered title above each column, matching the reading guide above the graph.
+  for (const col of ["source", "evidence", "claim", "assessment"] as const) {
+    const cards = placed.filter((p) => p.x === COL_X[col] && p.node);
+    if (!cards.length) continue;
+    const top = Math.min(...placed.filter((p) => p.x === COL_X[col]).map((p) => p.y));
+    placed.push({ node: null, id: `colhead:${col}`, kind: "colhead", x: COL_X[col], y: top - 48, width: WIDTH[col],
+      label: `${COLUMN_STEP[col]}|${COLUMN_TITLE[col]}` });
+  }
   // Agent nodes are not drawn: who found or concluded what shows as a chip on each card.
   return placed;
 }
@@ -241,8 +251,12 @@ function GraphInner(props: GraphProps) {
     }
     const rfNodes: Node[] = placed.map((p) => {
       if (!p.node) {
+        const [step, title] = (p.label ?? "").split("|");
+        const label = p.kind === "colhead"
+          ? <div className="n-colhead"><i>{step}</i>{title}</div>
+          : <div className="n-heading">{p.label}</div>;
         return {
-          id: p.id, position: { x: p.x, y: p.y }, data: { label: <div className="n-heading">{p.label}</div> },
+          id: p.id, position: { x: p.x, y: p.y }, data: { label },
           className: "rf-heading", selectable: false, draggable: false, connectable: false, focusable: false,
           style: { width: p.width, padding: 0, border: "none", background: "transparent" },
         };
@@ -285,7 +299,7 @@ function GraphInner(props: GraphProps) {
   return (
     <div className="graph" ref={wrapper}>
       <ReactFlow nodes={nodes} edges={edges} minZoom={0.15} proOptions={{ hideAttribution: true }} onInit={fit}
-        onNodeClick={(_, n) => { if (!n.id.startsWith("heading:")) onSelect("node", n.id); }}
+        onNodeClick={(_, n) => { if (!n.id.startsWith("heading:") && !n.id.startsWith("colhead:")) onSelect("node", n.id); }}
         onEdgeClick={(_, e) => onSelect("edge", e.id)}>
         <Background gap={24} color="#d5deea" />
         <Controls showInteractive={false} showFitView={false}>
