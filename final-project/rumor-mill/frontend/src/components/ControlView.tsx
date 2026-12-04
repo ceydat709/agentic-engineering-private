@@ -96,7 +96,7 @@ function JobDetail(props: {
         {(job.status === "failed" || job.status === "cancelled") && <button onClick={props.onResume}>Resume</button>}
       </div>
       {job.results.map((r) => (
-        <div key={r.worker} className="worker-card">
+        <div key={r.worker} className={`worker-card worker-${r.worker}`}>
           <h3>{WORKER_TEXT[r.worker] ?? r.worker}: {r.label ? LABEL[r.label] ?? r.label : r.status}</h3>
           {r.error && <p className="bad-text">{r.error}</p>}
           {r.rationale && <p>{r.rationale}</p>}
