@@ -103,4 +103,15 @@ README.md
 
   Rates behind them: FEVER power split, B4 called 38 of 117 *NOT ENOUGH INFO* claims refuted; AVeriTeC test, 5 of 13
   *Conflicting* claims refuted. Part of the first is FEVER's strict labelling (only explicit contradiction counts).
+- [x] **Modern demo claims** (Dec 3, night; B4, live web search, one run each, all six reported, $0.16; the
+  3-minute script, `docs/DEMO_SCRIPT.md`, uses the first two):
+
+  | Claim | B4 verdict | Notes |
+  |---|---|---|
+  | The viral photo of Pope Francis in a white puffer jacket was a real photograph. | Refuted | **Live claim.** BuzzFeed, Snopes, Lead Stories, Vatican photo service via AFP; traced to r/midjourney (Mar 24, 2023). Rehearsal rerun: Refuted again (Full Fact, Snopes, Soch Fact Check), 40 s |
+  | Ozempic was originally approved to treat type 2 diabetes, not weight loss. | Supported | **Replay.** 2017 diabetes approval; notes the weight-loss approval went to Wegovy |
+  | The United States formally left the Paris climate agreement in January 2025. | Refuted | Expected Conflicting. Notified Jan 27, 2025; effective Jan 27, 2026 (UN) |
+  | Drinking a glass of red wine every day is good for your heart. | Refuted | Expected Conflicting. AHA and WHO; acknowledges observational studies |
+  | Google's Gemini chatbot was originally called Bard. | Supported | Google's own announcement |
+  | Nvidia became the first company to reach a $5 trillion market value. | Supported | One source only |
 - [ ] Rehearse with the demo reserve.
