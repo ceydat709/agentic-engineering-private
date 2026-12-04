@@ -45,6 +45,9 @@ export function focusOf(e: RumorEvent): string | null {
 }
 
 export function Timeline(props: { events: RumorEvent[]; onSelect: (id: string) => void }) {
+  if (props.events.length === 0) {
+    return <p className="muted">Each search, quote, rating, debate message and verdict appears here as the agents work.</p>;
+  }
   return (
     <ol className="timeline">
       {[...props.events].reverse().map((e) => {
