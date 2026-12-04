@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import fixtureText from "../../backend/tests/fixtures/sample_run.jsonl?raw";
 import { api, streamEvents } from "./api";
 import { ControlView } from "./components/ControlView";
-import { GraphView, type Filters } from "./components/GraphView";
+import { GraphLegend, GraphView, STANCE_COLOR, type Filters } from "./components/GraphView";
 import { Inspector, ReportView, Timeline } from "./components/Panels";
 import { buildGraph, parseJsonl } from "./graph";
 import { deriveReport } from "./report";
@@ -137,15 +137,24 @@ export default function App() {
         <section className="graph-col">
           <div className="workspace-heading">
             <h2>Evidence graph</h2>
-            {graph.nodes.length > 0 && <span className="muted">{graph.nodes.filter((node) => node.type === "evidence").length} evidence items</span>}
+            {graph.nodes.length > 0 && <span className="muted">
+              {graph.nodes.filter((node) => node.type === "evidence").length} evidence items from {graph.nodes.filter((node) => node.type === "source").length} sources
+              <span className="hint"> · click the verdict or any card to trace its links</span>
+            </span>}
+            {graph.nodes.length > 0 && <GraphLegend />}
           </div>
           <div className="filters">
-            <span>Evidence from:</span>
-            {ALL_AGENTS.map((a) => <label key={a}><input type="checkbox" checked={filters.agents.has(a)} onChange={() => toggle("agents", a)} />{AGENT_TEXT[a]}</label>)}
-            <span>Stance:</span>
-            {ALL_STANCES.map((s) => <label key={s}><input type="checkbox" checked={filters.stances.has(s)} onChange={() => toggle("stances", s)} />{s}</label>)}
-            <label><input type="checkbox" checked={filters.showExcluded} onChange={() => setFilters((f) => ({ ...f, showExcluded: !f.showExcluded }))} />excluded</label>
-            <label><input type="checkbox" checked={filters.showSources} onChange={() => setFilters((f) => ({ ...f, showSources: !f.showSources }))} />sources</label>
+            <div className="group"><span>Found by</span>
+              {ALL_AGENTS.filter((a) => a !== "single" || graph.nodes.some((n) => n.data.retrieved_by === "single")).map((a) => (
+                <label key={a}><input type="checkbox" checked={filters.agents.has(a)} onChange={() => toggle("agents", a)} />{AGENT_TEXT[a]}</label>))}
+            </div>
+            <div className="group"><span>Stance</span>
+              {ALL_STANCES.map((s) => <label key={s}><input type="checkbox" checked={filters.stances.has(s)} onChange={() => toggle("stances", s)} /><i style={{ background: STANCE_COLOR[s] }} />{s}</label>)}
+            </div>
+            <div className="group"><span>Show</span>
+              <label><input type="checkbox" checked={filters.showExcluded} onChange={() => setFilters((f) => ({ ...f, showExcluded: !f.showExcluded }))} />excluded</label>
+              <label><input type="checkbox" checked={filters.showSources} onChange={() => setFilters((f) => ({ ...f, showSources: !f.showSources }))} />sources</label>
+            </div>
           </div>
           <GraphView graph={graph} filters={filters} selected={selected?.id ?? null} onSelect={select} />
           <div className="replay">
@@ -225,7 +234,8 @@ function StatusBanner(props: { status: string | null; reason: string | null; con
   const cls = props.status === "completed" ? "good" : props.status === "running" ? "info" : "bad";
   return (
     <div className={`banner ${cls}`}>
-      <b>{props.status ?? "connecting"}</b>{props.reason ? `: ${props.reason}` : ""}
+      <span className="dot" />
+      <span><b>{props.status ?? "connecting"}</b>{props.reason ? ` · ${props.reason}` : ""}</span>
       {props.conn === "reconnecting" && <span> · reconnecting…</span>}
       {props.onCancel && <button onClick={props.onCancel}>Cancel</button>}
     </div>

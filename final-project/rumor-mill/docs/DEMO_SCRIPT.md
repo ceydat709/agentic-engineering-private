@@ -53,6 +53,11 @@ page the agent actually opened. An agent can't invent a citation.
 **A:** Refuted. *(If the live verdict differs from rehearsal, say so plainly: "it's live, and this time it
 said X", and walk through why from the report. Don't rerun it.)*
 
+*A clicks the* **Verdict** *card in the graph: everything else fades, and "cited" lines run to the quotes the
+verdict rests on (each also tagged* **In verdict***).*
+
+**B:** This is what the verdict actually rests on: these quotes and nothing else.
+
 *A clicks* **Inspect passage** *on the citation with his grades.*
 
 **B:** And here's why: his 1896 school-leaving certificate, top marks in algebra, geometry and physics. The

@@ -98,7 +98,9 @@ export function Inspector(props: { graph: Graph; selected: { kind: "node" | "edg
   const src = n.type === "evidence" ? graph.nodes.find((x) => x.id === d.source_id)?.data : null;
   return (
     <div className="inspector">
-      <h3>{n.type} {n.id !== n.type ? <code>{n.id}</code> : null}</h3>
+      <h3>{n.type === "assessment"
+        ? (d.verdict ? "Verdict" : `${AGENT_TEXT[d.agent] ?? d.agent} position`)
+        : <>{n.type} {n.id !== n.type ? <code>{n.id}</code> : null}</>}</h3>
       {n.type === "claim" && <p>{d.text}</p>}
       {n.type === "agent" && <p>{AGENT_TEXT[d.role] ?? d.role}</p>}
       {n.type === "source" && <SourceMeta s={d} />}
@@ -166,7 +168,7 @@ export function ReportView({ r, onSelect }: { r: DerivedReport; onSelect: (id: s
           <h4>Citations</h4>
           {r.citations.length === 0 && <p className="muted">None.</p>}
           {r.citations.map((c) => (
-            <div key={c.evidenceId} className="citation">
+            <div key={c.evidenceId} className={`citation stance-${c.stance}`}>
               <blockquote>“{c.quote}”</blockquote>
               <button onClick={() => onSelect(c.evidenceId)}>Inspect passage</button>
               <p className="muted">
