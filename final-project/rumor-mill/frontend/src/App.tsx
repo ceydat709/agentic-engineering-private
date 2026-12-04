@@ -28,7 +28,7 @@ export default function App() {
   const [past, setPast] = useState<Summary[]>([]);
   const [view, setView] = useState<"investigate" | "control">("investigate");
   const [filters, setFilters] = useState<Filters>({
-    agents: new Set(ALL_AGENTS), stances: new Set(ALL_STANCES), showExcluded: true, showSources: true,
+    agents: new Set(ALL_AGENTS), stances: new Set(ALL_STANCES), showExcluded: true, showSources: false,
   });
   const stream = useRef<{ close: () => void; drop: () => void } | null>(null);
   const reconnects = useRef(0);
@@ -149,7 +149,7 @@ export default function App() {
                 <label key={a}><input type="checkbox" checked={filters.agents.has(a)} onChange={() => toggle("agents", a)} />{AGENT_TEXT[a]}</label>))}
             </div>
             <div className="group"><span>Stance</span>
-              {ALL_STANCES.map((s) => <label key={s}><input type="checkbox" checked={filters.stances.has(s)} onChange={() => toggle("stances", s)} /><i style={{ background: STANCE_COLOR[s] }} />{s}</label>)}
+              {ALL_STANCES.map((s) => <label key={s}><input type="checkbox" checked={filters.stances.has(s)} onChange={() => toggle("stances", s)} /><i style={{ background: STANCE_COLOR[s] }} />{s === "context" ? "background" : s}</label>)}
             </div>
             <div className="group"><span>Show</span>
               <label><input type="checkbox" checked={filters.showExcluded} onChange={() => setFilters((f) => ({ ...f, showExcluded: !f.showExcluded }))} />excluded</label>
@@ -158,11 +158,11 @@ export default function App() {
           </div>
             </details>
           </div>
-          <ol className="steps" aria-label="How to read the graph">
-            <li><i>1</i><span><b>Sources</b><span className="step-more">pages opened</span></span></li>
-            <li><i>2</i><span><b>Quotes</b>{graph.nodes.length > 0 ? <GraphLegend /> : "what each passage says"}</span></li>
-            <li><i>3</i><span><b>Claim</b><span className="step-more">being checked</span></span></li>
-            <li><i>4</i><span><b>Verdict</b>click it to trace</span></li>
+          <ol className={`steps ${filters.showSources ? "four" : ""}`} aria-label="How to read the graph">
+            {filters.showSources && <li><i>1</i><span><b>Sources</b><span className="step-more">pages the agents opened</span></span></li>}
+            <li><i>{filters.showSources ? 2 : 1}</i><span><b>Quotes found</b>{graph.nodes.length > 0 ? <GraphLegend /> : "what each passage says"}</span></li>
+            <li><i>{filters.showSources ? 3 : 2}</i><span><b>The claim</b><span className="step-more">what is being checked</span></span></li>
+            <li><i>{filters.showSources ? 4 : 3}</i><span><b>What the agents concluded</b>click the verdict to see its quotes</span></li>
           </ol>
           <GraphView graph={graph} filters={filters} selected={selected?.id ?? null} onSelect={select} />
           <div className="replay">

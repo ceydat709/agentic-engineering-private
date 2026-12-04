@@ -125,11 +125,33 @@ export function Inspector(props: { graph: Graph; selected: { kind: "node" | "edg
           {d.rationale && <p>{d.rationale}</p>}
           {d.uncertainty && <p><i>{d.uncertainty}</i></p>}
           {d.qualifications?.length > 0 && <ul>{d.qualifications.map((q: string) => <li key={q}>{q}</li>)}</ul>}
-          <p className="muted">Cites: {(d.citations ?? d.evidence_ids ?? []).join(", ") || "none"}</p>
+          <h4>{d.verdict ? "The verdict rests on" : "Quotes it relies on"}</h4>
+          <CitedQuotes ids={d.citations ?? d.evidence_ids ?? []} graph={graph} />
         </>
       )}
       <p className="muted">first seen at event #{n.sequence}</p>
     </div>
+  );
+}
+
+function CitedQuotes({ ids, graph }: { ids: string[]; graph: Graph }) {
+  if (ids.length === 0) return <p className="muted">No quotes cited.</p>;
+  return (
+    <>
+      {ids.map((id) => {
+        const ev = graph.nodes.find((x) => x.id === id);
+        if (!ev) return <p key={id} className="muted">{id} (hidden by a filter)</p>;
+        const src = graph.nodes.find((x) => x.id === ev.data.source_id)?.data;
+        let site: string | null = null;
+        try { site = src?.url ? new URL(src.url).hostname.replace(/^www\./, "") : src?.benchmark_doc_id ?? null; } catch { site = null; }
+        return (
+          <div key={id} className={`citation stance-${ev.data.stance}`}>
+            <blockquote>“{ev.data.quote}”</blockquote>
+            <p className="muted">{ev.data.stance === "context" ? "background" : ev.data.stance}{site ? ` · ${site}` : ""} · found by {AGENT_TEXT[ev.data.retrieved_by] ?? ev.data.retrieved_by}</p>
+          </div>
+        );
+      })}
+    </>
   );
 }
 
