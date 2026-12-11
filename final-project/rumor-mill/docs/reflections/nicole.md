@@ -4,7 +4,7 @@
 
 One of my responsibilities in this project was designing experiments to evaluate Rumor Mill and ensuring that our results supported the claims we made about the system. Since much of the implementation and evaluation was conducted using coding agents, a significant part of my role involved questioning the assumptions underlying their work.
 
-The night before our demo, the agent reported that our pre-registered trust-signal experiment (`plan/6`) had been completed and pushed. Knowing that other team members had recently made changes to the repository, I asked whether the agent had pulled the latest commits. Although the agent had pulled before every push, I wanted to verify what changes had actually been incorporated.
+The day before our planned Google demo, the agent reported that our pre-registered trust-signal experiment (`plan/6`) had been completed and pushed. Knowing that other team members had recently made changes to the repository, I asked whether the agent had pulled the latest commits. Although the agent had pulled before every push, I wanted to verify what changes had actually been incorporated.
 
 Upon inspection, we discovered that the `git pull --rebase` used to publish our pre-registration had incorporated a teammate's commit seconds before the experimental batch began. The commit introduced API-key redaction, but its regular expression lacked a word boundary, causing portions of legitimate source URLs to be incorrectly redacted. For example, `.../face-mask-co2/` became `face-ma[redacted key]`. This occurred 28 times across our AVeriTeC runs.
 
