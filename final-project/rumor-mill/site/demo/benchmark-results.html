@@ -1,0 +1,23 @@
+<p class="eyebrow">Latest results · December 3, 2026</p>
+<h2 id="benchmark-heading">How much did multiple agents help?</h2>
+<p>In a preregistered comparison on 350 fresh FEVER claims, Rumour Mill answered more claims correctly than either single-agent baseline.</p>
+<div class="metrics">
+  <div><strong>77%</strong><p>Rumour Mill · 268 of 350</p></div>
+  <div><strong>73%</strong><p>Same-model single agent · 255 of 350</p></div>
+  <div><strong>69%</strong><p>OpenAI Agents SDK agent · 243 of 350</p></div>
+</div>
+<div class="scroll" tabindex="0" role="region" aria-label="Latest FEVER benchmark">
+<table>
+  <caption>Accuracy and cost per claim</caption>
+  <thead><tr><th scope="col">System</th><th scope="col">Correct</th><th scope="col">Cost per claim</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Rumour Mill (B4)</th><td>268 / 350</td><td>$0.021</td></tr>
+    <tr><th scope="row">Same-model single agent (B0)</th><td>255 / 350</td><td>$0.006</td></tr>
+    <tr><th scope="row">OpenAI Agents SDK agent</th><td>243 / 350</td><td>$0.0015</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Both comparisons met the preregistered significance threshold after Holm correction. The one-sided p-values were 0.0008 against the SDK agent and 0.0427 against the same-model baseline. The second result depends on counting four baseline runs without verdicts as wrong, as specified in advance. Excluding those four gives p = 0.092.</p>
+<h3>Does the gate identify more reliable verdicts?</h3>
+<p>In a separate confirmation study across FEVER and AVeriTeC, Rumour Mill was correct on 56 of 88 auto-accepted claims (64%) and 22 of 32 escalated claims (69%). The study did not support using auto-acceptance as a signal of higher accuracy (one-sided p = 0.9119).</p>
+<p><a href="https://github.com/ceydat709/agentic-engineering-private/blob/5e95118/final-project/rumor-mill/bench/results/power/fever/power_test.md">FEVER comparison</a> · <a href="https://github.com/ceydat709/agentic-engineering-private/blob/5e95118/final-project/rumor-mill/bench/results/confirm/trust_test.md">Trust-signal confirmation</a></p>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Rumour Mill, an inspectable multi-agent fact-checking project from Columbia’s Agentic Engineering course.">
+<title>Rumour Mill</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;650;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap nav"><a class="wordmark" href="#top"><span class="mark" aria-hidden="true">✳</span> Rumour Mill</a><nav class="project-tabs" aria-label="Project views"><a href="./" aria-current="page">Overview</a><a href="demo/">Interactive Demo</a></nav></div></header>
+<main>
+<div class="hero" id="top"><div class="wrap hero-layout">
+  <div class="intro">
+    <p class="eyebrow">Columbia University · Fall 2026</p>
+    <h1>Rumour <em>Mill</em></h1>
+    <p class="lede">A fact-checking system that lets you trace a verdict back to the passages and sources behind it.</p>
+    <p class="byline">Nicole Pi, Jenna Cai, and Ceyda Topcu</p>
+    <div class="actions"><a class="button" href="demo/">Open the interactive demo</a><a class="quiet-link" href="#evaluation">See the results</a></div>
+  </div>
+  <div class="mill-tour" aria-label="Explore Rumour Mill">
+    <div class="mill-scene" aria-hidden="true">
+      <div class="mill-moon"></div><div class="mill-ground"></div>
+      <div class="mill-tower"><i></i></div>
+      <div class="mill-rotor">
+        <div class="mill-sail"></div><div class="mill-sail"></div><div class="mill-sail"></div><div class="mill-sail"></div>
+        <div class="mill-hub"></div>
+      </div>
+    </div>
+    <button class="mill-pause" type="button" aria-pressed="false">Pause mill</button>
+    <nav class="mill-stops" aria-label="Mill tour">
+      <a href="#goal"><span>Claim</span><strong>What we built</strong></a>
+      <a href="#system"><span>Evidence</span><strong>How it works</strong></a>
+      <a href="#evaluation"><span>Benchmark</span><strong>What improved</strong></a>
+      <a href="demo/"><span>Replay</span><strong>Open the demo</strong></a>
+    </nav>
+  </div>
+</div></div>
+<div class="wrap">
+<section id="goal" class="goal">
+  <p class="eyebrow">The goal</p>
+  <h2>Make a verdict easy to verify</h2>
+  <p>Rumour Mill connects each claim to its sources, evidence, and verdict. We tested whether coordinating multiple agents improves fact-checking accuracy and what it costs.</p>
+</section>
+
+<section id="system">
+  <p class="eyebrow">Workflow</p><h2>From claim to verdict</h2>
+  <div class="grid process">
+    <article class="card"><h3>Find evidence</h3><p>Research finds sources. The skeptic looks for counterevidence.</p></article>
+    <article class="card"><h3>Check the evidence</h3><p>The source evaluator rates passages. The adjudicator weighs them.</p></article>
+    <article class="card"><h3>Verify or escalate</h3><p>A code-based gate checks citations and sends unresolved cases to a person.</p></article>
+  </div>
+</section>
+
+<section id="evaluation" aria-labelledby="benchmark-heading">
+  <p class="eyebrow">Benchmark · 350 held-out FEVER claims</p>
+  <h2 id="benchmark-heading">What did multiple agents improve?</h2>
+  <div class="result-lead">
+    <div class="result-number">76.6%</div>
+    <p><strong>268 of 350 claims correct</strong></p>
+    <p><strong>13 more</strong> than the same-model single agent and <strong>25 more</strong> than the SDK agent.</p>
+  </div>
+  <p><a href="demo/?view=cases">Explore nine recorded benchmark cases</a></p>
+  <div class="plot-grid">
+    <figure class="plot-card">
+      <figcaption>Accuracy on the same claims</figcaption>
+      <p class="plot-label">Percent correct</p>
+      <div class="dot-chart" aria-label="Accuracy comparison dot plot">
+        <div class="dot-row lead-row"><span>Rumour Mill</span><div class="dot-track"><i class="point indigo" style="--x:83%"></i></div><strong>76.6%</strong></div>
+        <div class="dot-row"><span>Same-model single agent</span><div class="dot-track"><i class="point blue" style="--x:64.5%"></i></div><strong>72.9%</strong></div>
+        <div class="dot-row"><span>OpenAI Agents SDK</span><div class="dot-track"><i class="point purple" style="--x:47%"></i></div><strong>69.4%</strong></div>
+        <div class="dot-axis"><span>60%</span><span>65%</span><span>70%</span><span>75%</span><span>80%</span></div>
+      </div>
+    </figure>
+    <figure class="plot-card">
+      <figcaption>Accuracy versus cost</figcaption>
+      <p class="plot-label">Percent correct by US dollars per claim</p>
+      <div class="scatter-shell">
+        <div class="y-axis" aria-hidden="true"><span>80%</span><span>75%</span><span>70%</span><span>65%</span></div>
+        <div class="scatter" aria-hidden="true">
+          <i class="point indigo" style="--x:84%; --y:77.33%"></i>
+          <i class="point blue" style="--x:24%; --y:52.67%"></i>
+          <i class="point purple" style="--x:6%; --y:29.33%"></i>
+        </div>
+        <div class="x-axis" aria-hidden="true"><span style="--tick:0%">$0</span><span style="--tick:40%">$0.01</span><span style="--tick:80%">$0.02</span><span style="--tick:100%">$0.025</span></div>
+      </div>
+      <ul class="plot-key">
+        <li class="lead-row"><b class="key indigo"></b> Rumour Mill <strong>$0.021</strong></li>
+        <li><b class="key blue"></b> Same-model single agent <strong>$0.006</strong></li>
+        <li><b class="key purple"></b> OpenAI Agents SDK <strong>$0.0015</strong></li>
+      </ul>
+    </figure>
+  </div>
+  <details>
+    <summary>Benchmark details and limitations</summary>
+    <p>Correct out of 350: Rumour Mill 268, same-model single agent 255, SDK agent 243. Both comparisons met the preregistered threshold after Holm correction. Excluding four same-model runs with no verdict changes that comparison to p = 0.092.</p>
+    <p>A separate 120-claim FEVER and AVeriTeC study found 64% accuracy among auto-accepted claims and 69% among escalated claims (p = 0.9119). The gate’s decision did not predict higher accuracy.</p>
+    <p><a data-path="bench/results/power/fever/power_test.md">FEVER comparison</a> · <a data-path="bench/results/confirm/trust_test.md">Trust-signal confirmation</a></p>
+  </details>
+</section>
+<section id="resources"><details><summary>Project materials</summary><p>These links require repository access.</p><ul class="resources">
+<li><a data-tree data-path="">Source repository and setup</a></li>
+<li><a data-path="docs/CONTROL_PLANE.md">Control-plane architecture</a></li>
+<li><a data-path="docs/BOUNDARY_OF_TRUST.md">Boundary-of-trust card</a></li>
+<li><a data-path="docs/EPISODE_RECORD.md">Development episode record</a></li>
+<li><a data-path="docs/RESULTS_AND_LIMITS.md">Results and limitations</a></li>
+<li><a data-path="docs/RUBRIC.md">Rubric and verification evidence</a></li>
+<li><a data-tree data-path="docs/reflections">Individual reflections</a></li>
+</ul></details></section>
+</div></main>
+<footer class="wrap meta">Rumour Mill · COMS W4995-009</footer>
+<script>
+const pauseMill = document.querySelector(".mill-pause");
+const rotor = document.querySelector(".mill-rotor");
+pauseMill.addEventListener("click", () => {
+  const paused = pauseMill.getAttribute("aria-pressed") !== "true";
+  pauseMill.setAttribute("aria-pressed", String(paused));
+  pauseMill.textContent = paused ? "Resume mill" : "Pause mill";
+  rotor.classList.toggle("paused", paused);
+});
+const repo = "https://github.com/ceydat709/agentic-engineering-private";
+for (const link of document.querySelectorAll("[data-path]")) {
+  const path = link.dataset.path;
+  const mode = link.hasAttribute("data-tree") || path.endsWith("/") ? "tree" : "blob";
+  link.href = repo + "/" + mode + "/main/final-project/rumor-mill/" + path;
+}
+</script>
+</body>
+</html>
