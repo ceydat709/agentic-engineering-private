@@ -83,10 +83,14 @@ class OpenAIClient:
 
     async def complete(self, request: LLMRequest, response_model: type[T]) -> LLMResponse[T]:
         self.calls.append(request)
+        output_limit = getattr(self, "max_output_tokens", None)
+        options = {"max_output_tokens": output_limit, "service_tier": "default", "store": False,
+                   "reasoning": {"effort": "low"}} if output_limit is not None else {}
         resp = await self._client.responses.create(
             model=self.model,
             input=[{"role": m.role, "content": m.content} for m in request.messages],
             text={"format": self._format(response_model)},
+            **options,
         )
         u = resp.usage
         usage = Usage(input_tokens=getattr(u, "input_tokens", 0) or 0,
