@@ -16,7 +16,8 @@ Stage directions are in *italics*; button names match the app. Timings assume ab
 
 ## Before you go on
 
-- [ ] Backend on B4 (command in `plan/1-core-nicole.md`, "Demo switched to B4"), frontend at
+- [ ] Backend on B4 (`RUMOR_MILL_CONFIG=B4`, and
+      `RUMOR_MILL_DB=sqlite:///<abs path>/data/demo-b4.sqlite`), frontend at
       http://127.0.0.1:5173, the **Investigation** view open with an empty graph.
 - [ ] **Past investigations…** has *Supported · Ozempic was originally approved…* (replay) and *Refuted · The
       viral photo of Pope Francis…* (fallback if the live run stalls).
@@ -127,6 +128,19 @@ tracks spending and stops at a budget.
 |---|---|
 | 77% / 73% / 69% on 350 unseen FEVER claims; p = 0.0008 and 0.043 | `plan/7-power-test.md`, `bench/results/power/fever/power_test.md` |
 | Two-worker agreement is not a confidence signal (p = 0.91) | `plan/6-trust-signal.md` |
-| The six candidate claims and their verdicts | `plan/1-core-nicole.md`, "Modern demo claims" |
+| The six candidate claims and their verdicts | "Candidate claims" below |
 
 Spoken words (excluding stage directions): **A 178, B 176** (354 total, about 2.4 minutes of talk; the rest is clicking and the live run).
+
+## Candidate claims
+
+Dec 3; B4, live web search, one run each, all six reported, $0.16. The script uses the first two.
+
+| Claim | B4 verdict | Notes |
+|---|---|---|
+| The viral photo of Pope Francis in a white puffer jacket was a real photograph. | Refuted | **Live claim.** BuzzFeed, Snopes, Lead Stories, Vatican photo service via AFP; traced to r/midjourney (Mar 24, 2023). Rehearsal rerun: Refuted again (Full Fact, Snopes, Soch Fact Check), 40 s |
+| Ozempic was originally approved to treat type 2 diabetes, not weight loss. | Supported | **Replay.** 2017 diabetes approval; notes the weight-loss approval went to Wegovy |
+| The United States formally left the Paris climate agreement in January 2025. | Refuted | Expected Conflicting. Notified Jan 27, 2025; effective Jan 27, 2026 (UN) |
+| Drinking a glass of red wine every day is good for your heart. | Refuted | Expected Conflicting. AHA and WHO; acknowledges observational studies |
+| Google's Gemini chatbot was originally called Bard. | Supported | Google's own announcement |
+| Nvidia became the first company to reach a $5 trillion market value. | Supported | One source only |

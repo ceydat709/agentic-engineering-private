@@ -1,6 +1,6 @@
 # Rumor Mill
 
-Multi-agent fact-checking with a live, inspectable evidence graph. Plan: [PLAN.md](PLAN.md).
+Multi-agent fact-checking with a live, inspectable evidence graph.
 
 **Grading this project?** Start at [docs/RUBRIC.md](docs/RUBRIC.md), which links each part of the assignment.
 
