@@ -1,7 +1,7 @@
 # Design Doc: Rumor Mill
 
 Team: Nicole Pi, Jenna Cai, Ceyda Topcu (`gigglers-jnc`). 
-Requirements: [spec.md](spec.md).
+Requirements: [spec-template.md](spec-template.md).
 
 ## Context and scope
 
@@ -30,7 +30,7 @@ Three constraints shape the design: a total API budget of $25, demos on December
 - Beating the single-agent baseline as a project requirement. The benchmark is meant to test that question, and a negative result is acceptable.
 - Public hosting or accounts.
 - Concurrency and resume inside one investigation (the control plane provides both at the job level; see below).
-- Comparing models or providers. All roles use `gpt-5.6-luna`, so that benchmark differences come from the architecture.
+- Comparing models or providers as a research question. All roles in a run use one model, so that benchmark differences come from the architecture. The main experiments use `gpt-5.6-luna`; the pass@5 reliability runs repeat on `gpt-5.4-nano`.
 - Live web search in benchmark runs.
 - A written technical report.
 
@@ -191,6 +191,7 @@ failure: invalid verdict gets one repair attempt, then run ends as inconclusive
 - **B1:** Research, Skeptic, and Adjudicator.
 - **B2:** B1 plus debate.
 - **B3:** B2 plus the Source Evaluator.
+- **B4 (added Dec 1):** B3 plus revised prompts (v3.1) and a guard against the Adjudicator overruling investigators who agree. This is the final system.
 
 The harness calls the same graph as the app and swaps the retrieval adapter. It maps our evidence onto each benchmark's format: FEVER evidence is a Wikipedia URL and sentence ID, so passages must carry that location. AVeriTeC's official format is question-answer pairs, though its FAQ allows omitting the question field. That may make the official AVeriTeC score cheap to attempt as a stretch goal.
 
@@ -319,11 +320,11 @@ Full design, diagrams and lifecycle: [docs/CONTROL_PLANE.md](../rumor-mill/docs/
 
 - Graph overload is handled by filtering, grouping, a detail inspector, and separate source and evidence nodes.
 
-**Open questions**
+**Questions that were open at first, and their answers**
 
-- **Budget:** how much of the $25 is left after the studios? The $7/$13/$5 split assumes all of it.
-- **Cost overrun:** if the smoke test shows 160 runs won't fit in $13, the team must choose before running them: tighten limits, drop a configuration, or add money.
-- **Token cap:** the per-run cap will be set from smoke-test measurements.
-- **AVeriTeC dates:** does the knowledge store or the task impose a rule on evidence published after the claim date? The task page doesn't say. Check the dataset page before building the adapter, and confirm that the store can't surface the claim's original fact-check.
-- **FEVER and AVeriTeC scorers:** confirm how each official scorer works before relying on its evidence metric.
-- **Course requirements:** we have no final project rubric or template location from the course. Confirm with staff that a demo without a written report meets the requirements.
+- **Budget:** the team key had a full $25 allocation. The 350-claim test ran on a team member's own key after it ran out.
+- **Cost overrun:** it didn't happen. The 190 held-out and repeat runs cost $3.71 against the $13 set aside.
+- **Token cap:** 300,000 tokens per run. The largest smoke-test run used about 200,000.
+- **AVeriTeC dates:** the knowledge store already applies the claim-date cutoff, so no code change was needed.
+- **FEVER and AVeriTeC scorers:** both are implemented. The FEVER score was matched against the official scorer on 20,006 records.
+- **Course requirements:** no written report is needed. The submission is the repository, a demo video, a red-team report and a self-assessment.

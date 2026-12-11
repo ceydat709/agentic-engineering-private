@@ -2,7 +2,7 @@
 
 Team: Nicole Pi, Jenna Cai, Ceyda Topcu (`gigglers-jnc`)
 
-Companion document: [design.md](design.md).
+Companion document: [design-template.md](design-template.md).
 
 ## Overview
 
@@ -11,7 +11,7 @@ Rumor Mill is a locally hosted, interactive multi-agent fact-checking applicatio
 We are building it for two reasons:
 
 1. **Product:** a fact-check is easier to trust when a reader can inspect the evidence behind it and the disagreement that led to it, not just read a final answer.
-2. **Research:** to test whether communication between specialized agents improves verification, or whether it can amplify misinformation and correlated errors. We compare four configurations on the public FEVER and AVeriTeC benchmarks. A result that rejects any of our hypotheses still counts as a valid outcome.
+2. **Research:** to test whether communication between specialized agents improves verification, or whether it can amplify misinformation and correlated errors. We compare five configurations (B0 to B4) on the public FEVER and AVeriTeC benchmarks. A result that rejects any of our hypotheses still counts as a valid outcome.
 
 **Hypotheses**
 
@@ -72,7 +72,7 @@ We are building it for two reasons:
 
 **Evaluation**
 
-- **FR-26:** A command-line benchmark harness runs without the frontend and supports four configurations:
+- **FR-26:** A command-line benchmark harness runs without the frontend and supports five configurations:
 
 | ID | Configuration | What it measures |
 |---|---|---|
@@ -80,8 +80,9 @@ We are building it for two reasons:
 | B1 | Research + Skeptic + Adjudicator, no debate | Contribution of specialized independent investigation |
 | B2 | B1 + debate | Effect of communication |
 | B3 | B2 + Source Evaluator (full Rumor Mill) | Incremental value of source evaluation |
+| B4 | B3 + revised prompts and a guard on adjudicator overrides (final Rumor Mill, added Dec 1) | Effect of the improvement round |
 
-- **FR-27:** All configurations and all roles use the same model (`gpt-5.6-luna`). Each run records the model version, prompt versions, retrieval settings, seed where supported, tokens, searches, latency, and cost.
+- **FR-27:** All configurations and all roles in a run use the same model, `gpt-5.6-luna` in the main experiments. The reliability runs (FR-33) repeat on a second model. Each run records the model version, prompt versions, retrieval settings, seed where supported, tokens, searches, latency, and cost.
 - **FR-28:** Benchmark runs retrieve only from the benchmark corpora: the FEVER pre-processed Wikipedia pages and the AVeriTeC per-claim knowledge store. They never use live web search.
 - **FR-29:** Gold labels and annotated evidence are kept out of everything the agents can read.
 - **FR-30:** Verdict labels map to benchmark labels as follows. The original Rumor Mill label is always kept, so that we can report how often the mapping was applied.
@@ -102,6 +103,7 @@ We are building it for two reasons:
   2. Use the measured cost to set the held-out size, with a minimum of 40 claims (20 FEVER, 20 AVeriTeC) across all four configurations.
   3. Stratify the sample by label, and keep development and held-out claims separate.
   4. If money remains, repeat 5 held-out claims 3 times each in B0 and B3 to estimate run-to-run reliability.
+- **FR-33 (added Dec 10):** The harness reports pass@1, pass@5 (right in at least one of 5 runs) and pass^5 (right in all 5 runs) for the final system (B4) and the single-agent baseline (B0) on the same test claims, on two models: `gpt-5.6-luna` and `gpt-5.4-nano`. Runs without a verdict count as wrong.
 
 ## Non-Functional Requirements
 
@@ -185,6 +187,8 @@ Design: [docs/CONTROL_PLANE.md](../rumor-mill/docs/CONTROL_PLANE.md). Plan and p
   close its data fence.
 - **AC-15:** the control-plane evaluation follows the rules fixed in plan/5 before any run, and its tables
   regenerate from recorded rows (`control_eval --check`). A negative result passes.
+- **AC-16 (FR-33):** the pass@k table regenerates from recorded runs (`bench.pass_at_k --check`). *Fails if* a
+  table is produced while any claim lacks all five finished runs, or runs from different models are mixed.
 
 ## Out of Scope
 
@@ -195,7 +199,7 @@ Design: [docs/CONTROL_PLANE.md](../rumor-mill/docs/CONTROL_PLANE.md). Plan and p
 - User-directed investigations, where the user steers the agents during a run.
 - Larger security suites beyond the injection fixtures in AC-7.
 - Claims that aren't factual, or inputs containing multiple claims, as a supported use case. The system does not try to split or rewrite them.
-- Comparing models or providers within the benchmark.
+- Comparing models or providers as a research question. The second model (FR-33) only checks whether results hold on another model.
 - Live web search during benchmark runs.
 - A written technical report. Results are delivered through the demo and the results table in the repository.
 - Automated actions outside the app, such as publishing or contacting sources.
