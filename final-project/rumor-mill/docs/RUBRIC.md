@@ -41,7 +41,7 @@ Status: **done** (built and tested), **run pending** (built and tested on fakes;
 | Control plane built with agents + episode record | [EPISODE_RECORD.md](EPISODE_RECORD.md) | done |
 | A real product usable outside the class | the app (`README.md` setup), CLI `python -m rumor_mill.control`, keyless fake mode | done; AC-11 keyless walkthrough passed (Jenna, Dec 2); real-key walkthrough open |
 | Boundary-of-trust card | [BOUNDARY_OF_TRUST.md](BOUNDARY_OF_TRUST.md) | done |
-| Individual reflections | `docs/reflections/<name>.md` | Jenna, Nicole: done; Ceyda: draft to rewrite |
+| Individual reflections | `docs/reflections/<name>.md` | done |
 
 ## Rubric components
 
