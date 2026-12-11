@@ -1,78 +1,92 @@
 # Reflection: Nicole Pi
 
-**Question:** which human correction most changed the system, and how did the harness preserve it?
+**Question: Which human correction most changed the system, and how did the harness preserve it?**
 
-## The correction
+## The Main Correction: Verify Assumptions, Not Just Actions
 
-The night before the demo, the agent had just reported our pre-registered trust-signal test (plan/6) as
-finished and pushed. I asked one question: "did you pull? Some things were recently pushed."
+The most consequential correction I made was asking the agent to verify an assumption it had already accepted as true. **Rather than trusting that a procedure had been followed, I pushed the agent to verify that the procedure had actually achieved its intended purpose.** This changed both how we conducted our experiments and how we maintained the system.
 
-The agent had pulled before every push, so the answer looked like "yes". But checking what came in showed
-that the `git pull --rebase` publishing the pre-registration had also brought in a teammate's commit,
-seconds before the paid batch started. That commit added API-key redaction, and its pattern had no word
-boundary. It rewrote ordinary URLs in our stored event logs: `.../face-mask-co2/` became
-`face-ma[redacted key]`, 28 times in the AVeriTeC runs. Two problems came out of one question:
+### What Happened
 
-1. **The experiment had broken its own promise.** plan/6 said the system was frozen at the plan/5 code,
-   and it wasn't. We had to work out whether the result could still be trusted: the models' inputs, the
-   verdicts, the citations and the gate checks were unaffected (only the stored log was mangled), so the
-   null result stood. But we only knew that because we checked.
-2. **The demo would have shown the bug.** The app's graph and timeline replay that event log, so any
-   source URL with "mask-", "risk-" or "task-" in it would have appeared on the projector as a
-   redacted key.
+The night before our demo, the agent reported that our pre-registered trust-signal experiment (`plan/6`) had been completed and pushed. I asked a simple question:
 
-What changed my thinking: our process was rigorous on paper (pre-registration, frozen splits, regenerated
-tables), but "frozen" was a sentence in a markdown file, not something the pipeline checked. The
-correction wasn't "be more careful"; it was "verify the assumption the agent was confident about".
+> "Did you pull? Some things were recently pushed."
 
-## How the harness preserves it
+The agent had pulled before every push, so the immediate answer was yes. However, inspecting what had actually been pulled revealed that the `git pull --rebase` used to publish our pre-registration had also incorporated a teammate's commit seconds before the paid experimental batch began.
 
-- **Regression test with the real URLs** (`tests/test_redact_keys.py::test_words_ending_in_sk_are_not_keys`):
-  the exact strings that were mangled, plus real key shapes that must still be masked. The pattern now
-  requires a key to start a token.
-- **Deviations are recorded, not hidden:** plan/6 has a dated "Deviation, recorded after the results"
-  section saying what code the batch actually ran on and why the result still holds. Pre-registrations
-  after this (plan/7) name the exact commit the system is frozen at (`98b1aee`), and we checked that the
-  pull before the run brought in nothing new.
-- **The demo runs the tested system:** the same habit led to switching the demo from B3 to B4, the
-  configuration our significant result (plan/7) is about. The app now reads `RUMOR_MILL_CONFIG` and
-  records the prompt version a run really used (`test_app_config_comes_from_the_environment`).
+The commit introduced API-key redaction, but its regular expression lacked a word boundary. As a result, portions of legitimate source URLs were incorrectly identified as API keys. For example, `.../face-mask-co2/` became `face-ma[redacted key]`. This occurred 28 times across our AVeriTeC runs.
 
-## A second correction: choosing the harder question
+My question exposed two problems:
 
-When I asked the agent to make our results convincing and significant, it asked which result to aim for
-and recommended the "trust signal" (does the control plane's auto-accept separate right answers from wrong
-ones?), because that effect was the largest and the most likely to come out significant. I chose "beats
-one agent" instead: the question the project was built to answer.
+- **Experimental integrity:** Our pre-registration stated that the system was frozen at the `plan/5` implementation, but the experiment had actually run on modified code. We investigated the consequences and confirmed that the models' inputs, verdicts, citations, and gate checks were unaffected. Only the stored event logs had been corrupted, so the null result remained valid. However, we could not have established this without investigating the deviation.
+- **System reliability:** Our application's graph and timeline replay the stored event logs. Without this correction, legitimate source URLs containing strings such as `mask-`, `risk-`, or `task-` could have appeared as redacted API keys during our live demonstration.
 
-The agent's first answer to that question was a search, not a run. Before spending anything, it tried six
-ways for the control plane to beat the Rumor Mill worker alone without a person, on the 100 test claims we
-already had: four voting rules over our workers, "take the SDK worker's answer on disagreements", and a
-refutation audit (a model call re-reading the quotes behind every *refuted* verdict). None did; the best
-tied (61 / 100). That told us something we hadn't understood: every worker shares one model, so their
-errors coincide, and the rest of the errors come from how the datasets define their labels. No rule over
-these workers could fix that. So we tested the trust signal after all (plan/6), and it came back null.
+### Why This Was the Most Important Correction
 
-What the correction changed was the order of evidence. The question I picked was the right one, but the
-data we had could not answer it; that is what sent us to a test sized for it (plan/7, 350 claims), which
-answered it: Rumor Mill beats the single SDK agent, p = 0.0008. Had I taken the recommendation, we would
-have spent the budget on the trust signal alone, which came back null, and never put the project's own
-claim to a real test.
+Our experimental process appeared rigorous on paper: we had pre-registrations, frozen data splits, and reproducible result tables. However, "frozen" was a statement in a Markdown file, not a condition that our pipeline verified.
 
-**How the harness preserves it:**
-- The negative result is in the pre-registration, not in a chat: plan/6 "What we tried first" lists all
-  six rules with their scores, committed before the confirmation ran.
-- The search itself is committed and rerunnable: `bench/rule_search/` (`table.py`, `rules.py`, `feat.py`,
-  `audit.py` and its recorded output), with a README saying it ran on already-seen claims and is
-  exploratory. Rerunning `rules.py` reproduces the plan/6 table.
+The agent had correctly executed the Git commands but failed to recognize that their execution could violate the assumptions underlying our experiment. It had verified its actions without verifying their consequences.
 
-## What else I'd keep
+**The correction was not simply to fix the redaction bug or to be more careful when pulling code. It was to make critical assumptions explicit, verifiable, and reproducible.**
 
-- **Asking "do we have strong results?" instead of accepting "results".** After the FEVER runs, nothing
-  we had was significant. Rather than reframe numbers until they looked good, we ran one pre-registered
-  test that came back null (plan/6) and one powered test, paid for with my own key, that came back
-  significant (plan/7: Rumor Mill beats a single agent, p = 0.0008; beats the same-model baseline,
-  p = 0.043). Both are reported. The null result made the significant one believable.
-- **What I'd do differently:** decide the sample size before the first benchmark, not after. Every test
-  we ran at 20–50 claims was too small to show anything, which cost a week of results that "leaned the
-  right way" and could not say more.
+This distinction fundamentally changed how I approached human oversight. Rather than asking only whether the agent had completed a task, I began questioning whether the conditions under which it completed that task were consistent with our intentions.
+
+### How the Harness Preserves the Correction
+
+We translated this correction into four concrete changes:
+
+| Safeguard | Implementation |
+|---|---|
+| **Regression testing** | `tests/test_redact_keys.py::test_words_ending_in_sk_are_not_keys` tests the exact URLs that were incorrectly redacted, alongside legitimate API-key formats. The corrected pattern requires a key to begin at a token boundary. |
+| **Accountability for experimental deviations** | `plan/6` contains a dated section titled "Deviation, recorded after the results," documenting which code actually ran, what changed, and why the experimental conclusion remains valid. |
+| **Explicit code versioning** | Subsequent pre-registrations identify the exact commit at which the system is frozen. For `plan/7`, this was `98b1aee`. We also verified that the pull preceding the experimental run introduced no additional changes. |
+| **Consistency between experiments and deployment** | We switched the demo from B3 to B4, the configuration associated with our statistically significant result. The application now reads `RUMOR_MILL_CONFIG` and records the prompt version each run actually uses, with behavior covered by `test_app_config_comes_from_the_environment`. |
+
+The harness preserves the correction beyond the original interaction. Instead of relying on the agent or future developers to remember what went wrong, we incorporated the lesson into our regression tests, experimental documentation, version tracking, and application configuration.
+
+## A Second Application: Questioning What the Agent Optimizes For
+
+The same principle shaped our experimental methodology when I asked the agent how we could obtain more convincing results.
+
+The agent recommended investigating the trust signal: whether the control plane's automatic acceptance mechanism could distinguish correct answers from incorrect ones. It recommended this hypothesis because it appeared most likely to produce a statistically significant result.
+
+I instead chose to investigate whether Rumor Mill outperformed a single agent. Although this was the harder hypothesis to establish, it was the fundamental question our project had been built to answer.
+
+The agent subsequently evaluated six approaches on the 100 claims we had already collected: four voting rules, deferring to the SDK worker on disagreements, and a refutation audit. None outperformed the standalone Rumor Mill worker; the best approach merely matched its accuracy of 61 out of 100 claims.
+
+This exploratory analysis suggested that our workers' reliance on the same underlying model resulted in correlated errors, while other errors stemmed from differences in dataset labeling conventions.
+
+We subsequently conducted two experiments:
+
+| Experiment | Research Question | Result |
+|---|---|---|
+| `plan/6` | Does the trust signal distinguish correct from incorrect answers? | Null result |
+| `plan/7` | Does Rumor Mill outperform a single SDK agent? | p = 0.0008 |
+| `plan/7` | Does Rumor Mill outperform a same-model baseline? | p = 0.043 |
+
+The larger `plan/7` experiment involved 350 claims and was funded using my own API key.
+
+Had I accepted the agent's initial recommendation, we might have exhausted our experimental budget investigating the trust signal without adequately testing the central claim of our project.
+
+The agent was optimizing for the likelihood of statistical significance, whereas I was prioritizing the substantive importance of the research question. Once again, the human correction involved questioning an assumption underlying the agent's work rather than correcting its execution.
+
+### How the Harness Preserves This Correction
+
+- The "What we tried first" section of `plan/6` documents all six unsuccessful exploratory approaches and their scores, committed before the confirmatory experiment.
+- The complete rule search is committed under `bench/rule_search/`, including its implementation, recorded outputs, and instructions for reproducing the results.
+- The README explicitly distinguishes exploratory analysis on previously observed claims from confirmatory testing.
+- Both the null result from `plan/6` and the statistically significant results from `plan/7` are reported.
+
+Preserving our unsuccessful experiments was particularly important. The null result made the significant result more credible because it demonstrated that we were willing to report findings regardless of whether they supported our hypotheses.
+
+## What I Would Do Differently
+
+I would establish automated checks for critical experimental assumptions from the beginning, particularly around code versions and system configurations. I would also conduct a statistical power analysis before running our first benchmark. Many of our initial experiments involved only 20–50 claims, leaving us with approximately a week of directionally promising but statistically inconclusive results.
+
+## Final Reflection
+
+The most valuable human intervention throughout this project was not correcting individual outputs, but challenging the assumptions that produced them. An agent can successfully follow instructions, execute commands, and optimize an objective without recognizing that its actions no longer serve the original intention.
+
+The harness is what makes these human interventions durable. By translating corrections into regression tests, explicit version tracking, reproducible experiments, and transparent documentation, we ensure that the lessons from one interaction continue to inform subsequent runs.
+
+**The measure of a successful human correction is not simply whether the agent fixes its mistake, but whether the system is better equipped to prevent, detect, or account for that mistake in the future.**
