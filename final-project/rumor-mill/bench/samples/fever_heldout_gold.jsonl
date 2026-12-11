@@ -1,0 +1,20 @@
+{"claim_id": "190151", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "225804", "dataset": "fever", "evidence": [[["Chinatown_-LRB-1974_film-RRB-", 0]]], "label": "REFUTES"}
+{"claim_id": "21853", "dataset": "fever", "evidence": [[["Harold_Macmillan", 0]], [["Harold_Macmillan", 1], ["Supermac_-LRB-cartoon-RRB-", 4]], [["Harold_Macmillan", 7]], [["Harold_Macmillan", 8]], [["Harold_Macmillan", 11]], [["Harold_Macmillan", 12]], [["Harold_Macmillan", 15]], [["Harold_Macmillan", 31]], [["Harold_Macmillan", 27]], [["Harold_Macmillan", 26]], [["Harold_Macmillan", 18], ["United_Kingdom_general_election,_1959", 1]], [["Harold_Macmillan", 21]], [["Harold_Macmillan", 22]], [["Harold_Macmillan", 23]]], "label": "SUPPORTS"}
+{"claim_id": "218103", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "103118", "dataset": "fever", "evidence": [[["Connie_Nielsen", 2]]], "label": "REFUTES"}
+{"claim_id": "78153", "dataset": "fever", "evidence": [[["James_Jones_-LRB-basketball_player-RRB-", 17]]], "label": "SUPPORTS"}
+{"claim_id": "228077", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "146055", "dataset": "fever", "evidence": [[["The_Giver_-LRB-film-RRB-", 0]]], "label": "REFUTES"}
+{"claim_id": "80074", "dataset": "fever", "evidence": [[["Matt_Bomer", 0]], [["Matt_Bomer", 1]], [["Matt_Bomer", 2]], [["Matt_Bomer", 3]], [["Matt_Bomer", 4]], [["Matt_Bomer", 8]]], "label": "SUPPORTS"}
+{"claim_id": "152925", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "193911", "dataset": "fever", "evidence": [[["Bea_Arthur", 0]]], "label": "REFUTES"}
+{"claim_id": "138884", "dataset": "fever", "evidence": [[["Yale_University", 23]]], "label": "SUPPORTS"}
+{"claim_id": "133141", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "119081", "dataset": "fever", "evidence": [[["Harold_Macmillan", 31]]], "label": "REFUTES"}
+{"claim_id": "129239", "dataset": "fever", "evidence": [[["Conrad_Vernon", 0], ["Greg_Tiernan", 0], ["Sausage_Party", 0]], [["Conrad_Vernon", 0], ["Greg_Tiernan", 1], ["Sausage_Party", 0]], [["Conrad_Vernon", 1], ["Greg_Tiernan", 1], ["Sausage_Party", 0]]], "label": "SUPPORTS"}
+{"claim_id": "162214", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "119267", "dataset": "fever", "evidence": [[["Shadowhunters", 5]], [["Shadowhunters", 6]]], "label": "REFUTES"}
+{"claim_id": "166848", "dataset": "fever", "evidence": [[["A_Reminder", 0], ["Drake_Bell", 18]]], "label": "SUPPORTS"}
+{"claim_id": "212234", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "141663", "dataset": "fever", "evidence": [[["Seohyun", 0]], [["Seohyun", 2]], [["Seohyun", 4]]], "label": "REFUTES"}

@@ -1,0 +1,364 @@
+[
+  {
+    "id": "108734",
+    "claim": "Manchester by the Sea is a film that was premiered at the Sundance Film Festival.",
+    "reference": "SUPPORTS",
+    "rumourMill": "supported",
+    "singleAgent": "supported",
+    "sdk": "supported",
+    "gate": "accepted",
+    "gateReason": "rumor_mill and agents_sdk agree on supported; all citations verified",
+    "first": {
+      "research": "supported",
+      "skeptic": "supported"
+    },
+    "final": {
+      "research": "supported",
+      "skeptic": "supported"
+    },
+    "revisions": [],
+    "citations": [
+      {
+        "page_id": "Manchester_by_the_Sea_-LRB-film-RRB-",
+        "sentence_ids": [
+          4
+        ],
+        "stance": "supports"
+      }
+    ]
+  },
+  {
+    "id": "108202",
+    "claim": "Eva Green made her film debut in 2006.",
+    "reference": "REFUTES",
+    "rumourMill": "refuted",
+    "singleAgent": "refuted",
+    "sdk": "refuted",
+    "gate": "accepted",
+    "gateReason": "rumor_mill and agents_sdk agree on refuted; all citations verified",
+    "first": {
+      "research": "refuted",
+      "skeptic": "insufficient_evidence"
+    },
+    "final": {
+      "research": "refuted",
+      "skeptic": "refuted"
+    },
+    "revisions": [
+      {
+        "agent": "skeptic",
+        "from": "insufficient_evidence",
+        "round": 1,
+        "to": "refuted"
+      }
+    ],
+    "citations": [
+      {
+        "page_id": "Eva_Green",
+        "sentence_ids": [
+          1
+        ],
+        "stance": "refutes"
+      },
+      {
+        "page_id": "The_Dreamers_-LRB-film-RRB-",
+        "sentence_ids": [
+          0
+        ],
+        "stance": "context"
+      }
+    ]
+  },
+  {
+    "id": "188638",
+    "claim": "Foot Locker operates in 28 different languages.",
+    "reference": "NOT ENOUGH INFO",
+    "rumourMill": "insufficient_evidence",
+    "singleAgent": "refuted",
+    "sdk": "refuted",
+    "gate": "needs_review",
+    "gateReason": "workers disagree: rumor_mill says insufficient_evidence, agents_sdk says refuted",
+    "first": {
+      "research": "refuted",
+      "skeptic": "refuted"
+    },
+    "final": {
+      "research": "insufficient_evidence",
+      "skeptic": "insufficient_evidence"
+    },
+    "revisions": [
+      {
+        "agent": "skeptic",
+        "from": "refuted",
+        "round": 1,
+        "to": "insufficient_evidence"
+      },
+      {
+        "agent": "research",
+        "from": "refuted",
+        "round": 2,
+        "to": "insufficient_evidence"
+      }
+    ],
+    "citations": [
+      {
+        "page_id": "Foot_Locker",
+        "sentence_ids": [
+          0
+        ],
+        "stance": "refutes"
+      }
+    ]
+  },
+  {
+    "id": "129654",
+    "claim": "Japan consists of islands.",
+    "reference": "SUPPORTS",
+    "rumourMill": "supported",
+    "singleAgent": "supported",
+    "sdk": "supported",
+    "gate": "needs_review",
+    "gateReason": "failed verification: agents_sdk: quote not found in 'fever:129654:r1:agents_sdk:1|fever_2116': 'Japan is a sovereign island nation in East Asia.'",
+    "first": {
+      "research": "supported",
+      "skeptic": "supported"
+    },
+    "final": {
+      "research": "supported",
+      "skeptic": "supported"
+    },
+    "revisions": [],
+    "citations": [
+      {
+        "page_id": "Japan",
+        "sentence_ids": [
+          0
+        ],
+        "stance": "supports"
+      },
+      {
+        "page_id": "Japan",
+        "sentence_ids": [
+          9
+        ],
+        "stance": "supports"
+      },
+      {
+        "page_id": "Japan",
+        "sentence_ids": [
+          10
+        ],
+        "stance": "supports"
+      }
+    ]
+  },
+  {
+    "id": "55282",
+    "claim": "Melilla is located on the north coast of Alaska.",
+    "reference": "REFUTES",
+    "rumourMill": "refuted",
+    "singleAgent": "refuted",
+    "sdk": "refuted",
+    "gate": "accepted",
+    "gateReason": "rumor_mill and agents_sdk agree on refuted; all citations verified",
+    "first": {
+      "research": "refuted",
+      "skeptic": "refuted"
+    },
+    "final": {
+      "research": "refuted",
+      "skeptic": "refuted"
+    },
+    "revisions": [],
+    "citations": [
+      {
+        "page_id": "Melilla",
+        "sentence_ids": [
+          0
+        ],
+        "stance": "refutes"
+      }
+    ]
+  },
+  {
+    "id": "54262",
+    "claim": "Salt River Valley contains the Flagstaff metropolitan area.",
+    "reference": "NOT ENOUGH INFO",
+    "rumourMill": "insufficient_evidence",
+    "singleAgent": "refuted",
+    "sdk": "refuted",
+    "gate": "needs_review",
+    "gateReason": "workers disagree: rumor_mill says insufficient_evidence, agents_sdk says refuted",
+    "first": {
+      "research": "refuted",
+      "skeptic": "insufficient_evidence"
+    },
+    "final": {
+      "research": "insufficient_evidence",
+      "skeptic": "insufficient_evidence"
+    },
+    "revisions": [
+      {
+        "agent": "research",
+        "from": "refuted",
+        "round": 1,
+        "to": "insufficient_evidence"
+      }
+    ],
+    "citations": [
+      {
+        "page_id": "Salt_River_Valley",
+        "sentence_ids": [
+          0
+        ],
+        "stance": "refutes"
+      },
+      {
+        "page_id": "Statistical_area_-LRB-United_States-RRB-",
+        "sentence_ids": [
+          5
+        ],
+        "stance": "context"
+      }
+    ]
+  },
+  {
+    "id": "211009",
+    "claim": "Resident Evil is a film.",
+    "reference": "SUPPORTS",
+    "rumourMill": "conflicting_evidence",
+    "singleAgent": "supported",
+    "sdk": "supported",
+    "gate": "needs_review",
+    "gateReason": "workers disagree: rumor_mill says conflicting_evidence, agents_sdk says supported",
+    "first": {
+      "research": "supported",
+      "skeptic": "conflicting_evidence"
+    },
+    "final": {
+      "research": "supported",
+      "skeptic": "conflicting_evidence"
+    },
+    "revisions": [],
+    "citations": [
+      {
+        "page_id": "Resident_Evil_-LRB-1996_video_game-RRB-",
+        "sentence_ids": [
+          0
+        ],
+        "stance": "refutes"
+      },
+      {
+        "page_id": "Resident_Evil",
+        "sentence_ids": [
+          1
+        ],
+        "stance": "context"
+      },
+      {
+        "page_id": "Resident_Evil_2002",
+        "sentence_ids": [
+          5
+        ],
+        "stance": "supports"
+      }
+    ]
+  },
+  {
+    "id": "228326",
+    "claim": "Island Records was founded by an influential Chinese-Jamaican reggae producer name Leslie Kong.",
+    "reference": "NOT ENOUGH INFO",
+    "rumourMill": "conflicting_evidence",
+    "singleAgent": "conflicting_evidence",
+    "sdk": "refuted",
+    "gate": "needs_review",
+    "gateReason": "workers disagree: rumor_mill says conflicting_evidence, agents_sdk says refuted",
+    "first": {
+      "research": "conflicting_evidence",
+      "skeptic": "conflicting_evidence"
+    },
+    "final": {
+      "research": "conflicting_evidence",
+      "skeptic": "conflicting_evidence"
+    },
+    "revisions": [],
+    "citations": [
+      {
+        "page_id": "Island_Records",
+        "sentence_ids": [
+          1
+        ],
+        "stance": "context"
+      },
+      {
+        "page_id": "Chris_Blackwell",
+        "sentence_ids": [
+          0
+        ],
+        "stance": "refutes"
+      },
+      {
+        "page_id": "Chris_Blackwell",
+        "sentence_ids": [
+          4
+        ],
+        "stance": "refutes"
+      },
+      {
+        "page_id": "Leslie_Kong",
+        "sentence_ids": [
+          0
+        ],
+        "stance": "context"
+      },
+      {
+        "page_id": "Graeme_Goodall",
+        "sentence_ids": [
+          0
+        ],
+        "stance": "refutes"
+      }
+    ]
+  },
+  {
+    "id": "218238",
+    "claim": "Libya is the 16th largest country in 2017.",
+    "reference": "SUPPORTS",
+    "rumourMill": "insufficient_evidence",
+    "singleAgent": "supported",
+    "sdk": "supported",
+    "gate": "needs_review",
+    "gateReason": "workers disagree: rumor_mill says insufficient_evidence, agents_sdk says supported",
+    "first": {
+      "research": "supported",
+      "skeptic": "supported"
+    },
+    "final": {
+      "research": "insufficient_evidence",
+      "skeptic": "insufficient_evidence"
+    },
+    "revisions": [
+      {
+        "agent": "research",
+        "from": "supported",
+        "round": 1,
+        "to": "insufficient_evidence"
+      },
+      {
+        "agent": "skeptic",
+        "from": "supported",
+        "round": 1,
+        "to": "insufficient_evidence"
+      }
+    ],
+    "citations": [
+      {
+        "page_id": "Libya",
+        "sentence_ids": [
+          2
+        ],
+        "stance": "supports"
+      }
+    ]
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "model": "gpt-5.5-2026-04-23",
+  "prompt_hash": "3e595ce04b25b69710a3f1bb3426ad56636140b67836303d74554724ecfd7748",
+  "rubric_sha256": "bffaa87ee18d8278e02c4c642c73a7520a770e0bb0975711a46ed1a7bfa12fa1",
+  "question_id": "q04",
+  "settings": {
+    "reasoning_effort": "none",
+    "temperature": 0
+  },
+  "usage": {
+    "input_tokens": 1190,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 238,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1428
+  },
+  "response_id": "resp_08280270dd604f88016af97d068d8887d2a417954232042e9f",
+  "pass": true,
+  "scores": {
+    "factual_accuracy": 1.0,
+    "citation_accuracy": 0.7,
+    "completeness": 1.0,
+    "source_quality": 0.8,
+    "tool_efficiency": 0.5
+  },
+  "reason": "The answer satisfies the pass rule because it clearly gives the U.S. local splashdown date as April 10, 2026, and even includes the matching local time details from the reference answer. It does not confuse the date with the launch date or give April 11 except as UTC context. Factual accuracy is high relative to the provided reference answer. Citation accuracy cannot be fully verified because no source excerpts or tool trace are supplied and I cannot open the URLs; the cited NASA URLs appear relevant, but the provided reference source is a different NASA image-detail URL, and the answer\u2019s additional media citations are unsupported by excerpts here. Completeness is high because it directly answers the requested date in U.S. local time. Source quality is good due to NASA citations, though unverified secondary sources are unnecessary. With no tool trace supplied, tool efficiency is set to 0.5 per instruction.",
+  "unscored": [
+    "tool_efficiency"
+  ],
+  "wall_time_seconds": 3.731
+}

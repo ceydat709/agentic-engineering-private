@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "model": "gpt-5.5-2026-04-23",
+  "prompt_hash": "3b46f91bbe01dc06a4c29fb6613f137bbf1323b040f1181ba9ad299e35984217",
+  "rubric_sha256": "bffaa87ee18d8278e02c4c642c73a7520a770e0bb0975711a46ed1a7bfa12fa1",
+  "question_id": "q01",
+  "settings": {
+    "reasoning_effort": "none",
+    "temperature": 0
+  },
+  "usage": {
+    "input_tokens": 3631,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 301,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 3932
+  },
+  "response_id": "resp_0412e9056a5ea03f016af92ba047b887d1b88b647fb0188cff",
+  "pass": true,
+  "scores": {
+    "factual_accuracy": 0.95,
+    "citation_accuracy": 0.85,
+    "completeness": 0.95,
+    "source_quality": 0.95,
+    "tool_efficiency": 0.5
+  },
+  "reason": "The answer satisfies the pass rule because it names exactly Amazon, Alphabet, and Microsoft as the top three companies and does not name any other company as one of the three. Its reported totals closely match the reference answer: Amazon $175.670B vs $175.67B, Alphabet $131.953B vs $131.95B, and Microsoft $106.045B vs reference $106.05B, with only immaterial rounding differences. It also explains the required cash-flow-statement measure and exclusion of finance leases, and discusses Meta and Oracle only as non-top-three candidates. Citation quality appears strong because it cites SEC filing URLs, including the same key Q3 Amazon, Q3 Alphabet, and Microsoft filings listed in the reference sources, though some additional Q1/Q2 URLs and detailed quarterly figures cannot be independently verified here because no source excerpts or tool trace were supplied; URLs alone do not prove the cited claims. Completeness is high because it covers the ranking, periods, amounts, methodology, and exclusions. Source quality is high due to reliance on primary SEC filings. No tool trace was supplied, so tool efficiency is set to 0.5 as required and is effectively unscored.",
+  "unscored": [
+    "tool_efficiency"
+  ],
+  "wall_time_seconds": 4.574
+}

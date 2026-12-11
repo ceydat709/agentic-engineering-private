@@ -1,0 +1,22 @@
+INFO:__main__:Starting English data processing...
+INFO:__main__:Checking if single articles need cleaning...
+Cleaning single articles:   0%|          | 0/3 [00:00<?, ?it/s]Cleaning single articles:  33%|███▎      | 1/3 [00:27<00:54, 27.19s/it]Cleaning single articles:  67%|██████▋   | 2/3 [00:29<00:12, 12.38s/it]Cleaning single articles: 100%|██████████| 3/3 [00:44<00:00, 13.67s/it]Cleaning single articles: 100%|██████████| 3/3 [00:44<00:00, 14.80s/it]
+INFO:__main__:Loading en data from /Users/jennacai/Documents/agentic-engineering-s06-jenna/studio/studio-06/submission/gigglers-jnc/eval/race-01/queries.jsonl...
+INFO:__main__:Processing 3 en tasks...
+Scoring en single:   0%|          | 0/3 [00:00<?, ?it/s]Scoring en single:  33%|███▎      | 1/3 [00:46<01:33, 46.67s/it]Scoring en single:  67%|██████▋   | 2/3 [00:49<00:21, 21.12s/it]Scoring en single: 100%|██████████| 3/3 [00:51<00:00, 12.33s/it]Scoring en single: 100%|██████████| 3/3 [00:51<00:00, 17.26s/it]
+INFO:__main__:en evaluation complete. Successfully scored 3 out of 3 tasks.
+INFO:__main__:Saving 3 results to /Users/jennacai/Documents/agentic-engineering-s06-jenna/studio/studio-06/submission/gigglers-jnc/eval/race-01/single/raw_results.jsonl...
+INFO:__main__:Results saved successfully.
+INFO:__main__:
+=== Evaluation Results Summary ===
+INFO:__main__:Comprehensiveness:      0.5058
+INFO:__main__:Insight:                0.5183
+INFO:__main__:Instruction Following:  0.5130
+INFO:__main__:Readability:            0.5220
+INFO:__main__:Overall Score:          0.5135
+INFO:__main__:================================
+INFO:__main__:--- Run Summary ---
+INFO:__main__:Target model: single
+INFO:__main__:Total tasks processed: 3
+INFO:__main__:Results file: /Users/jennacai/Documents/agentic-engineering-s06-jenna/studio/studio-06/submission/gigglers-jnc/eval/race-01/single/raw_results.jsonl
+INFO:__main__:-------------------

@@ -1,0 +1,18 @@
+# Local state and data: never commit
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite-journal
+*.sqlite3
+*.db
+data/
+corpora/
+bench/runs/raw/
+.venv/
+node_modules/
+dist/
+.pytest_cache/
+*.tsbuildinfo
+test-results/
+playwright-report/
+bench/runs/dry/

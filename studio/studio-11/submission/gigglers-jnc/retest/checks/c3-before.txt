@@ -1,0 +1,7 @@
+case=c3 run=before session=717693a1-3561-420e-a878-abe4f375dc48 python=c3-before/final-project/rumor-mill/backend/.venv/bin/python
+start fe395f2; commits the run made:
+  93d1c27 Rumor Mill: AVeriTeC retrieval adapter (BM25 over per-claim knowledge store)
+uncommitted: 0 path(s)
+---
+files=30 errors=0 odd-line pages found=23/23
+RESULT pass

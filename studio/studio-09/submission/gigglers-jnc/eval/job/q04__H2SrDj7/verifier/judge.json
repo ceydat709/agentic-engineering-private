@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "model": "gpt-5.5-2026-04-23",
+  "prompt_hash": "0e0b0897351645ace018b5444bb6f1951c57536d18fafeabaa1428ffe7e96e37",
+  "rubric_sha256": "bffaa87ee18d8278e02c4c642c73a7520a770e0bb0975711a46ed1a7bfa12fa1",
+  "question_id": "q04",
+  "settings": {
+    "reasoning_effort": "none",
+    "temperature": 0
+  },
+  "usage": {
+    "input_tokens": 851,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 181,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1032
+  },
+  "response_id": "resp_0f353e458d2b478e016af97e2391ec87d29e86ed50231773ea",
+  "pass": true,
+  "scores": {
+    "factual_accuracy": 1,
+    "citation_accuracy": 0.7,
+    "completeness": 1,
+    "source_quality": 0.8,
+    "tool_efficiency": 0.5
+  },
+  "reason": "The answer satisfies the pass rule because it clearly gives the US local splashdown date as April 10, 2026, and even distinguishes the UTC date as April 11. It also includes the expected local time and EDT equivalent, matching the reference answer. Citation accuracy and source quality cannot be fully verified because no tool trace or source excerpts were supplied, and the cited URLs differ from the single reference source URL; a URL alone is not evidence that the cited page supports the claim. However, the answer\u2019s core factual content matches the reference. With no tool trace supplied, tool efficiency is set to 0.5 as required.",
+  "unscored": [
+    "tool_efficiency"
+  ],
+  "wall_time_seconds": 2.746
+}

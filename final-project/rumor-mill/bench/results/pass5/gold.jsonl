@@ -1,0 +1,20 @@
+{"claim_id": "123822", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "39801", "dataset": "fever", "evidence": [[["The_Quiet", 0]]], "label": "REFUTES"}
+{"claim_id": "193450", "dataset": "fever", "evidence": [[["Captain_America's_shield", 1]]], "label": "SUPPORTS"}
+{"claim_id": "117510", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "149179", "dataset": "fever", "evidence": [[["David_Spade", 2]]], "label": "REFUTES"}
+{"claim_id": "119935", "dataset": "fever", "evidence": [[["Due_Date", 2]]], "label": "SUPPORTS"}
+{"claim_id": "53948", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "141561", "dataset": "fever", "evidence": [[["Carlos_Santana", 0]]], "label": "REFUTES"}
+{"claim_id": "116391", "dataset": "fever", "evidence": [[["Basildon", 13]]], "label": "SUPPORTS"}
+{"claim_id": "64985", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "152694", "dataset": "fever", "evidence": [[["Ricardo_Montalba\u0301n", 0]]], "label": "REFUTES"}
+{"claim_id": "45302", "dataset": "fever", "evidence": [[["Battle_of_the_Trebia", 6]], [["Battle_of_the_Trebia", 0], ["Battle_of_the_Trebia", 6]]], "label": "SUPPORTS"}
+{"claim_id": "132490", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "174013", "dataset": "fever", "evidence": [[["The_Endless_River", 0]]], "label": "REFUTES"}
+{"claim_id": "50354", "dataset": "fever", "evidence": [[["Flaked", 2]]], "label": "SUPPORTS"}
+{"claim_id": "28330", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "121454", "dataset": "fever", "evidence": [[["Bessie_Smith", 0]]], "label": "REFUTES"}
+{"claim_id": "171616", "dataset": "fever", "evidence": [[["Dave_Gibbons", 0]]], "label": "SUPPORTS"}
+{"claim_id": "193461", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "144200", "dataset": "fever", "evidence": [[["Heroes_-LRB-TV_series-RRB-", 8]]], "label": "REFUTES"}

@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "model": "gpt-5.5-2026-04-23",
+  "prompt_hash": "5642059c63b5b265654c1d4b248137b79a00501e44ae57c8e1e780a5119cdad3",
+  "rubric_sha256": "bffaa87ee18d8278e02c4c642c73a7520a770e0bb0975711a46ed1a7bfa12fa1",
+  "question_id": "q10",
+  "settings": {
+    "reasoning_effort": "none",
+    "temperature": 0
+  },
+  "usage": {
+    "input_tokens": 1166,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 203,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1369
+  },
+  "response_id": "resp_0c576c20f14ce83d016af97ca7044487d2adb18555d8bc49a2",
+  "pass": true,
+  "scores": {
+    "factual_accuracy": 1,
+    "citation_accuracy": 0.8,
+    "completeness": 1,
+    "source_quality": 0.9,
+    "tool_efficiency": 0.5
+  },
+  "reason": "The answer clearly gives the required date, May 22, 2026, as the date Kevin Warsh took the oath of office as Chairman of the Board of Governors of the Federal Reserve System, so it satisfies the pass rule and does not confuse it with nomination or confirmation dates. The cited Federal Reserve press release URL matches the reference source, but no source excerpts or tool trace are provided, so I cannot independently verify the quoted wording or the additional biography/White House/GovInfo corroboration from the URLs alone. Source quality appears strong because it relies on official Federal Reserve and government sources, though citation accuracy is limited by the absence of excerpts. No tool trace was supplied, so tool efficiency is set to 0.5 as instructed.",
+  "unscored": [
+    "tool_efficiency"
+  ],
+  "wall_time_seconds": 2.849
+}

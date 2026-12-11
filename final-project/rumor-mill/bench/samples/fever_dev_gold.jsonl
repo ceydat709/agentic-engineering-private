@@ -1,0 +1,10 @@
+{"claim_id": "162647", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "127197", "dataset": "fever", "evidence": [[["Ancoats", 0], ["Trevor_Griffiths", 0]]], "label": "REFUTES"}
+{"claim_id": "71510", "dataset": "fever", "evidence": [[["T2_Trainspotting", 0]]], "label": "SUPPORTS"}
+{"claim_id": "72863", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "98312", "dataset": "fever", "evidence": [[["Vietnam", 0]]], "label": "REFUTES"}
+{"claim_id": "95358", "dataset": "fever", "evidence": [[["Pharmacology", 10]]], "label": "SUPPORTS"}
+{"claim_id": "78171", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}
+{"claim_id": "208136", "dataset": "fever", "evidence": [[["Easy_A", 0]]], "label": "REFUTES"}
+{"claim_id": "28048", "dataset": "fever", "evidence": [[["Lorde", 0], ["The_Love_Club_EP", 0]], [["The_Love_Club_EP", 0]]], "label": "SUPPORTS"}
+{"claim_id": "77250", "dataset": "fever", "evidence": [], "label": "NOT ENOUGH INFO"}

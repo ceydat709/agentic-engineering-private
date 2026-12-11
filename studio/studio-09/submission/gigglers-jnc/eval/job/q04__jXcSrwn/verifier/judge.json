@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "model": "gpt-5.5-2026-04-23",
+  "prompt_hash": "48841316ffc250ea0eb9ecfe4acc694c8ac9f4c878a3581b44ab1329268bb977",
+  "rubric_sha256": "bffaa87ee18d8278e02c4c642c73a7520a770e0bb0975711a46ed1a7bfa12fa1",
+  "question_id": "q04",
+  "settings": {
+    "reasoning_effort": "none",
+    "temperature": 0
+  },
+  "usage": {
+    "input_tokens": 1094,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 206,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1300
+  },
+  "response_id": "resp_08a41a39e42c91db016af97c0fa27887d2b899d16d49a031a6",
+  "pass": true,
+  "scores": {
+    "factual_accuracy": 1.0,
+    "citation_accuracy": 0.7,
+    "completeness": 1.0,
+    "source_quality": 0.8,
+    "tool_efficiency": 0.5
+  },
+  "reason": "The answer passes because it clearly gives the requested U.S. local splashdown date as April 10, 2026, matching the reference answer and pass rule, and it does not make April 11 the main date except as explicitly UTC context. It also includes the correct local time and location context consistent with the reference. However, I cannot open the cited URLs in this call, and no source excerpts or tool trace were supplied; the only provided reference source is a NASA image-detail URL, while the answer cites other NASA pages/PDFs whose contents are not evidenced here, so citation accuracy and source quality cannot be fully verified from the supplied evidence. With no tool trace, tool efficiency is set to 0.5 per instruction.",
+  "unscored": [
+    "tool_efficiency"
+  ],
+  "wall_time_seconds": 3.171
+}

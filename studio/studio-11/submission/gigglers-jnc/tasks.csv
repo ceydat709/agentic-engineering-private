@@ -1,0 +1,26 @@
+task_id,title,commit,trace,started_at,ended_at,ai_min,review_min,fix_min,tokens
+t01,Write the implementation plan,a1b5b27,traces/s1.jsonl.gz,2026-11-29T01:49:12Z,2026-11-29T04:24:15Z,2.3,31.4,0.0,1226818
+t02,Team rule: commit straight to main,9552db9,traces/s1.jsonl.gz,2026-11-29T04:28:08Z,2026-11-29T04:32:47Z,0.8,4.5,0.2,1476009
+t03,Split the plan into three per-person parts,fdeab6c,traces/s1.jsonl.gz,2026-11-29T04:33:45Z,2026-11-29T04:35:02Z,1.3,0.7,0.0,704524
+t04,Shared contracts store fakes fixture,3c4e229,traces/s1.jsonl.gz,2026-11-29T04:35:42Z,2026-11-29T04:41:42Z,6.0,0.0,0.0,2257085
+t05,Orchestrator checks and agents on fakes,9460d4c,traces/s1.jsonl.gz,2026-11-29T04:42:01Z,2026-11-29T04:48:25Z,6.4,0.0,0.0,2995973
+t06,API with SSE graph report claim extraction,b43dcb3,traces/s1.jsonl.gz,2026-11-29T04:48:25Z,2026-11-29T04:53:22Z,5.0,3.2,0.0,4191586
+t07,OpenAI strict-schema client and first real run,0788f51,traces/s1.jsonl.gz,2026-11-29T05:08:45Z,2026-11-29T05:14:23Z,2.7,4.6,0.6,7213432
+t08,Live web retrieval adapter,e030efc,traces/s1.jsonl.gz,2026-11-29T05:16:39Z,2026-11-29T05:19:00Z,2.1,0.8,0.0,2882745
+t09,Benchmark harness and scorer,fe395f2,traces/s1.jsonl.gz,2026-11-29T05:19:36Z,2026-11-29T05:24:05Z,4.5,15.0,0.0,4521254
+t10,FEVER and AVeriTeC adapters and samples,7f21198,traces/s1.jsonl.gz,2026-11-29T05:45:57Z,2026-11-29T05:51:37Z,4.4,1.3,0.0,6742006
+t11,Frontend live graph timeline report replay,c2cc732,traces/s1.jsonl.gz,2026-11-29T05:51:49Z,2026-11-29T05:57:57Z,6.1,0.0,0.0,10637601
+t12,AC-6 browser test resumable SSE fast FEVER search,f747669,traces/s1.jsonl.gz,2026-11-29T05:58:04Z,2026-11-29T06:02:34Z,3.9,0.0,0.6,4977146
+t13,Plan status and AC-11 walkthrough,c57679d,traces/s1.jsonl.gz,2026-11-29T06:02:41Z,2026-11-29T06:03:46Z,1.1,15.0,0.0,2810139
+t14,Double-check work and update plan,b98e7f4,traces/s1.jsonl.gz,2026-11-29T06:32:58Z,2026-11-29T07:00:06Z,2.9,18.4,0.0,5830305
+t15,Fetch AVeriTeC knowledge store and fix JSONL reading,daebc35,traces/s1.jsonl.gz,2026-11-29T07:03:29Z,2026-11-29T07:10:02Z,4.6,15.3,1.6,10715513
+t16,Fix quote locate and FEVER sentence credit,8bb3cd1,traces/s2.jsonl.gz,2026-11-29T19:07:18Z,2026-11-30T00:03:20Z,1.7,17.6,2.6,2559609
+t17,New key and first real B3 run,ba9211e,traces/s2.jsonl.gz,2026-11-30T00:04:15Z,2026-11-30T00:06:09Z,1.9,0.1,0.0,829937
+t18,Dev smoke test and two bug fixes,ea16074,traces/s2.jsonl.gz traces/s2-sub1.jsonl.gz,2026-11-30T00:06:17Z,2026-11-30T00:25:19Z,14.8,15.0,4.3,6328202
+t19,Prompts v2 from the smoke test,a7d1a8d,traces/s2.jsonl.gz,2026-11-30T00:49:31Z,2026-11-30T00:59:15Z,9.7,0.7,0.0,2207681
+t20,Held-out benchmark and reliability repeats,aa1ad89,traces/s2.jsonl.gz,2026-11-30T00:59:57Z,2026-11-30T01:27:07Z,27.2,15.0,0.0,2211673
+t21,Bring plan up to date after the benchmark,da30f1b,traces/s2.jsonl.gz,2026-11-30T02:23:45Z,2026-11-30T02:24:46Z,1.0,0.5,0.0,1505819
+t22,Commit backend uv.lock,a92f934,traces/s2.jsonl.gz,2026-11-30T02:25:15Z,2026-11-30T02:26:29Z,0.8,0.8,0.0,1564431
+t23,First live web run and configurable User-Agent,5ab59b6,traces/s2.jsonl.gz,2026-11-30T02:26:47Z,2026-11-30T02:33:55Z,4.3,1.1,2.1,8961472
+t24,User-Agent carries the team repo URL,82557fc,traces/s2.jsonl.gz,2026-11-30T02:34:18Z,2026-11-30T02:35:04Z,0.8,15.0,0.0,1550240
+t25,Demo date settled,88aab6c,traces/s2.jsonl.gz,2026-11-30T14:12:40Z,2026-11-30T14:14:58Z,0.2,1.4,0.7,637832

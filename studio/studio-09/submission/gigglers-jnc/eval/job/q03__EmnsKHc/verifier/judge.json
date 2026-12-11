@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "model": "gpt-5.5-2026-04-23",
+  "prompt_hash": "ddad3e486659490093a61f59e230e50409d205d44b2a0c0bff820572e671d28e",
+  "rubric_sha256": "bffaa87ee18d8278e02c4c642c73a7520a770e0bb0975711a46ed1a7bfa12fa1",
+  "question_id": "q03",
+  "settings": {
+    "reasoning_effort": "none",
+    "temperature": 0
+  },
+  "usage": {
+    "input_tokens": 1329,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 270,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1599
+  },
+  "response_id": "resp_0a45a878eb7c9165016af97b0a072c87d28fbfd3a620b538d3",
+  "pass": true,
+  "scores": {
+    "factual_accuracy": 0.95,
+    "citation_accuracy": 0.8,
+    "completeness": 1,
+    "source_quality": 0.9,
+    "tool_efficiency": 0.5
+  },
+  "reason": "The answer passes because its main figure, $478,834,000,000 / $478.834 billion, is within the required $478.3\u2013$479.3 billion range and matches the reference answer\u2019s $478,834 million for total net sales for the twelve months ended September 26, 2026. It also correctly distinguishes the annual figure from the quarterly revenue and explains the millions-to-dollars conversion. Citation accuracy is good insofar as it cites Apple\u2019s November 2026 earnings release and financial statements, but the provided evidence in this grading call includes only URLs and no source excerpts, so I cannot verify the cited PDF/Form 10-K details live; additionally, the reference specifically points to the Form 8-K Exhibit 99.1, while the answer emphasizes a Form 10-K and an Apple PDF. Source quality is high because Apple/SEC primary sources are cited, subject to the same evidence limitation. No tool trace was supplied, so tool efficiency is set to 0.5 per instruction and is effectively unscored.",
+  "unscored": [
+    "tool_efficiency"
+  ],
+  "wall_time_seconds": 3.906
+}

@@ -1,0 +1,5 @@
+task_id,topic,single,multi,multi_minus_single
+99,Fashion & Beauty,0.520187,0.528135,0.007948
+93,Software,0.516275,0.531698,0.015424
+100,Social Life,0.503951,0.521102,0.017151
+mean,All three tasks,0.513471,0.526979,0.013508

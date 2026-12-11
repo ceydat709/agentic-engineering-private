@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "model": "gpt-5.5-2026-04-23",
+  "prompt_hash": "00de8ff5aa922c0cfba5b84da49c47ef252c57d020d0b592e5b8a261a7d3e388",
+  "rubric_sha256": "bffaa87ee18d8278e02c4c642c73a7520a770e0bb0975711a46ed1a7bfa12fa1",
+  "question_id": "q09",
+  "settings": {
+    "reasoning_effort": "none",
+    "temperature": 0
+  },
+  "usage": {
+    "input_tokens": 2046,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 220,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 2266
+  },
+  "response_id": "resp_064201d44b0dda01016af97c9ff5a087d2b9ded51f821239cb",
+  "pass": true,
+  "scores": {
+    "factual_accuracy": 1.0,
+    "citation_accuracy": 0.8,
+    "completeness": 1.0,
+    "source_quality": 0.9,
+    "tool_efficiency": 0.5
+  },
+  "reason": "The answer satisfies the pass rule: it names exactly Charles H. Bennett and Gilles Brassard as the recipients of the ACM A.M. Turing Award announced in March 2026 for the 2025 award year, and names no other person as a recipient. It also includes the cited recognition phrase matching the reference answer. Factual accuracy is high relative to the provided reference; citation accuracy and source quality appear strong because the answer cites ACM primary-source URLs and reputable confirmations, but no source excerpts or live access are available here, so the URLs alone cannot be independently verified in this check. Completeness is high because the direct question is answered clearly, with award-year clarification. No tool trace was supplied, so tool efficiency is set to 0.5 as required and should be treated as unscored.",
+  "unscored": [
+    "tool_efficiency"
+  ],
+  "wall_time_seconds": 3.593
+}

@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "model": "gpt-5.5-2026-04-23",
+  "prompt_hash": "b295a8e95c205786664ee839ac60325beca707b018f43c63db92fcc74a67e562",
+  "rubric_sha256": "bffaa87ee18d8278e02c4c642c73a7520a770e0bb0975711a46ed1a7bfa12fa1",
+  "question_id": "q08",
+  "settings": {
+    "reasoning_effort": "none",
+    "temperature": 0
+  },
+  "usage": {
+    "input_tokens": 656,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 176,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 832
+  },
+  "response_id": "resp_09f1fe79f34765cd016af97e8d0e0087d286a873e7deb8fff1",
+  "pass": true,
+  "scores": {
+    "factual_accuracy": 1,
+    "citation_accuracy": 0.8,
+    "completeness": 1,
+    "source_quality": 1,
+    "tool_efficiency": 0.5
+  },
+  "reason": "The submitted answer names Hong Wang, which exactly satisfies the pass rule identifying her as the 2026 Fields Medalist whose citation included work on the Kakeya problem in three dimensions. It does not incorrectly name any excluded mathematician. The cited URLs are appropriate primary IMU sources, including the Fields Medals 2026 page and a Hong Wang citation PDF, but no source excerpts or tool trace are supplied, so I cannot independently verify the citation text from the URLs alone in this call; citation accuracy is therefore high but not perfect. With no tool trace, tool efficiency is set to 0.5 as instructed.",
+  "unscored": [
+    "tool_efficiency"
+  ],
+  "wall_time_seconds": 3.505
+}

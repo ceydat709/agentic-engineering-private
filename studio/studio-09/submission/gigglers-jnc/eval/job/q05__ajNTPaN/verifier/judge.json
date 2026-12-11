@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "model": "gpt-5.5-2026-04-23",
+  "prompt_hash": "ac87c9fbc61fc09c9168f175deab13d5adeb3b9580b075d43cc36cc667edded0",
+  "rubric_sha256": "bffaa87ee18d8278e02c4c642c73a7520a770e0bb0975711a46ed1a7bfa12fa1",
+  "question_id": "q05",
+  "settings": {
+    "reasoning_effort": "none",
+    "temperature": 0
+  },
+  "usage": {
+    "input_tokens": 1065,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 213,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1278
+  },
+  "response_id": "resp_05d0bceb968c3bcb016af97e34865487d29e6b4a4fe51872ef",
+  "pass": true,
+  "scores": {
+    "factual_accuracy": 1,
+    "citation_accuracy": 0.8,
+    "completeness": 1,
+    "source_quality": 0.9,
+    "tool_efficiency": 0.5
+  },
+  "reason": "The answer clearly gives October 9, 2026 as the actual final/stable Python 3.15.0 release date, satisfying the pass rule and avoiding the scheduled October 1 date or release-candidate dates. It cites the official python.org release page, which is the reference source and directly supports the required claim per the provided reference answer; however, no source excerpts or tool trace are supplied here, so citation accuracy for the additional Python Insider/PEP claims cannot be independently verified in this call beyond the URLs and the reference evidence. Completeness is high because it answers the date and distinguishes it from planned/RC dates. Source quality is high due to use of official Python sources. With no tool trace supplied, tool_efficiency is set to 0.5 as instructed.",
+  "unscored": [
+    "tool_efficiency"
+  ],
+  "wall_time_seconds": 3.711
+}

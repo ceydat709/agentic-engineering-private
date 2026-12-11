@@ -1,0 +1,677 @@
+{
+ "edges": [
+  {
+   "data": {},
+   "id": "RETRIEVED:agent:research->src_1",
+   "sequence": 6,
+   "source": "agent:research",
+   "target": "src_1",
+   "type": "RETRIEVED"
+  },
+  {
+   "data": {},
+   "id": "RETRIEVED:agent:skeptic->src_3",
+   "sequence": 7,
+   "source": "agent:skeptic",
+   "target": "src_3",
+   "type": "RETRIEVED"
+  },
+  {
+   "data": {},
+   "id": "RETRIEVED:agent:research->src_2",
+   "sequence": 8,
+   "source": "agent:research",
+   "target": "src_2",
+   "type": "RETRIEVED"
+  },
+  {
+   "data": {},
+   "id": "RETRIEVED:agent:skeptic->src_4",
+   "sequence": 9,
+   "source": "agent:skeptic",
+   "target": "src_4",
+   "type": "RETRIEVED"
+  },
+  {
+   "data": {},
+   "id": "CONTAINS:src_1->ev_1",
+   "sequence": 10,
+   "source": "src_1",
+   "target": "ev_1",
+   "type": "CONTAINS"
+  },
+  {
+   "data": {},
+   "id": "REFUTES:ev_1->claim",
+   "sequence": 10,
+   "source": "ev_1",
+   "target": "claim",
+   "type": "REFUTES"
+  },
+  {
+   "data": {},
+   "id": "CONTAINS:src_3->ev_3",
+   "sequence": 11,
+   "source": "src_3",
+   "target": "ev_3",
+   "type": "CONTAINS"
+  },
+  {
+   "data": {},
+   "id": "REFUTES:ev_3->claim",
+   "sequence": 11,
+   "source": "ev_3",
+   "target": "claim",
+   "type": "REFUTES"
+  },
+  {
+   "data": {},
+   "id": "CONTAINS:src_2->ev_2",
+   "sequence": 12,
+   "source": "src_2",
+   "target": "ev_2",
+   "type": "CONTAINS"
+  },
+  {
+   "data": {},
+   "id": "SUPPORTS:ev_2->claim",
+   "sequence": 12,
+   "source": "ev_2",
+   "target": "claim",
+   "type": "SUPPORTS"
+  },
+  {
+   "data": {},
+   "id": "CONTAINS:src_4->ev_4",
+   "sequence": 13,
+   "source": "src_4",
+   "target": "ev_4",
+   "type": "CONTAINS"
+  },
+  {
+   "data": {},
+   "id": "SUPPORTS:ev_4->claim",
+   "sequence": 13,
+   "source": "ev_4",
+   "target": "claim",
+   "type": "SUPPORTS"
+  },
+  {
+   "data": {},
+   "id": "CONTAINS:src_3->ev_5",
+   "sequence": 14,
+   "source": "src_3",
+   "target": "ev_5",
+   "type": "CONTAINS"
+  },
+  {
+   "data": {},
+   "id": "STATES:agent:research->assessment:research:1",
+   "sequence": 15,
+   "source": "agent:research",
+   "target": "assessment:research:1",
+   "type": "STATES"
+  },
+  {
+   "data": {},
+   "id": "CITES:assessment:research:1->ev_1",
+   "sequence": 15,
+   "source": "assessment:research:1",
+   "target": "ev_1",
+   "type": "CITES"
+  },
+  {
+   "data": {},
+   "id": "CITES:assessment:research:1->ev_2",
+   "sequence": 15,
+   "source": "assessment:research:1",
+   "target": "ev_2",
+   "type": "CITES"
+  },
+  {
+   "data": {},
+   "id": "STATES:agent:skeptic->assessment:skeptic:1",
+   "sequence": 16,
+   "source": "agent:skeptic",
+   "target": "assessment:skeptic:1",
+   "type": "STATES"
+  },
+  {
+   "data": {},
+   "id": "CITES:assessment:skeptic:1->ev_3",
+   "sequence": 16,
+   "source": "assessment:skeptic:1",
+   "target": "ev_3",
+   "type": "CITES"
+  },
+  {
+   "data": {
+    "argument": "ev_2 and ev_4 are the same unsourced sentence on two sites. They are one weak source, not two.",
+    "message_id": "msg_1"
+   },
+   "id": "CHALLENGES:agent:skeptic->ev_2",
+   "sequence": 30,
+   "source": "agent:skeptic",
+   "target": "ev_2",
+   "type": "CHALLENGES"
+  },
+  {
+   "data": {
+    "argument": "ev_2 and ev_4 are the same unsourced sentence on two sites. They are one weak source, not two.",
+    "message_id": "msg_1"
+   },
+   "id": "CHALLENGES:agent:skeptic->ev_4",
+   "sequence": 30,
+   "source": "agent:skeptic",
+   "target": "ev_4",
+   "type": "CHALLENGES"
+  },
+  {
+   "data": {},
+   "id": "RETRIEVED:agent:research->src_5",
+   "sequence": 34,
+   "source": "agent:research",
+   "target": "src_5",
+   "type": "RETRIEVED"
+  },
+  {
+   "data": {},
+   "id": "CONTAINS:src_5->ev_6",
+   "sequence": 35,
+   "source": "src_5",
+   "target": "ev_6",
+   "type": "CONTAINS"
+  },
+  {
+   "data": {},
+   "id": "REFUTES:ev_6->claim",
+   "sequence": 35,
+   "source": "ev_6",
+   "target": "claim",
+   "type": "REFUTES"
+  },
+  {
+   "data": {},
+   "id": "STATES:agent:research->assessment:research:2",
+   "sequence": 38,
+   "source": "agent:research",
+   "target": "assessment:research:2",
+   "type": "STATES"
+  },
+  {
+   "data": {},
+   "id": "REVISES:assessment:research:2->assessment:research:1",
+   "sequence": 38,
+   "source": "assessment:research:2",
+   "target": "assessment:research:1",
+   "type": "REVISES"
+  },
+  {
+   "data": {},
+   "id": "CITES:assessment:research:2->ev_1",
+   "sequence": 38,
+   "source": "assessment:research:2",
+   "target": "ev_1",
+   "type": "CITES"
+  },
+  {
+   "data": {},
+   "id": "CITES:assessment:research:2->ev_3",
+   "sequence": 38,
+   "source": "assessment:research:2",
+   "target": "ev_3",
+   "type": "CITES"
+  },
+  {
+   "data": {},
+   "id": "CITES:assessment:research:2->ev_6",
+   "sequence": 38,
+   "source": "assessment:research:2",
+   "target": "ev_6",
+   "type": "CITES"
+  },
+  {
+   "data": {},
+   "id": "STATES:agent:adjudicator->verdict",
+   "sequence": 50,
+   "source": "agent:adjudicator",
+   "target": "verdict",
+   "type": "STATES"
+  },
+  {
+   "data": {},
+   "id": "CITES:verdict->ev_3",
+   "sequence": 50,
+   "source": "verdict",
+   "target": "ev_3",
+   "type": "CITES"
+  },
+  {
+   "data": {},
+   "id": "CITES:verdict->ev_1",
+   "sequence": 50,
+   "source": "verdict",
+   "target": "ev_1",
+   "type": "CITES"
+  },
+  {
+   "data": {},
+   "id": "CITES:verdict->ev_6",
+   "sequence": 50,
+   "source": "verdict",
+   "target": "ev_6",
+   "type": "CITES"
+  }
+ ],
+ "nodes": [
+  {
+   "data": {
+    "text": "The Great Wall of China is visible from space with the naked eye."
+   },
+   "id": "claim",
+   "sequence": 1,
+   "type": "claim"
+  },
+  {
+   "data": {
+    "available": true,
+    "benchmark_doc_id": null,
+    "canonical_url": "https://example.org/fixture/source-1",
+    "content_hash": "0000000000000000000000000000000000000000000000000000000000000001",
+    "id": "src_1",
+    "published_at": "2019-05-02T00:00:00Z",
+    "retrieved_at": "2026-12-01T15:00:00Z",
+    "title": "Astronaut accounts of the Great Wall (fixture)",
+    "url": "https://example.org/fixture/source-1"
+   },
+   "id": "src_1",
+   "sequence": 6,
+   "type": "source"
+  },
+  {
+   "data": {
+    "role": "research"
+   },
+   "id": "agent:research",
+   "sequence": 6,
+   "type": "agent"
+  },
+  {
+   "data": {
+    "available": true,
+    "benchmark_doc_id": null,
+    "canonical_url": "https://example.org/fixture/source-3",
+    "content_hash": "0000000000000000000000000000000000000000000000000000000000000003",
+    "id": "src_3",
+    "published_at": "2021-03-15T00:00:00Z",
+    "retrieved_at": "2026-12-01T15:00:00Z",
+    "title": "Space agency: the Great Wall from orbit (fixture)",
+    "url": "https://example.org/fixture/source-3"
+   },
+   "id": "src_3",
+   "sequence": 7,
+   "type": "source"
+  },
+  {
+   "data": {
+    "role": "skeptic"
+   },
+   "id": "agent:skeptic",
+   "sequence": 7,
+   "type": "agent"
+  },
+  {
+   "data": {
+    "available": true,
+    "benchmark_doc_id": null,
+    "canonical_url": "https://example.org/fixture/source-2",
+    "content_hash": "0000000000000000000000000000000000000000000000000000000000000002",
+    "id": "src_2",
+    "published_at": null,
+    "retrieved_at": "2026-12-01T15:00:00Z",
+    "title": "Travel trivia: world wonders (fixture)",
+    "url": "https://example.org/fixture/source-2"
+   },
+   "id": "src_2",
+   "sequence": 8,
+   "type": "source"
+  },
+  {
+   "data": {
+    "available": true,
+    "benchmark_doc_id": null,
+    "canonical_url": "https://example.org/fixture/source-4",
+    "content_hash": "0000000000000000000000000000000000000000000000000000000000000004",
+    "id": "src_4",
+    "published_at": null,
+    "retrieved_at": "2026-12-01T15:00:00Z",
+    "title": "Travel trivia: world wonders (mirror) (fixture)",
+    "url": "https://example.org/fixture/source-4"
+   },
+   "id": "src_4",
+   "sequence": 9,
+   "type": "source"
+  },
+  {
+   "data": {
+    "eligible": true,
+    "exclusion_reason": null,
+    "hard_checks": {
+     "duplicate_of": null,
+     "passed": true,
+     "published_at_known": true,
+     "quote_found": true,
+     "reason": null,
+     "source_available": true
+    },
+    "id": "ev_1",
+    "location": {
+     "char_end": 222,
+     "char_start": 120,
+     "page_id": null,
+     "sentence_id": null
+    },
+    "note": null,
+    "quote": "Several astronauts have said they could not pick out the wall with the naked eye from low Earth orbit.",
+    "ratings": {
+     "corroboration_count": 2,
+     "directness": "medium",
+     "independence": "high",
+     "provenance": "medium",
+     "recency_days": null,
+     "relevance": "high",
+     "warnings": []
+    },
+    "retrieved_by": "research",
+    "source_id": "src_1",
+    "stage": "first_pass",
+    "stance": "refutes"
+   },
+   "id": "ev_1",
+   "sequence": 10,
+   "type": "evidence"
+  },
+  {
+   "data": {
+    "eligible": true,
+    "exclusion_reason": null,
+    "hard_checks": {
+     "duplicate_of": null,
+     "passed": true,
+     "published_at_known": true,
+     "quote_found": true,
+     "reason": null,
+     "source_available": true
+    },
+    "id": "ev_3",
+    "location": {
+     "char_end": 435,
+     "char_start": 310,
+     "page_id": null,
+     "sentence_id": null
+    },
+    "note": null,
+    "quote": "The wall is generally not visible to the unaided eye from orbit, because it is narrow and close in color to its surroundings.",
+    "ratings": {
+     "corroboration_count": 2,
+     "directness": "high",
+     "independence": "high",
+     "provenance": "high",
+     "recency_days": null,
+     "relevance": "high",
+     "warnings": []
+    },
+    "retrieved_by": "skeptic",
+    "source_id": "src_3",
+    "stage": "first_pass",
+    "stance": "refutes"
+   },
+   "id": "ev_3",
+   "sequence": 11,
+   "type": "evidence"
+  },
+  {
+   "data": {
+    "eligible": true,
+    "exclusion_reason": null,
+    "hard_checks": {
+     "duplicate_of": null,
+     "passed": true,
+     "published_at_known": false,
+     "quote_found": true,
+     "reason": null,
+     "source_available": true
+    },
+    "id": "ev_2",
+    "location": {
+     "char_end": 105,
+     "char_start": 40,
+     "page_id": null,
+     "sentence_id": null
+    },
+    "note": null,
+    "quote": "The Great Wall is the only man-made structure visible from space.",
+    "ratings": {
+     "corroboration_count": 1,
+     "directness": "low",
+     "independence": "low",
+     "provenance": "low",
+     "recency_days": null,
+     "relevance": "high",
+     "warnings": [
+      "No author or date; repeats a common myth without a source."
+     ]
+    },
+    "retrieved_by": "research",
+    "source_id": "src_2",
+    "stage": "first_pass",
+    "stance": "supports"
+   },
+   "id": "ev_2",
+   "sequence": 12,
+   "type": "evidence"
+  },
+  {
+   "data": {
+    "eligible": true,
+    "exclusion_reason": null,
+    "hard_checks": {
+     "duplicate_of": "ev_2",
+     "passed": true,
+     "published_at_known": false,
+     "quote_found": true,
+     "reason": null,
+     "source_available": true
+    },
+    "id": "ev_4",
+    "location": {
+     "char_end": 105,
+     "char_start": 40,
+     "page_id": null,
+     "sentence_id": null
+    },
+    "note": null,
+    "quote": "The Great Wall is the only man-made structure visible from space.",
+    "ratings": {
+     "corroboration_count": 1,
+     "directness": "low",
+     "independence": "low",
+     "provenance": "low",
+     "recency_days": null,
+     "relevance": "high",
+     "warnings": [
+      "Duplicate of ev_2 (mirror site); does not count as independent corroboration."
+     ]
+    },
+    "retrieved_by": "skeptic",
+    "source_id": "src_4",
+    "stage": "first_pass",
+    "stance": "supports"
+   },
+   "id": "ev_4",
+   "sequence": 13,
+   "type": "evidence"
+  },
+  {
+   "data": {
+    "citation_rejected": "quote_not_found",
+    "eligible": false,
+    "exclusion_reason": "Quote does not appear in the retrieved document.",
+    "hard_checks": {
+     "duplicate_of": null,
+     "passed": false,
+     "published_at_known": true,
+     "quote_found": false,
+     "reason": "quote_not_found",
+     "source_available": true
+    },
+    "id": "ev_5",
+    "location": {
+     "char_end": 959,
+     "char_start": 900,
+     "page_id": null,
+     "sentence_id": null
+    },
+    "note": null,
+    "quote": "Astronauts photographed the wall easily using a 180mm lens.",
+    "ratings": null,
+    "retrieved_by": "skeptic",
+    "source_id": "src_3",
+    "stage": "first_pass",
+    "stance": "context"
+   },
+   "id": "ev_5",
+   "sequence": 14,
+   "type": "evidence"
+  },
+  {
+   "data": {
+    "agent": "research",
+    "evidence_ids": [
+     "ev_1",
+     "ev_2"
+    ],
+    "label": "conflicting_evidence",
+    "rationale": "Popular sources say yes; astronaut accounts say no.",
+    "stage": "first_pass"
+   },
+   "id": "assessment:research:1",
+   "sequence": 15,
+   "type": "assessment"
+  },
+  {
+   "data": {
+    "agent": "skeptic",
+    "evidence_ids": [
+     "ev_3"
+    ],
+    "label": "refuted",
+    "rationale": "The space agency source directly says it is not visible unaided.",
+    "stage": "first_pass"
+   },
+   "id": "assessment:skeptic:1",
+   "sequence": 16,
+   "type": "assessment"
+  },
+  {
+   "data": {
+    "available": true,
+    "benchmark_doc_id": null,
+    "canonical_url": "https://example.org/fixture/source-5",
+    "content_hash": "0000000000000000000000000000000000000000000000000000000000000005",
+    "id": "src_5",
+    "published_at": "2023-08-09T00:00:00Z",
+    "retrieved_at": "2026-12-01T15:00:00Z",
+    "title": "Interview: what the wall looks like from the station (fixture)",
+    "url": "https://example.org/fixture/source-5"
+   },
+   "id": "src_5",
+   "sequence": 34,
+   "type": "source"
+  },
+  {
+   "data": {
+    "eligible": true,
+    "exclusion_reason": null,
+    "hard_checks": {
+     "duplicate_of": null,
+     "passed": true,
+     "published_at_known": true,
+     "quote_found": true,
+     "reason": null,
+     "source_available": true
+    },
+    "id": "ev_6",
+    "location": {
+     "char_end": 596,
+     "char_start": 512,
+     "page_id": null,
+     "sentence_id": null
+    },
+    "note": null,
+    "quote": "I looked for the Great Wall many times and never could see it without a camera lens.",
+    "ratings": {
+     "corroboration_count": 3,
+     "directness": "high",
+     "independence": "high",
+     "provenance": "medium",
+     "recency_days": null,
+     "relevance": "high",
+     "warnings": []
+    },
+    "retrieved_by": "research",
+    "source_id": "src_5",
+    "stage": "debate",
+    "stance": "refutes"
+   },
+   "id": "ev_6",
+   "sequence": 35,
+   "type": "evidence"
+  },
+  {
+   "data": {
+    "agent": "research",
+    "evidence_ids": [
+     "ev_1",
+     "ev_3",
+     "ev_6"
+    ],
+    "label": "refuted",
+    "rationale": "Three independent accounts say it is not visible unaided; the supporting text is one unsourced line.",
+    "round": 1
+   },
+   "id": "assessment:research:2",
+   "sequence": 38,
+   "type": "assessment"
+  },
+  {
+   "data": {
+    "agent": "adjudicator",
+    "citations": [
+     "ev_3",
+     "ev_1",
+     "ev_6"
+    ],
+    "label": "refuted",
+    "qualifications": [
+     "Visible in photographs taken with long lenses; the claim is about the naked eye.",
+     "Supporting evidence (ev_2, ev_4) is one unsourced sentence on two sites."
+    ],
+    "uncertainty": "Based on astronaut accounts and one space-agency page; no direct measurement was retrieved.",
+    "unresolved_disagreements": [],
+    "verdict": true
+   },
+   "id": "verdict",
+   "sequence": 50,
+   "type": "assessment"
+  },
+  {
+   "data": {
+    "role": "adjudicator"
+   },
+   "id": "agent:adjudicator",
+   "sequence": 50,
+   "type": "agent"
+  }
+ ]
+}

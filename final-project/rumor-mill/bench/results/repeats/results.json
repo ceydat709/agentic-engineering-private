@@ -1,0 +1,186 @@
+{
+  "notes": [
+    "Runs without a verdict (failed or inconclusive) count as wrong, never dropped.",
+    "Cost includes every attempt, including failed ones that were rerun.",
+    "FEVER: Conflicting Evidence maps to NOT ENOUGH INFO; label_mapping_applied counts those runs.",
+    "AVeriTeC score: official 2024 metric (Q+A Hungarian METEOR > 0.25 and correct label). Our evidence has no questions, so each item is (search query that found the source, quoted passage)."
+  ],
+  "reliability": [
+    {
+      "agreement": 1.0,
+      "claim_id": "190",
+      "config": "B0",
+      "dataset": "averitec",
+      "runs": 3
+    },
+    {
+      "agreement": 0.6667,
+      "claim_id": "482",
+      "config": "B0",
+      "dataset": "averitec",
+      "runs": 3
+    },
+    {
+      "agreement": 0.6667,
+      "claim_id": "59",
+      "config": "B0",
+      "dataset": "averitec",
+      "runs": 3
+    },
+    {
+      "agreement": 1.0,
+      "claim_id": "190",
+      "config": "B3",
+      "dataset": "averitec",
+      "runs": 3
+    },
+    {
+      "agreement": 1.0,
+      "claim_id": "482",
+      "config": "B3",
+      "dataset": "averitec",
+      "runs": 3
+    },
+    {
+      "agreement": 0.6667,
+      "claim_id": "59",
+      "config": "B3",
+      "dataset": "averitec",
+      "runs": 3
+    },
+    {
+      "agreement": 1.0,
+      "claim_id": "190151",
+      "config": "B0",
+      "dataset": "fever",
+      "runs": 3
+    },
+    {
+      "agreement": 1.0,
+      "claim_id": "225804",
+      "config": "B0",
+      "dataset": "fever",
+      "runs": 3
+    },
+    {
+      "agreement": 0.6667,
+      "claim_id": "190151",
+      "config": "B3",
+      "dataset": "fever",
+      "runs": 3
+    },
+    {
+      "agreement": 1.0,
+      "claim_id": "225804",
+      "config": "B3",
+      "dataset": "fever",
+      "runs": 3
+    }
+  ],
+  "rows": [
+    {
+      "accuracy": 0.6667,
+      "averitec_qa_meteor": 0.1951,
+      "averitec_score": 0.4444,
+      "citation_validity": 1.0,
+      "completed": 9,
+      "config": "B0",
+      "cost_per_accepted_run": 0.0191,
+      "cost_per_run": 0.0191,
+      "cost_usd_total_incl_failed": 0.1715,
+      "dataset": "averitec",
+      "displayed_citations_valid": 1.0,
+      "failed": 0,
+      "fever_score": null,
+      "harmful_revisions": 0,
+      "helpful_revisions": 0,
+      "inconclusive": 0,
+      "label_mapping_applied": 0,
+      "macro_f1": 0.6556,
+      "mean_latency_s": 40.45,
+      "mean_searches": 7.11,
+      "mean_tokens": 85160,
+      "n": 9,
+      "post_debate_position_accuracy": 0.6667,
+      "pre_debate_position_accuracy": 0.6667
+    },
+    {
+      "accuracy": 0.7778,
+      "averitec_qa_meteor": 0.2218,
+      "averitec_score": 0.3333,
+      "citation_validity": 1.0,
+      "completed": 9,
+      "config": "B3",
+      "cost_per_accepted_run": 0.0386,
+      "cost_per_run": 0.0386,
+      "cost_usd_total_incl_failed": 0.3475,
+      "dataset": "averitec",
+      "displayed_citations_valid": 1.0,
+      "failed": 0,
+      "fever_score": null,
+      "harmful_revisions": 0,
+      "helpful_revisions": 1,
+      "inconclusive": 0,
+      "label_mapping_applied": 0,
+      "macro_f1": 0.75,
+      "mean_latency_s": 71.25,
+      "mean_searches": 13.0,
+      "mean_tokens": 154206,
+      "n": 9,
+      "post_debate_position_accuracy": 0.7222,
+      "pre_debate_position_accuracy": 0.6667
+    },
+    {
+      "accuracy": 0.5,
+      "averitec_qa_meteor": null,
+      "averitec_score": null,
+      "citation_validity": 1.0,
+      "completed": 6,
+      "config": "B0",
+      "cost_per_accepted_run": 0.0056,
+      "cost_per_run": 0.0056,
+      "cost_usd_total_incl_failed": 0.0335,
+      "dataset": "fever",
+      "displayed_citations_valid": 1.0,
+      "failed": 0,
+      "fever_score": 0.5,
+      "harmful_revisions": 0,
+      "helpful_revisions": 0,
+      "inconclusive": 0,
+      "label_mapping_applied": 0,
+      "macro_f1": 0.3333,
+      "mean_latency_s": 30.52,
+      "mean_searches": 3.67,
+      "mean_tokens": 18851,
+      "n": 6,
+      "post_debate_position_accuracy": 0.5,
+      "pre_debate_position_accuracy": 0.5
+    },
+    {
+      "accuracy": 0.8333,
+      "averitec_qa_meteor": null,
+      "averitec_score": null,
+      "citation_validity": 1.0,
+      "completed": 6,
+      "config": "B3",
+      "cost_per_accepted_run": 0.0177,
+      "cost_per_run": 0.0177,
+      "cost_usd_total_incl_failed": 0.1065,
+      "dataset": "fever",
+      "displayed_citations_valid": 1.0,
+      "failed": 0,
+      "fever_score": 0.8333,
+      "harmful_revisions": 1,
+      "helpful_revisions": 4,
+      "inconclusive": 0,
+      "label_mapping_applied": 2,
+      "macro_f1": 0.6,
+      "mean_latency_s": 56.65,
+      "mean_searches": 11.83,
+      "mean_tokens": 59474,
+      "n": 6,
+      "post_debate_position_accuracy": 0.8333,
+      "pre_debate_position_accuracy": 0.5833
+    }
+  ]
+}

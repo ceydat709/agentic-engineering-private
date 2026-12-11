@@ -1,0 +1,4 @@
+{"claim_id": "ex-1", "dataset": "fever", "label": "REFUTES", "evidence": [[["Great_Wall_of_China", 12]]], "note": "made-up example; GOLD-MARKER-ex1"}
+{"claim_id": "ex-2", "dataset": "fever", "label": "REFUTES", "evidence": [[["Great_Wall_of_China", 12], ["Astronaut", 3]]], "note": "GOLD-MARKER-ex2"}
+{"claim_id": "ex-3", "dataset": "averitec", "label": "Supported", "note": "GOLD-MARKER-ex3"}
+{"claim_id": "ex-4", "dataset": "averitec", "label": "Refuted", "note": "GOLD-MARKER-ex4"}

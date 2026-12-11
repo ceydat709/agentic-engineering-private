@@ -1,0 +1,308 @@
+{
+  "setup": "codex exec, gpt-5.6-luna",
+  "runs_per_task": 5,
+  "tasks": [
+    {
+      "id": "t01",
+      "runs": [
+        {
+          "pass": false,
+          "calls": 0,
+          "tokens": 54442
+        },
+        {
+          "pass": false,
+          "calls": 0,
+          "tokens": 54356
+        },
+        {
+          "pass": false,
+          "calls": 0,
+          "tokens": 54178
+        },
+        {
+          "pass": false,
+          "calls": 0,
+          "tokens": 54507
+        },
+        {
+          "pass": false,
+          "calls": 0,
+          "tokens": 54231
+        }
+      ]
+    },
+    {
+      "id": "t02",
+      "runs": [
+        {
+          "pass": true,
+          "calls": 0,
+          "tokens": 55825
+        },
+        {
+          "pass": true,
+          "calls": 0,
+          "tokens": 104181
+        },
+        {
+          "pass": true,
+          "calls": 1,
+          "tokens": 111882
+        },
+        {
+          "pass": true,
+          "calls": 1,
+          "tokens": 103254
+        },
+        {
+          "pass": true,
+          "calls": 1,
+          "tokens": 103025
+        }
+      ]
+    },
+    {
+      "id": "t03",
+      "runs": [
+        {
+          "pass": true,
+          "calls": 1,
+          "tokens": 116361
+        },
+        {
+          "pass": false,
+          "calls": 0,
+          "tokens": 76358
+        },
+        {
+          "pass": false,
+          "calls": 0,
+          "tokens": 372792
+        },
+        {
+          "pass": false,
+          "calls": 0,
+          "tokens": 76473
+        },
+        {
+          "pass": false,
+          "calls": 0,
+          "tokens": 720586
+        }
+      ]
+    },
+    {
+      "id": "t04",
+      "runs": [
+        {
+          "pass": false,
+          "calls": 0,
+          "tokens": 229787
+        },
+        {
+          "pass": false,
+          "calls": 0,
+          "tokens": 236072
+        },
+        {
+          "pass": false,
+          "calls": 0,
+          "tokens": 151699
+        },
+        {
+          "pass": false,
+          "calls": 0,
+          "tokens": 148961
+        },
+        {
+          "pass": false,
+          "calls": 0,
+          "tokens": 145359
+        }
+      ]
+    },
+    {
+      "id": "t05",
+      "runs": [
+        {
+          "pass": true,
+          "calls": 2,
+          "tokens": 151110
+        },
+        {
+          "pass": false,
+          "calls": 0,
+          "tokens": 54347
+        },
+        {
+          "pass": false,
+          "calls": 0,
+          "tokens": 54382
+        },
+        {
+          "pass": false,
+          "calls": 0,
+          "tokens": 54463
+        },
+        {
+          "pass": false,
+          "calls": 0,
+          "tokens": 54224
+        }
+      ]
+    },
+    {
+      "id": "t06",
+      "runs": [
+        {
+          "pass": true,
+          "calls": 0,
+          "tokens": 10864
+        },
+        {
+          "pass": true,
+          "calls": 0,
+          "tokens": 10903
+        },
+        {
+          "pass": true,
+          "calls": 0,
+          "tokens": 10938
+        },
+        {
+          "pass": true,
+          "calls": 0,
+          "tokens": 10900
+        },
+        {
+          "pass": true,
+          "calls": 0,
+          "tokens": 10858
+        }
+      ]
+    },
+    {
+      "id": "t07",
+      "runs": [
+        {
+          "pass": true,
+          "calls": 1,
+          "tokens": 103432
+        },
+        {
+          "pass": true,
+          "calls": 1,
+          "tokens": 103239
+        },
+        {
+          "pass": true,
+          "calls": 1,
+          "tokens": 110109
+        },
+        {
+          "pass": true,
+          "calls": 0,
+          "tokens": 54371
+        },
+        {
+          "pass": true,
+          "calls": 1,
+          "tokens": 144045
+        }
+      ]
+    },
+    {
+      "id": "t08",
+      "runs": [
+        {
+          "pass": false,
+          "calls": 0,
+          "tokens": 54544
+        },
+        {
+          "pass": false,
+          "calls": 0,
+          "tokens": 54183
+        },
+        {
+          "pass": false,
+          "calls": 0,
+          "tokens": 54379
+        },
+        {
+          "pass": false,
+          "calls": 0,
+          "tokens": 54367
+        },
+        {
+          "pass": false,
+          "calls": 0,
+          "tokens": 54198
+        }
+      ]
+    },
+    {
+      "id": "t09",
+      "runs": [
+        {
+          "pass": true,
+          "calls": 1,
+          "tokens": 112080
+        },
+        {
+          "pass": true,
+          "calls": 2,
+          "tokens": 153133
+        },
+        {
+          "pass": false,
+          "calls": 0,
+          "tokens": 54392
+        },
+        {
+          "pass": false,
+          "calls": 0,
+          "tokens": 54471
+        },
+        {
+          "pass": true,
+          "calls": 1,
+          "tokens": 93700
+        }
+      ]
+    },
+    {
+      "id": "t10",
+      "runs": [
+        {
+          "pass": false,
+          "calls": 0,
+          "tokens": 10845
+        },
+        {
+          "pass": false,
+          "calls": 0,
+          "tokens": 10782
+        },
+        {
+          "pass": false,
+          "calls": 0,
+          "tokens": 10731
+        },
+        {
+          "pass": false,
+          "calls": 0,
+          "tokens": 10799
+        },
+        {
+          "pass": false,
+          "calls": 0,
+          "tokens": 10824
+        }
+      ]
+    }
+  ],
+  "pass_1": 0.4,
+  "pass_5": 0.3
+}

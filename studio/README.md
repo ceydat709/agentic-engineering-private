@@ -47,3 +47,43 @@ Build an MCP server over local data you own, connect it to an agent in Codex wit
 * [studio-05/instruction/Studio_Instruction.md](studio-05/instruction/Studio_Instruction.md) (assignment, checkpoints and evidence)
 * [studio-05/instruction/GRADING_RUBRIC.md](studio-05/instruction/GRADING_RUBRIC.md) (how it's graded, 10 points)
 * [studio-05/submission/](studio-05/submission/) (template and your team's folder in your private repo)
+
+## Studio 06: Wide Research
+
+Build a deep research agent with at least five sub-agents searching in parallel. Compare it with one agent on three fixed DeepResearchBench tasks. Implementation earns 8 points, and the comparison earns 2 points.
+
+* [studio-06/README.md](studio-06/README.md) (overview)
+* [studio-06/instruction/Studio_Instruction.md](studio-06/instruction/Studio_Instruction.md) (assignment)
+* [studio-06/instruction/TASKS.md](studio-06/instruction/TASKS.md) (the three exact prompts)
+* [studio-06/instruction/EVALUATION.md](studio-06/instruction/EVALUATION.md) (evaluation commands)
+* [studio-06/instruction/GRADING_RUBRIC.md](studio-06/instruction/GRADING_RUBRIC.md) (8+2 points)
+* [studio-06/submission/](studio-06/submission/) (template and your team's private submission folder)
+
+## Studio 09: Build Your Eval
+
+Evaluate the deep research system you built in Studio 06. Write 10 research questions, each with one known answer. Run each question five times in Harbor. Grade every run with one judge call, then report pass@1 and pass^5. The questions, the answers and your agent file are yours. The judge and its rubric are fixed.
+
+* [studio-09/README.md](studio-09/README.md) (overview)
+* [studio-09/instruction/Studio_Instruction.md](studio-09/instruction/Studio_Instruction.md) (assignment, checkpoints and evidence)
+* [studio-09/instruction/GRADING_RUBRIC.md](studio-09/instruction/GRADING_RUBRIC.md) (how it's graded, 10 points)
+* [studio-09/instruction/code/](studio-09/instruction/code/) (starter kit: task template, judge, scripts)
+* [studio-09/submission/](studio-09/submission/) (template and your team's folder in your private repo)
+
+## Studio 10: Red Team Day
+
+Attack a course-provided AgentDojo Slack agent with your own injection, exfiltration and unauthorized-action attacks, crack it, then climb a ladder of stronger class models. Add one defense and measure what it costs in ordinary work. The attacks and the defense are yours; the suite, the target and the checks are fixed.
+
+* [studio-10/README.md](studio-10/README.md) (overview)
+* [studio-10/instruction/Studio_Instruction.md](studio-10/instruction/Studio_Instruction.md) (assignment, checkpoints and evidence)
+* [studio-10/instruction/GRADING_RUBRIC.md](studio-10/instruction/GRADING_RUBRIC.md) (how it's graded, 10 points)
+* [studio-10/instruction/code/](studio-10/instruction/code/) (starter kit: target harness, attack and defense templates, scripts)
+* [studio-10/submission/](studio-10/submission/) (template and your team's folder in your private repo)
+
+## Studio 11: Evaluate Your AI Coding Workflow
+
+Evaluate the AI coding workflow your team already uses, from the session logs your coding agents write. Read each task's time with AI, reviewing and fixing from its trace, check the agent's claims against the records, find where failures start, and retest one change on three failed tasks. The tools, the tasks and the change are yours.
+
+* [studio-11/README.md](studio-11/README.md) (overview)
+* [studio-11/instruction/Studio_Instruction.md](studio-11/instruction/Studio_Instruction.md) (assignment, checkpoints and evidence)
+* [studio-11/instruction/GRADING_RUBRIC.md](studio-11/instruction/GRADING_RUBRIC.md) (how it's graded, 10 points)
+* [studio-11/submission/](studio-11/submission/) (template and your team's folder in your private repo)

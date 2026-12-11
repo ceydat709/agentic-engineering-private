@@ -1,0 +1,33 @@
+{
+  "per_dataset_p": {
+    "averitec": 0.835732,
+    "fever": 0.898191
+  },
+  "primary": {
+    "alpha": 0.05,
+    "p": 0.911902,
+    "significant": false,
+    "statistic": 56,
+    "test": "one-sided exact conditional, stratified by dataset"
+  },
+  "tables": [
+    {
+      "accepted": 76,
+      "accepted_right": 50,
+      "dataset": "fever",
+      "escalated": 14,
+      "escalated_right": 11,
+      "n": 90,
+      "rumor_mill_right": 61
+    },
+    {
+      "accepted": 12,
+      "accepted_right": 6,
+      "dataset": "averitec",
+      "escalated": 18,
+      "escalated_right": 11,
+      "n": 30,
+      "rumor_mill_right": 17
+    }
+  ]
+}

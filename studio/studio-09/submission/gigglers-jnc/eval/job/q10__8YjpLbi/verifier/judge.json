@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "model": "gpt-5.5-2026-04-23",
+  "prompt_hash": "5c7c834f4d89ad4758471cfab9b324346deecd1012d72a7806474cf52c536de1",
+  "rubric_sha256": "bffaa87ee18d8278e02c4c642c73a7520a770e0bb0975711a46ed1a7bfa12fa1",
+  "question_id": "q10",
+  "settings": {
+    "reasoning_effort": "none",
+    "temperature": 0
+  },
+  "usage": {
+    "input_tokens": 1022,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 215,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1237
+  },
+  "response_id": "resp_08309a36473e2443016af97fb99b5c87d29be5b7832c7dbc17",
+  "pass": true,
+  "scores": {
+    "factual_accuracy": 1,
+    "citation_accuracy": 0.8,
+    "completeness": 1,
+    "source_quality": 0.9,
+    "tool_efficiency": 0.5
+  },
+  "reason": "The answer directly gives the required date, May 22, 2026, matching the reference answer and pass rule, and it does not confuse the oath date with the nomination or confirmation dates. It also includes the relevant context that the oath/commencement occurred that day. The cited Federal Reserve press release URL matches the reference source, but no source excerpts or live access are available here, so citation accuracy for the additional biography, calendar, and Senate links cannot be fully verified from the provided evidence; a URL alone does not prove those claims. Source quality appears strong because it relies on Federal Reserve and Senate primary-source URLs, though again only the reference URL is supplied as evidence. No tool trace was supplied, so tool efficiency is set to 0.5 per instructions and is effectively unscored.",
+  "unscored": [
+    "tool_efficiency"
+  ],
+  "wall_time_seconds": 3.661
+}

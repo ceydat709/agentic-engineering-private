@@ -1,0 +1,350 @@
+{"claim": "Boeing 787 Dreamliner was renamed.", "claim_id": "130981", "dataset": "fever"}
+{"claim": "Ian Gillan is a jazz singer.", "claim_id": "148616", "dataset": "fever"}
+{"claim": "Yemen has a coast to the south.", "claim_id": "25921", "dataset": "fever"}
+{"claim": "Louis Malle produced Spanish language films.", "claim_id": "119936", "dataset": "fever"}
+{"claim": "Times Higher Education World University Rankings comes out weekly.", "claim_id": "81301", "dataset": "fever"}
+{"claim": "Inside Llewyn Davis competed in a film festival.", "claim_id": "108444", "dataset": "fever"}
+{"claim": "The Road to El Dorado stars three cats.", "claim_id": "136442", "dataset": "fever"}
+{"claim": "Ricardo Montalb\u00e1n was Dutch.", "claim_id": "127369", "dataset": "fever"}
+{"claim": "The Vandals migrated around Europe.", "claim_id": "79429", "dataset": "fever"}
+{"claim": "Simon Cowell donates to organizations.", "claim_id": "99311", "dataset": "fever"}
+{"claim": "Hezbollah received military training from Iran.", "claim_id": "164878", "dataset": "fever"}
+{"claim": "Justine Bateman produces.", "claim_id": "55698", "dataset": "fever"}
+{"claim": "Kentucky is known for creating bluegrass music.", "claim_id": "224974", "dataset": "fever"}
+{"claim": "Rehab is Amy Winehouse's most obscure song.", "claim_id": "144800", "dataset": "fever"}
+{"claim": "There is a studio album called Girl.", "claim_id": "195040", "dataset": "fever"}
+{"claim": "Jenna Jameson worked as a doctor.", "claim_id": "226869", "dataset": "fever"}
+{"claim": "Jenny McCarthy began her career in 1995.", "claim_id": "112906", "dataset": "fever"}
+{"claim": "Liverpool was the town where The Beatles formed.", "claim_id": "26500", "dataset": "fever"}
+{"claim": "Anna Nicole Smith modelled for Diesel.", "claim_id": "70683", "dataset": "fever"}
+{"claim": "Eva Green made her film debut in 2006.", "claim_id": "108202", "dataset": "fever"}
+{"claim": "A monk is a person.", "claim_id": "217195", "dataset": "fever"}
+{"claim": "The Chrysler Building is under a lot of security.", "claim_id": "83871", "dataset": "fever"}
+{"claim": "The History of Earth dates back more than 5 billion years.", "claim_id": "64752", "dataset": "fever"}
+{"claim": "Sweet Home Alabama was written in reply to Neil Young's song Southern Man.", "claim_id": "199814", "dataset": "fever"}
+{"claim": "Foot Locker operates in 28 different languages.", "claim_id": "188638", "dataset": "fever"}
+{"claim": "Internet access is the ability of organizations to disconnect the internet.", "claim_id": "139116", "dataset": "fever"}
+{"claim": "Uganda was ruled by the British in the 1800's.", "claim_id": "75550", "dataset": "fever"}
+{"claim": "Japan's primary territory consists of five volcanoes.", "claim_id": "98140", "dataset": "fever"}
+{"claim": "Estelle Getty was physically incapable of acting her entire life.", "claim_id": "183491", "dataset": "fever"}
+{"claim": "Matthew Vaughn is in the film industry.", "claim_id": "187555", "dataset": "fever"}
+{"claim": "Murda Beatz is north Canadian.", "claim_id": "44553", "dataset": "fever"}
+{"claim": "Sam Claflin was not in Pirates of the Caribbean: On Stranger Tides.", "claim_id": "150920", "dataset": "fever"}
+{"claim": "Dilwale Dulhania Le Jayenge was shot in different locations.", "claim_id": "32255", "dataset": "fever"}
+{"claim": "Bret Easton Ellis wrote the screenplay for an erotic comedy.", "claim_id": "65498", "dataset": "fever"}
+{"claim": "Dave Gibbons has always been unable to make art.", "claim_id": "171643", "dataset": "fever"}
+{"claim": "In the End was released through Warner Bros entertainment company.", "claim_id": "65516", "dataset": "fever"}
+{"claim": "Alberto Contador was stripped of the presidency.", "claim_id": "86438", "dataset": "fever"}
+{"claim": "Dev Patel has not worked with John Madden.", "claim_id": "120297", "dataset": "fever"}
+{"claim": "Bullitt is a thriller film directed by Peter Yates.", "claim_id": "220284", "dataset": "fever"}
+{"claim": "Sidse Babett Knudsen works on Burn Notice.", "claim_id": "152492", "dataset": "fever"}
+{"claim": "Louie (season 1) was created by David Benioff.", "claim_id": "67464", "dataset": "fever"}
+{"claim": "Ernest Medina participated in a massacre.", "claim_id": "184098", "dataset": "fever"}
+{"claim": "John Deighton was forced to pursue other lines of work outside of tending his bar.", "claim_id": "136407", "dataset": "fever"}
+{"claim": "Catherine Keener appeared in the 1997 film Synecdoche, New York.", "claim_id": "17933", "dataset": "fever"}
+{"claim": "Designated Survivor (TV series) is a show that is televised.", "claim_id": "155476", "dataset": "fever"}
+{"claim": "Nuuk is in the Arctic Circle.", "claim_id": "65009", "dataset": "fever"}
+{"claim": "Byron Howard turned down the opportunity to direct the film Zootopia in favor of becoming a wizard.", "claim_id": "111321", "dataset": "fever"}
+{"claim": "Shadowhunters premiered in 2016.", "claim_id": "5513", "dataset": "fever"}
+{"claim": "Dawood Ibrahim is originally from a noble family.", "claim_id": "178897", "dataset": "fever"}
+{"claim": "Amy Winehouse died on 12 July 2011.", "claim_id": "17555", "dataset": "fever"}
+{"claim": "Mercedes-Benz is a division of a corporation.", "claim_id": "19756", "dataset": "fever"}
+{"claim": "Veep has won an award in Action.", "claim_id": "153030", "dataset": "fever"}
+{"claim": "Sidse Babett Knudsen refuses to be an actress.", "claim_id": "149347", "dataset": "fever"}
+{"claim": "Libya is the 16th largest country in 2017.", "claim_id": "218238", "dataset": "fever"}
+{"claim": "Leslie Alexander owns an NHL team.", "claim_id": "78600", "dataset": "fever"}
+{"claim": "Victoria Palace Theatre is on the same side as a central London railway terminus.", "claim_id": "19177", "dataset": "fever"}
+{"claim": "Manchester by the Sea is a film that was premiered at the Sundance Film Festival.", "claim_id": "108734", "dataset": "fever"}
+{"claim": "At least five studio albums have been released by Chaka Khan.", "claim_id": "62226", "dataset": "fever"}
+{"claim": "The Hunchback of Notre Dame has only ever been based off of a poem.", "claim_id": "186335", "dataset": "fever"}
+{"claim": "Phillip Glass has written numerous operas.", "claim_id": "165238", "dataset": "fever"}
+{"claim": "Grease came out in Mordor.", "claim_id": "39167", "dataset": "fever"}
+{"claim": "Jack Dylan Grazer is a Canadian child actor.", "claim_id": "105059", "dataset": "fever"}
+{"claim": "There is a drama called Exit the King.", "claim_id": "141268", "dataset": "fever"}
+{"claim": "Jenna Jameson has been illustrated.", "claim_id": "120151", "dataset": "fever"}
+{"claim": "Weekly Idol is hosted by Yoo Jae Suk.", "claim_id": "215500", "dataset": "fever"}
+{"claim": "Jefferson Davis grew up.", "claim_id": "61366", "dataset": "fever"}
+{"claim": "Moonlight's filming began in a store.", "claim_id": "8247", "dataset": "fever"}
+{"claim": "Cheese in the Trap (TV series) only stars animals.", "claim_id": "109073", "dataset": "fever"}
+{"claim": "Dave Grohl was in Probot.", "claim_id": "162650", "dataset": "fever"}
+{"claim": "Wolfgang Amadeus Mozart showed prodigious ability with a fishing rod.", "claim_id": "65153", "dataset": "fever"}
+{"claim": "The Alfred P. Murrah Federal Building was only located outside of the geographic center of the Oklahoma City metropolitan area.", "claim_id": "174900", "dataset": "fever"}
+{"claim": "Men in Black II stars an American actor.", "claim_id": "14915", "dataset": "fever"}
+{"claim": "Margaret Thatcher was the first woman to lead a major political party in Australia.", "claim_id": "37888", "dataset": "fever"}
+{"claim": "Ronaldinho has played zero matches.", "claim_id": "96211", "dataset": "fever"}
+{"claim": "Fortunes of War stars Kenneth Branagh.", "claim_id": "194780", "dataset": "fever"}
+{"claim": "Osamu Tezuka has a dog.", "claim_id": "179341", "dataset": "fever"}
+{"claim": "Valencia was rejected as the capital of Valencia.", "claim_id": "219153", "dataset": "fever"}
+{"claim": "Raven-Symon\u00e9 performs in Empire.", "claim_id": "89573", "dataset": "fever"}
+{"claim": "Faye Resnick is a Scorpio.", "claim_id": "78570", "dataset": "fever"}
+{"claim": "Therasia is outside of the Greek Cyclades.", "claim_id": "8304", "dataset": "fever"}
+{"claim": "Aphrodite is the daughter of a Titaness in Homer's Iliad.", "claim_id": "20026", "dataset": "fever"}
+{"claim": "Island Records was founded by an influential Chinese-Jamaican reggae producer name Leslie Kong.", "claim_id": "228326", "dataset": "fever"}
+{"claim": "The United States dollar is not used in the Caribbean.", "claim_id": "13242", "dataset": "fever"}
+{"claim": "Capsicum chinense is commonly known as the \"bonnet pepper\".", "claim_id": "219284", "dataset": "fever"}
+{"claim": "The Cry of the Owl is a 2009 thriller film starring Jim Carrey.", "claim_id": "175738", "dataset": "fever"}
+{"claim": "Southern Hospitality ended at number 86 on the Billboard Hot 100.", "claim_id": "25470", "dataset": "fever"}
+{"claim": "Tom Baker has narrated television series.", "claim_id": "165645", "dataset": "fever"}
+{"claim": "The horse has grown 5 feet in height as it evolved.", "claim_id": "45779", "dataset": "fever"}
+{"claim": "Gray Matter Interactive Studios, Inc. was a computer game developer founded after 2000.", "claim_id": "213948", "dataset": "fever"}
+{"claim": "The latest ceremony of the Logie Awards was on April 23rd, 2017.", "claim_id": "185783", "dataset": "fever"}
+{"claim": "Jenna Jameson started acting in home made videos in 1993.", "claim_id": "226868", "dataset": "fever"}
+{"claim": "Benzodiazepine is a genre of music.", "claim_id": "40221", "dataset": "fever"}
+{"claim": "Stadium Arcadium featured John Frusciante.", "claim_id": "209084", "dataset": "fever"}
+{"claim": "Kyle Maclachlan is from Georgia.", "claim_id": "194570", "dataset": "fever"}
+{"claim": "Christa McAuliffe refused to ever work as a teacher.", "claim_id": "159949", "dataset": "fever"}
+{"claim": "The KGB was governed by military laws and regulations.", "claim_id": "92644", "dataset": "fever"}
+{"claim": "Sensitive Skin's first series aired on Saturdays.", "claim_id": "214984", "dataset": "fever"}
+{"claim": "AMGTV is a family-oriented comic book.", "claim_id": "144809", "dataset": "fever"}
+{"claim": "An island is part of the ABC Islands.", "claim_id": "139910", "dataset": "fever"}
+{"claim": "Luke Cage teamed up with Superwoman.", "claim_id": "46507", "dataset": "fever"}
+{"claim": "Kung Fu Panda grossed $20,300,000 on opening day, in 2006.", "claim_id": "27269", "dataset": "fever"}
+{"claim": "A series created by Genndy Tartakovsky featured the voice talent of John DiMaggio.", "claim_id": "154691", "dataset": "fever"}
+{"claim": "Varsity Blues (film) has over 16 million viewers.", "claim_id": "201386", "dataset": "fever"}
+{"claim": "Bones was created by Eric Kripke.", "claim_id": "156208", "dataset": "fever"}
+{"claim": "There is a brand named Yves Saint Laurent.", "claim_id": "138181", "dataset": "fever"}
+{"claim": "A former Soviet nation was part of the Group of 15.", "claim_id": "220950", "dataset": "fever"}
+{"claim": "Mars is far away from Olympus Mons.", "claim_id": "35855", "dataset": "fever"}
+{"claim": "Diana, Princess of Wales's funeral took place on September 6th, 1997.", "claim_id": "146260", "dataset": "fever"}
+{"claim": "The Bassoon King is written for Rainn Wilson.", "claim_id": "56860", "dataset": "fever"}
+{"claim": "There are no musical or creative works in existence that have been created by Phillip Glass.", "claim_id": "165266", "dataset": "fever"}
+{"claim": "Michaela Watkins was born in December.", "claim_id": "225303", "dataset": "fever"}
+{"claim": "Timur participated in the Siege of Jerusalem.", "claim_id": "216788", "dataset": "fever"}
+{"claim": "Younger premiered on magazine.", "claim_id": "99105", "dataset": "fever"}
+{"claim": "Matthew Vaughn's birth name was Matthew Allard Robert Vaughn.", "claim_id": "187552", "dataset": "fever"}
+{"claim": "Sarah Hyland was in a movie called Chicago.", "claim_id": "143464", "dataset": "fever"}
+{"claim": "Moscovium is atomic symbol Pb.", "claim_id": "70490", "dataset": "fever"}
+{"claim": "Stephen Moyer was in Prince Valiant.", "claim_id": "188147", "dataset": "fever"}
+{"claim": "Nero's death sparked a brief period of world wars.", "claim_id": "90455", "dataset": "fever"}
+{"claim": "Meteora is Linkin Park's third studio album.", "claim_id": "36922", "dataset": "fever"}
+{"claim": "Michael B. Jordan is American.", "claim_id": "5574", "dataset": "fever"}
+{"claim": "Charlotte, North Carolina was the second-largest economic center in the United States from 1995 to 2017.", "claim_id": "160589", "dataset": "fever"}
+{"claim": "Rick Ross released less than nine studio albums.", "claim_id": "136914", "dataset": "fever"}
+{"claim": "Samsung entered the electronics industry in the late 20th century.", "claim_id": "40748", "dataset": "fever"}
+{"claim": "Jed Whedon was born in a hospital.", "claim_id": "67747", "dataset": "fever"}
+{"claim": "Gotham City Sirens was written by Guillem March", "claim_id": "183935", "dataset": "fever"}
+{"claim": "Sophia Bush acted in movies.", "claim_id": "155321", "dataset": "fever"}
+{"claim": "Java is in films.", "claim_id": "55836", "dataset": "fever"}
+{"claim": "Danger UXB is set during the First World War.", "claim_id": "149906", "dataset": "fever"}
+{"claim": "Dawood Ibrahim is a person.", "claim_id": "178893", "dataset": "fever"}
+{"claim": "Dreamer (2005 film) was filmed in an American sports studio.", "claim_id": "215210", "dataset": "fever"}
+{"claim": "Skopje was rarely a town.", "claim_id": "73491", "dataset": "fever"}
+{"claim": "NXT Tag Team Championship was produced by the WWE on the developmental brand NXT.", "claim_id": "13928", "dataset": "fever"}
+{"claim": "Eric Church has won 11 Grammy Awards for singing country music.", "claim_id": "113570", "dataset": "fever"}
+{"claim": "Thomas Jefferson did not found the University of Virginia.", "claim_id": "51323", "dataset": "fever"}
+{"claim": "Timur defeated an enemy.", "claim_id": "216771", "dataset": "fever"}
+{"claim": "Capsicum chinense is commonly known as the \"bonnet pepper\" in France.", "claim_id": "219310", "dataset": "fever"}
+{"claim": "Shadowhunters began its second season on January 8, 2017.", "claim_id": "110761", "dataset": "fever"}
+{"claim": "Stanley Williams died on December 13, 2005.", "claim_id": "42933", "dataset": "fever"}
+{"claim": "Duff McKagan is a fan of Aladdin.", "claim_id": "65079", "dataset": "fever"}
+{"claim": "The Quiet is a cat.", "claim_id": "27120", "dataset": "fever"}
+{"claim": "So You Think You Can Dance is a competition.", "claim_id": "181128", "dataset": "fever"}
+{"claim": "Duff McKagan likes music.", "claim_id": "4747", "dataset": "fever"}
+{"claim": "Ayananka Bose is Canadian.", "claim_id": "112320", "dataset": "fever"}
+{"claim": "Ernest Medina was tried by a court-martial in 1971.", "claim_id": "184095", "dataset": "fever"}
+{"claim": "The Silver Surfer appears in Dutch comic books.", "claim_id": "115065", "dataset": "fever"}
+{"claim": "Michigan is the largest country by total area east of the Mississippi River.", "claim_id": "136331", "dataset": "fever"}
+{"claim": "Homer Hickman has written memoirs.", "claim_id": "216401", "dataset": "fever"}
+{"claim": "Duane Chapman's nickname is Duane Lee \"Dog\" Chapman I.", "claim_id": "148204", "dataset": "fever"}
+{"claim": "The Big Country is a 1984 film.", "claim_id": "136928", "dataset": "fever"}
+{"claim": "Chris Benoit held a professional career as a wrestler.", "claim_id": "154940", "dataset": "fever"}
+{"claim": "China is a continent.", "claim_id": "139459", "dataset": "fever"}
+{"claim": "The Endless River is Pink Floyd's first studio album.", "claim_id": "174024", "dataset": "fever"}
+{"claim": "Homo sapiens are on the IUCN Red List.", "claim_id": "121468", "dataset": "fever"}
+{"claim": "Raven-Symon\u00e9 appears in Deadwood.", "claim_id": "125095", "dataset": "fever"}
+{"claim": "Pierce County, Washington is the location of the highest mountain of the Blue Mountains of the Pacific Northwest.", "claim_id": "67285", "dataset": "fever"}
+{"claim": "The Hundred Years' War includes a phase.", "claim_id": "126814", "dataset": "fever"}
+{"claim": "Canada is sometimes considered a part of Scandinavia.", "claim_id": "152283", "dataset": "fever"}
+{"claim": "Elizabeth of York married in 1811.", "claim_id": "46964", "dataset": "fever"}
+{"claim": "Ice-T began his career as a rapper in the 1980s.", "claim_id": "3597", "dataset": "fever"}
+{"claim": "Salt River Valley contains the Flagstaff metropolitan area.", "claim_id": "54262", "dataset": "fever"}
+{"claim": "The Road to El Dorado is an artistic work.", "claim_id": "17847", "dataset": "fever"}
+{"claim": "A website that is presented to users the same way it is stored is called static.", "claim_id": "201457", "dataset": "fever"}
+{"claim": "Ludwig van Beethoven was a baseball player.", "claim_id": "107360", "dataset": "fever"}
+{"claim": "Melilla is located on the north coast of Alaska.", "claim_id": "55282", "dataset": "fever"}
+{"claim": "Jean-Michel Basquiat died from an overdose of heroin.", "claim_id": "191255", "dataset": "fever"}
+{"claim": "The Hanford Site hosts the Callaway Generating Station.", "claim_id": "218467", "dataset": "fever"}
+{"claim": "There are no existing recordings of Story of My Life.", "claim_id": "198087", "dataset": "fever"}
+{"claim": "Japan consists of islands.", "claim_id": "129654", "dataset": "fever"}
+{"claim": "CHiPs is based on a TV episode of the same name.", "claim_id": "185401", "dataset": "fever"}
+{"claim": "Virginia exports only crops.", "claim_id": "54789", "dataset": "fever"}
+{"claim": "Brie Larson and Destin Daniel worked together.", "claim_id": "139831", "dataset": "fever"}
+{"claim": "Ricardo Montalb\u00e1n died in 2009 from a gunshot wound.", "claim_id": "149641", "dataset": "fever"}
+{"claim": "The Thin Red Line (1998 film) has an all-British cast.", "claim_id": "168638", "dataset": "fever"}
+{"claim": "Military deception overlaps with a type of warfare.", "claim_id": "207326", "dataset": "fever"}
+{"claim": "Bethany Hamilton's book was adapted into a film.", "claim_id": "88351", "dataset": "fever"}
+{"claim": "Veep is a brand name.", "claim_id": "144500", "dataset": "fever"}
+{"claim": "Tijuana is in Northwestern Mexico.", "claim_id": "199745", "dataset": "fever"}
+{"claim": "Terry Crews was a chef.", "claim_id": "143088", "dataset": "fever"}
+{"claim": "Gray Matters is a horror film.", "claim_id": "153638", "dataset": "fever"}
+{"claim": "Andrew Kevin Walker is a screenwriter.", "claim_id": "459", "dataset": "fever"}
+{"claim": "The New York City Landmarks Preservation Commission includes an antiquarian.", "claim_id": "198011", "dataset": "fever"}
+{"claim": "Times Higher Education World University Rankings comes out weekly.", "claim_id": "113613", "dataset": "fever"}
+{"claim": "Warren Beatty co-wrote Reds.", "claim_id": "154383", "dataset": "fever"}
+{"claim": "Tim McGraw acted in Venezuela.", "claim_id": "55771", "dataset": "fever"}
+{"claim": "Scandal is from the 1950's.", "claim_id": "139994", "dataset": "fever"}
+{"claim": "Charles Howard Hinton was a math expert from Britain.", "claim_id": "134997", "dataset": "fever"}
+{"claim": "Moves Like Jagger is on the move.", "claim_id": "145700", "dataset": "fever"}
+{"claim": "Highway to Heaven is an American mob.", "claim_id": "130593", "dataset": "fever"}
+{"claim": "Warren Beatty was the co-writer, producer, and director of an epic drama movie.", "claim_id": "93878", "dataset": "fever"}
+{"claim": "Carol Danvers is a vegetarian.", "claim_id": "118293", "dataset": "fever"}
+{"claim": "Henry Cavill is a famous director.", "claim_id": "131309", "dataset": "fever"}
+{"claim": "Resident Evil is a film.", "claim_id": "211009", "dataset": "fever"}
+{"claim": "Anthony Scaramucci is a fisherman.", "claim_id": "101139", "dataset": "fever"}
+{"claim": "The cinematography of Far from the Madding Crowd was only by Nick Jonas.", "claim_id": "182933", "dataset": "fever"}
+{"claim": "Liam Neeson has been nominated for a British Academy of Film and Television Arts Award for Best Actor.", "claim_id": "94454", "dataset": "fever"}
+{"claim": "The Thin Red Line (1998 film) features a performance by Tom Cruise.", "claim_id": "168616", "dataset": "fever"}
+{"claim": "Antigua is in the Barbados.", "claim_id": "118208", "dataset": "fever"}
+{"claim": "Daag was released in 1973.", "claim_id": "50119", "dataset": "fever"}
+{"claim": "Solanum contains plants with ornamental gold.", "claim_id": "152356", "dataset": "fever"}
+{"claim": "The Bloods is narrowly known for its rivalry with the Crips.", "claim_id": "25408", "dataset": "fever"}
+{"claim": "Exit the King the show premiered in 1962.", "claim_id": "104926", "dataset": "fever"}
+{"claim": "Mandy Moore is a North Carolinian.", "claim_id": "10505", "dataset": "fever"}
+{"claim": "Trouble with the Curve was only released in 2013.", "claim_id": "111685", "dataset": "fever"}
+{"claim": "James VI and I was a major advocate of a single parliament for England.", "claim_id": "79072", "dataset": "fever"}
+{"claim": "WGBH-TV is an elephant.", "claim_id": "181613", "dataset": "fever"}
+{"claim": "Laura Robson lost the Wimbledon Junior Girls' Championship.", "claim_id": "136840", "dataset": "fever"}
+{"claim": "Antigua has people living there.", "claim_id": "85177", "dataset": "fever"}
+{"claim": "Ian Brennan is a NASCAR driver.", "claim_id": "192834", "dataset": "fever"}
+{"claim": "Johnny Van Zant is from Japan.", "claim_id": "81084", "dataset": "fever"}
+{"claim": "Asylum Records is an American record label.", "claim_id": "186588", "dataset": "fever"}
+{"claim": "Aerobic exercise temporarily increases the heart rate.", "claim_id": "24265", "dataset": "fever"}
+{"claim": "Shadowhunters premiered in 2018.", "claim_id": "5514", "dataset": "fever"}
+{"claim": "Veeru Devgan is a director.", "claim_id": "47239", "dataset": "fever"}
+{"claim": "Westworld's first season features Kevin Spacey.", "claim_id": "167176", "dataset": "fever"}
+{"claim": "The Block (album) was a film about the band the New Kids on the Block.", "claim_id": "221244", "dataset": "fever"}
+{"claim": "Paul Nicholls played Sam Casey in Law & Order: UK.", "claim_id": "93412", "dataset": "fever"}
+{"claim": "Drake Bell released an extended play in 2009.", "claim_id": "166863", "dataset": "fever"}
+{"claim": "Part of the Hindu Kush is in Brazil.", "claim_id": "144723", "dataset": "fever"}
+{"claim": "Honeymoon is a major-label record by Lana Del Rey.", "claim_id": "98108", "dataset": "fever"}
+{"claim": "Heroes was canceled after 3 episodes.", "claim_id": "42229", "dataset": "fever"}
+{"claim": "The Suite Life of Zack & Cody is exclusively from Romania.", "claim_id": "162417", "dataset": "fever"}
+{"claim": "The Little Prince (2015 film) is a film.", "claim_id": "205079", "dataset": "fever"}
+{"claim": "Jeong Hyeong-don is a stand-up comedian.", "claim_id": "195840", "dataset": "fever"}
+{"claim": "The Brat Pack is a nickname given to a group of elderly actors who appeared together in films.", "claim_id": "169992", "dataset": "fever"}
+{"claim": "Liam Neeson received nominations for three Golden Globe Awards.", "claim_id": "130501", "dataset": "fever"}
+{"claim": "A. P. J. Abdul Kalam was elected as Prime Minister of India.", "claim_id": "143191", "dataset": "fever"}
+{"claim": "Men in Black II is a 1992 film.", "claim_id": "64196", "dataset": "fever"}
+{"claim": "Sarah Hyland is from North America.", "claim_id": "146361", "dataset": "fever"}
+{"claim": "Anne Boleyn lived in a castle in 1522.", "claim_id": "32109", "dataset": "fever"}
+{"claim": "Gory Guerrero was a professional businessman.", "claim_id": "212225", "dataset": "fever"}
+{"claim": "The Danish language is spoken in North America.", "claim_id": "108315", "dataset": "fever"}
+{"claim": "The Brat Pack appeared together in teen-oriented coming-of-age films in the 1990s.", "claim_id": "170011", "dataset": "fever"}
+{"claim": "Mount Hood is in a mountain range.", "claim_id": "78755", "dataset": "fever"}
+{"claim": "Blue Jasmine is a film.", "claim_id": "67189", "dataset": "fever"}
+{"claim": "Death Note is a Japanese television series that draws its title from the manga series of the same name.", "claim_id": "175455", "dataset": "fever"}
+{"claim": "Estonia does not border the Baltic Sea.", "claim_id": "100487", "dataset": "fever"}
+{"claim": "Marco Polo was a Venetian.", "claim_id": "84783", "dataset": "fever"}
+{"claim": "Annette Badland played Margaret Blaine in Star Trek.", "claim_id": "66697", "dataset": "fever"}
+{"claim": "Chadwick Boseman refused to be in the movie 42.", "claim_id": "226451", "dataset": "fever"}
+{"claim": "Matthias Corvinus had one of the largest collections of books in Europe during the Renaissance in the 1450's.", "claim_id": "189762", "dataset": "fever"}
+{"claim": "Eva Green made her film debut in Hollywood.", "claim_id": "77835", "dataset": "fever"}
+{"claim": "Ian Gillan is German.", "claim_id": "48318", "dataset": "fever"}
+{"claim": "The Walking Dead (comic book) inspired a series of webisode.", "claim_id": "84132", "dataset": "fever"}
+{"claim": "James Spader is known for portraying eccentric villains.", "claim_id": "64885", "dataset": "fever"}
+{"claim": "Honeymoon is Lana Del Rey's fourth restaurant.", "claim_id": "134422", "dataset": "fever"}
+{"claim": "A near-Earth object is one whose orbit brings it into proximity with Earth.", "claim_id": "7782", "dataset": "fever"}
+{"claim": "Uranium-235 was painted in 1935.", "claim_id": "150904", "dataset": "fever"}
+{"claim": "Antigua is only known as the name Antigua.", "claim_id": "123296", "dataset": "fever"}
+{"claim": "NRG Recording Studios is located in California.", "claim_id": "27301", "dataset": "fever"}
+{"claim": "Winter's Tale is a 1983 romance novel.", "claim_id": "57483", "dataset": "fever"}
+{"claim": "Planet Hollywood Las Vegas is operated by an Armenian gaming corporation.", "claim_id": "161780", "dataset": "fever"}
+{"claim": "Emmanuel Macron was employed as an investment banker.", "claim_id": "81002", "dataset": "fever"}
+{"claim": "Sean Gunn is an American poet.", "claim_id": "181252", "dataset": "fever"}
+{"claim": "Stanley Williams was a law-abiding citizen without any convictions.", "claim_id": "90549", "dataset": "fever"}
+{"claim": "Anxiety can heighten other issues.", "claim_id": "52747", "dataset": "fever"}
+{"claim": "Mani Ratnam is widely credited with revolutionizing the Tamil book industry.", "claim_id": "162899", "dataset": "fever"}
+{"claim": "Matthew Vaughn is incapable of being a film producer and director.", "claim_id": "187537", "dataset": "fever"}
+{"claim": "Sonny & Cher sing R&B.", "claim_id": "37929", "dataset": "fever"}
+{"claim": "Matteo Renzi was born and raised in Italy.", "claim_id": "172475", "dataset": "fever"}
+{"claim": "Jiang Wen is a film series.", "claim_id": "171511", "dataset": "fever"}
+{"claim": "The British established administrative law in Uganda.", "claim_id": "26548", "dataset": "fever"}
+{"claim": "The Chaperone (film) was filmed in front of a live audience.", "claim_id": "202741", "dataset": "fever"}
+{"claim": "Kenny Chesney was born on April 12th, 2011.", "claim_id": "24910", "dataset": "fever"}
+{"claim": "Lucy Hale is an actress and singer.", "claim_id": "36141", "dataset": "fever"}
+{"claim": "Pulmonary embolism is indicated by breathing rate increases by a factor of two.", "claim_id": "62485", "dataset": "fever"}
+{"claim": "Dan O'Bannon is still alive.", "claim_id": "159578", "dataset": "fever"}
+{"claim": "The 1974 American dramatic crime film The Sugarland Express was directed by Steven Spielberg.", "claim_id": "203623", "dataset": "fever"}
+{"claim": "Johann Wolfgang von Goethe became managing director of the theater at Weimar in May 1791.", "claim_id": "45392", "dataset": "fever"}
+{"claim": "Johann Wolfgang von Goethe became managing director of the theater at Weimar in 1751.", "claim_id": "69655", "dataset": "fever"}
+{"claim": "Pharrell Williams plays an instrument.", "claim_id": "11554", "dataset": "fever"}
+{"claim": "Macklemore plays chess with Ryan Lewis.", "claim_id": "153086", "dataset": "fever"}
+{"claim": "Shane McMahon is not a wrestler.", "claim_id": "145013", "dataset": "fever"}
+{"claim": "Edison Machine Works was set up to produce dynamos.", "claim_id": "44889", "dataset": "fever"}
+{"claim": "Island Records was reviewed by Graeme Goodall.", "claim_id": "228328", "dataset": "fever"}
+{"claim": "Shooter is not about an expert marksman.", "claim_id": "61823", "dataset": "fever"}
+{"claim": "Asylum Records is an American record label founded in 1979 by David Geffen and partner Elliot Roberts.", "claim_id": "186598", "dataset": "fever"}
+{"claim": "Ang Lee is the screenwriter for Star Wars Episode IV.", "claim_id": "191646", "dataset": "fever"}
+{"claim": "Ekta Kapoor only worked in film.", "claim_id": "48707", "dataset": "fever"}
+{"claim": "Edgar Wright is an actor.", "claim_id": "159694", "dataset": "fever"}
+{"claim": "Dissociative identity disorder, or DID, is the result of appetite fluctuations that are caused by severe stress.", "claim_id": "160591", "dataset": "fever"}
+{"claim": "Yemen is not the second-largest country in the Arabian peninsula.", "claim_id": "69783", "dataset": "fever"}
+{"claim": "Chest pain is one symptom of pulmonary embolism.", "claim_id": "33214", "dataset": "fever"}
+{"claim": "French Indochina was in jeopardy.", "claim_id": "161043", "dataset": "fever"}
+{"claim": "Veeram was in competition with Vijaya Productions.", "claim_id": "163991", "dataset": "fever"}
+{"claim": "Uganda was ruled by the British.", "claim_id": "65597", "dataset": "fever"}
+{"claim": "Boyhood was filmed between January 2002 and December 2013.", "claim_id": "199417", "dataset": "fever"}
+{"claim": "Boxing Helena debuted in 1996.", "claim_id": "200045", "dataset": "fever"}
+{"claim": "There is a film called Daag.", "claim_id": "57057", "dataset": "fever"}
+{"claim": "Peking University was founded by two men.", "claim_id": "88353", "dataset": "fever"}
+{"claim": "Kenny Chesney is Canadian.", "claim_id": "149448", "dataset": "fever"}
+{"claim": "Heath Ledger won an award.", "claim_id": "1368", "dataset": "fever"}
+{"claim": "Kaya Scodelario was nominated for two BAFTAs.", "claim_id": "9692", "dataset": "fever"}
+{"claim": "The Fame was released in February 2016.", "claim_id": "93173", "dataset": "fever"}
+{"claim": "Sayyeshaa made her Bollywood debut in the 2016 film Shivaay.", "claim_id": "8727", "dataset": "fever"}
+{"claim": "The Battle of France is also known as the Battles of Narvik.", "claim_id": "158264", "dataset": "fever"}
+{"claim": "Rabies is a foodborne illness.", "claim_id": "130946", "dataset": "fever"}
+{"claim": "No Strings Attached came out in the 21st century.", "claim_id": "160795", "dataset": "fever"}
+{"claim": "Mickey Rourke appeared in a film written by Al Pacino.", "claim_id": "165129", "dataset": "fever"}
+{"claim": "Polar bears are classified as marine reptiles.", "claim_id": "165000", "dataset": "fever"}
+{"claim": "Bongwater was based on a book by an American writer.", "claim_id": "226098", "dataset": "fever"}
+{"claim": "Ukrainian Soviet Socialist Republic was a founding member of the Blue Man Group.", "claim_id": "163796", "dataset": "fever"}
+{"claim": "LinkedIn is available in 24 cities as of 2013.", "claim_id": "24495", "dataset": "fever"}
+{"claim": "Drake Bell put out an EP.", "claim_id": "166846", "dataset": "fever"}
+{"claim": "Malta is near Naples.", "claim_id": "114058", "dataset": "fever"}
+{"claim": "Pen\u00e9lope Cruz refused to model for Ralph Lauren.", "claim_id": "131411", "dataset": "fever"}
+{"claim": "Daredevil is not based on the Marvel Comics character of the same name.", "claim_id": "114360", "dataset": "fever"}
+{"claim": "Anne Sullivan died in October of Cancer.", "claim_id": "173136", "dataset": "fever"}
+{"claim": "Floyd Mayweather Jr. is incapable of being a professional boxer.", "claim_id": "103051", "dataset": "fever"}
+{"claim": "The Beguiled's script was written by an American.", "claim_id": "27806", "dataset": "fever"}
+{"claim": "An Education was created by singer Lynn Barber.", "claim_id": "173932", "dataset": "fever"}
+{"claim": "Dan Trachtenberg has avoided filmmaking entirely.", "claim_id": "114778", "dataset": "fever"}
+{"claim": "Wales' population rapidly expanded because of the South Wales Coalfield's exploitation.", "claim_id": "106851", "dataset": "fever"}
+{"claim": "Kerplunk is by a communist punk rock band.", "claim_id": "142478", "dataset": "fever"}
+{"claim": "Research is incapable of testing the validity of procedures.", "claim_id": "171901", "dataset": "fever"}
+{"claim": "After Chechen-Ingush ASSR split into two, Ingushetia was established.", "claim_id": "68378", "dataset": "fever"}
+{"claim": "Sidse Babett Knudsen works in California.", "claim_id": "103697", "dataset": "fever"}
+{"claim": "The Indian Institute of Management Bangalore refuses to provide a post graduate program.", "claim_id": "19721", "dataset": "fever"}
+{"claim": "Two and a Half Men featured Angus T. Jones.", "claim_id": "57080", "dataset": "fever"}
+{"claim": "Ed and Lorraine Warren were composers.", "claim_id": "151671", "dataset": "fever"}
+{"claim": "Foot Locker operates in only 11 countries.", "claim_id": "188640", "dataset": "fever"}
+{"claim": "Shane McMahon worked for his father's wrestling company, WWE.", "claim_id": "30746", "dataset": "fever"}
+{"claim": "William Cohen is from a city.", "claim_id": "188965", "dataset": "fever"}
+{"claim": "Middle-earth was created by J. K. Rowling.", "claim_id": "168978", "dataset": "fever"}
+{"claim": "Modern Family stars Aubrey Anderson-Emmons.", "claim_id": "125533", "dataset": "fever"}
+{"claim": "Bala has received the National Film Award for Best Director in 2011.", "claim_id": "193557", "dataset": "fever"}
+{"claim": "Forceps are an instrument that is unable to be handheld.", "claim_id": "181992", "dataset": "fever"}
+{"claim": "Vatican City was brought into being by the Lateran Treaty.", "claim_id": "33334", "dataset": "fever"}
+{"claim": "Bethany Hamilton was a philosopher.", "claim_id": "55560", "dataset": "fever"}
+{"claim": "Simon Cowell is an English science-fiction television judge.", "claim_id": "66557", "dataset": "fever"}
+{"claim": "The Indiana Pacers were established.", "claim_id": "194447", "dataset": "fever"}
+{"claim": "The X-Files told the story of David Duchovny.", "claim_id": "174625", "dataset": "fever"}
+{"claim": "George Harrison married his second wife in 1958.", "claim_id": "110925", "dataset": "fever"}
+{"claim": "Michaela Watkins is a comedian.", "claim_id": "225283", "dataset": "fever"}
+{"claim": "Death Note is a Japanese television drama series based on an acclaimed manga series that was illustrated by Takeshi Obata.", "claim_id": "175437", "dataset": "fever"}
+{"claim": "Murda Beatz's real name is Marshall Mathers.", "claim_id": "54168", "dataset": "fever"}
+{"claim": "The first woman to become the nominee of a major party for Governor of Maine was Susan Collins.", "claim_id": "156601", "dataset": "fever"}
+{"claim": "Nuuk is the largest economic center in autumn.", "claim_id": "64986", "dataset": "fever"}
+{"claim": "Shane Black is an American actor and camera man.", "claim_id": "120319", "dataset": "fever"}
+{"claim": "Robert Palmer (writer) played the clarinet in a band.", "claim_id": "44332", "dataset": "fever"}
+{"claim": "Milk is a 2008 American newspaper.", "claim_id": "177852", "dataset": "fever"}
+{"claim": "The IPhone 4 is a smartphone owned by Microsoft.", "claim_id": "50703", "dataset": "fever"}
+{"claim": "Ed Wood is about the eponymous filmmaker.", "claim_id": "1666", "dataset": "fever"}
+{"claim": "Battle of the Bastards had a viewership of 7.66 million in England.", "claim_id": "144207", "dataset": "fever"}
+{"claim": "Brubaker is a solely Australian film.", "claim_id": "222026", "dataset": "fever"}
+{"claim": "Brie Larson worked with director Destin Daniel.", "claim_id": "134696", "dataset": "fever"}
+{"claim": "Eminem calls out Lil Wayne on Recovery.", "claim_id": "137076", "dataset": "fever"}
+{"claim": "Michael Hutchence died in Boston.", "claim_id": "129248", "dataset": "fever"}
+{"claim": "Highway to Heaven ended its run before the 1990's.", "claim_id": "22187", "dataset": "fever"}
+{"claim": "Neil Diamond likes to be called Leslie.", "claim_id": "13742", "dataset": "fever"}
+{"claim": "Yara Shahidi was only born on February 7, 2000.", "claim_id": "124022", "dataset": "fever"}

@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "model": "gpt-5.5-2026-04-23",
+  "prompt_hash": "27cab384330932e5f446846a3ba1bd960e6dc2fd1f8f8e34646d916d4cccbde3",
+  "rubric_sha256": "bffaa87ee18d8278e02c4c642c73a7520a770e0bb0975711a46ed1a7bfa12fa1",
+  "question_id": "q10",
+  "settings": {
+    "reasoning_effort": "none",
+    "temperature": 0
+  },
+  "usage": {
+    "input_tokens": 778,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 164,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 942
+  },
+  "response_id": "resp_0beb2def999773ae016af97b97852487d2a8540cdeba1de20e",
+  "pass": true,
+  "scores": {
+    "factual_accuracy": 1,
+    "citation_accuracy": 0.9,
+    "completeness": 1,
+    "source_quality": 0.95,
+    "tool_efficiency": 0.5
+  },
+  "reason": "The answer directly gives May 22, 2026, which matches the reference answer and satisfies the pass rule; it does not confuse the date with nomination or confirmation dates. It cites the Federal Reserve press release URL specified in the reference sources, which is the appropriate primary source for the claim, and the additional URLs appear plausibly relevant, though no source excerpts or live access are available here to verify their contents. Because no tool trace was supplied, tool efficiency is set to 0.5 per instruction and is not inferred from the final answer.",
+  "unscored": [
+    "tool_efficiency"
+  ],
+  "wall_time_seconds": 3.2
+}

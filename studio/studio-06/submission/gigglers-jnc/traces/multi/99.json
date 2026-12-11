@@ -1,0 +1,133 @@
+{
+  "task_id": "99",
+  "mode": "multi",
+  "model": "gpt-5.6-luna",
+  "started_at": "2026-10-22T04:09:25+00:00",
+  "events": [
+    {
+      "agent": "planner",
+      "role": "planner",
+      "event": "start",
+      "t": 0.03
+    },
+    {
+      "agent": "planner",
+      "role": "planner",
+      "event": "end",
+      "t": 5.63,
+      "searches": 0,
+      "input_tokens": 173,
+      "output_tokens": 461
+    },
+    {
+      "agent": "researcher-1",
+      "role": "researcher",
+      "event": "start",
+      "t": 5.63
+    },
+    {
+      "agent": "researcher-2",
+      "role": "researcher",
+      "event": "start",
+      "t": 5.63
+    },
+    {
+      "agent": "researcher-3",
+      "role": "researcher",
+      "event": "start",
+      "t": 5.63
+    },
+    {
+      "agent": "researcher-4",
+      "role": "researcher",
+      "event": "start",
+      "t": 5.63
+    },
+    {
+      "agent": "researcher-5",
+      "role": "researcher",
+      "event": "start",
+      "t": 5.63
+    },
+    {
+      "agent": "researcher-6",
+      "role": "researcher",
+      "event": "start",
+      "t": 5.63
+    },
+    {
+      "agent": "researcher-5",
+      "role": "researcher",
+      "event": "end",
+      "t": 37.27,
+      "searches": 2,
+      "input_tokens": 21264,
+      "output_tokens": 2932
+    },
+    {
+      "agent": "researcher-3",
+      "role": "researcher",
+      "event": "end",
+      "t": 45.47,
+      "searches": 4,
+      "input_tokens": 37900,
+      "output_tokens": 3733
+    },
+    {
+      "agent": "researcher-6",
+      "role": "researcher",
+      "event": "end",
+      "t": 49.73,
+      "searches": 3,
+      "input_tokens": 29205,
+      "output_tokens": 3856
+    },
+    {
+      "agent": "researcher-1",
+      "role": "researcher",
+      "event": "end",
+      "t": 53.26,
+      "searches": 2,
+      "input_tokens": 21493,
+      "output_tokens": 4678
+    },
+    {
+      "agent": "researcher-2",
+      "role": "researcher",
+      "event": "end",
+      "t": 59.3,
+      "searches": 4,
+      "input_tokens": 37882,
+      "output_tokens": 4684
+    },
+    {
+      "agent": "researcher-4",
+      "role": "researcher",
+      "event": "end",
+      "t": 59.91,
+      "searches": 4,
+      "input_tokens": 38271,
+      "output_tokens": 4819
+    },
+    {
+      "agent": "writer",
+      "role": "writer",
+      "event": "start",
+      "t": 59.91
+    },
+    {
+      "agent": "writer",
+      "role": "writer",
+      "event": "end",
+      "t": 135.01,
+      "searches": 0,
+      "input_tokens": 22874,
+      "output_tokens": 7951
+    }
+  ],
+  "usage": {
+    "input_tokens": 209062,
+    "output_tokens": 33114
+  },
+  "search_calls": 19
+}

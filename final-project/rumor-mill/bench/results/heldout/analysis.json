@@ -1,0 +1,396 @@
+{
+  "configs": [
+    "B0",
+    "B1",
+    "B2",
+    "B3"
+  ],
+  "datasets": {
+    "averitec": {
+      "accuracy": {
+        "B0": 8,
+        "B1": 11,
+        "B2": 11,
+        "B3": 12
+      },
+      "averitec_ceiling": {
+        "B0": {
+          "cannot_pass": 2,
+          "label_right_but_cannot_pass": 0
+        },
+        "B1": {
+          "cannot_pass": 0,
+          "label_right_but_cannot_pass": 0
+        },
+        "B2": {
+          "cannot_pass": 0,
+          "label_right_but_cannot_pass": 0
+        },
+        "B3": {
+          "cannot_pass": 0,
+          "label_right_but_cannot_pass": 0
+        }
+      },
+      "confusion": {
+        "B0": {
+          "gold Conflicting Evidence/Cherrypicking -> Refuted": 2,
+          "gold Conflicting Evidence/Cherrypicking -> Supported": 3,
+          "gold Not Enough Evidence -> Conflicting Evidence/Cherrypicking": 3,
+          "gold Not Enough Evidence -> NO VERDICT": 1,
+          "gold Not Enough Evidence -> Refuted": 1,
+          "gold Refuted -> Not Enough Evidence": 1,
+          "gold Refuted -> Refuted": 4,
+          "gold Supported -> Refuted": 1,
+          "gold Supported -> Supported": 4
+        },
+        "B3": {
+          "gold Conflicting Evidence/Cherrypicking -> Conflicting Evidence/Cherrypicking": 3,
+          "gold Conflicting Evidence/Cherrypicking -> Refuted": 1,
+          "gold Conflicting Evidence/Cherrypicking -> Supported": 1,
+          "gold Not Enough Evidence -> Conflicting Evidence/Cherrypicking": 1,
+          "gold Not Enough Evidence -> Not Enough Evidence": 2,
+          "gold Not Enough Evidence -> Refuted": 1,
+          "gold Not Enough Evidence -> Supported": 1,
+          "gold Refuted -> Not Enough Evidence": 1,
+          "gold Refuted -> Refuted": 4,
+          "gold Supported -> Not Enough Evidence": 1,
+          "gold Supported -> Refuted": 1,
+          "gold Supported -> Supported": 3
+        }
+      },
+      "cost": {
+        "B0": {
+          "latency_s": 41.7,
+          "searches_per_run": 4.5,
+          "tokens_per_run": 59092,
+          "usd_per_run": 0.014
+        },
+        "B1": {
+          "latency_s": 38.9,
+          "searches_per_run": 7.6,
+          "tokens_per_run": 93479,
+          "usd_per_run": 0.0227
+        },
+        "B2": {
+          "latency_s": 55.1,
+          "searches_per_run": 9.4,
+          "tokens_per_run": 119938,
+          "usd_per_run": 0.0294
+        },
+        "B3": {
+          "latency_s": 80.3,
+          "searches_per_run": 10.2,
+          "tokens_per_run": 135694,
+          "usd_per_run": 0.034
+        }
+      },
+      "debate": {
+        "B2": {
+          "adjudicator_overrides": 3,
+          "agree_but_wrong": 7,
+          "agree_verdict_right": 9,
+          "agree_wrong_fixed": 0,
+          "disagree": 3,
+          "disagree_converged": 2,
+          "disagree_verdict_right": 2,
+          "first_pass_agree": 17,
+          "harmful": 1,
+          "harmful_cases": [
+            {
+              "agent": "research",
+              "claim_id": "59",
+              "from": "insufficient_evidence",
+              "investigation_id": "bench_averitec_59_B2_1_a1",
+              "to": "conflicting_evidence",
+              "verdict": "refuted",
+              "verdict_right": false
+            }
+          ],
+          "helpful": 1,
+          "overrides_right": 0,
+          "positions": 40,
+          "revision_moves": {
+            "decisive -> hedge": 1,
+            "hedge -> hedge": 1,
+            "same benchmark label": 1
+          },
+          "revisions": 3,
+          "runs_with_revisions": 3
+        },
+        "B3": {
+          "adjudicator_overrides": 2,
+          "agree_but_wrong": 7,
+          "agree_verdict_right": 9,
+          "agree_wrong_fixed": 0,
+          "disagree": 3,
+          "disagree_converged": 1,
+          "disagree_verdict_right": 3,
+          "first_pass_agree": 17,
+          "harmful": 0,
+          "harmful_cases": [],
+          "helpful": 1,
+          "overrides_right": 0,
+          "positions": 40,
+          "revision_moves": {
+            "hedge -> decisive": 1,
+            "same benchmark label": 1
+          },
+          "revisions": 2,
+          "runs_with_revisions": 2
+        }
+      },
+      "evidence": {
+        "B0": {
+          "citations": 48,
+          "cited_items_sharing_a_source": 18,
+          "evidence_excluded": 5,
+          "evidence_total": 81,
+          "mean_citations": 2.4
+        },
+        "B1": {
+          "citations": 89,
+          "cited_items_sharing_a_source": 37,
+          "evidence_excluded": 15,
+          "evidence_total": 183,
+          "mean_citations": 4.45
+        },
+        "B2": {
+          "citations": 94,
+          "cited_items_sharing_a_source": 45,
+          "evidence_excluded": 9,
+          "evidence_total": 213,
+          "mean_citations": 4.7
+        },
+        "B3": {
+          "citations": 82,
+          "cited_items_sharing_a_source": 34,
+          "evidence_excluded": 14,
+          "evidence_total": 213,
+          "mean_citations": 4.1
+        }
+      },
+      "gold_qa_pairs_mean": 3.0,
+      "n": 20,
+      "paired": {
+        "B0->B1": {
+          "gains": 4,
+          "losses": 1,
+          "p": 0.375
+        },
+        "B0->B3": {
+          "gains": 5,
+          "losses": 1,
+          "p": 0.219
+        },
+        "B1->B2": {
+          "gains": 1,
+          "losses": 1,
+          "p": 1.0
+        },
+        "B1->B3": {
+          "gains": 3,
+          "losses": 2,
+          "p": 1.0
+        },
+        "B2->B3": {
+          "gains": 2,
+          "losses": 1,
+          "p": 1.0
+        }
+      }
+    },
+    "fever": {
+      "accuracy": {
+        "B0": 13,
+        "B1": 16,
+        "B2": 18,
+        "B3": 17
+      },
+      "confusion": {
+        "B0": {
+          "gold NOT ENOUGH INFO -> NOT ENOUGH INFO": 1,
+          "gold NOT ENOUGH INFO -> REFUTES": 4,
+          "gold NOT ENOUGH INFO -> SUPPORTS": 2,
+          "gold REFUTES -> NOT ENOUGH INFO": 1,
+          "gold REFUTES -> REFUTES": 6,
+          "gold SUPPORTS -> SUPPORTS": 6
+        },
+        "B3": {
+          "gold NOT ENOUGH INFO -> NOT ENOUGH INFO": 6,
+          "gold NOT ENOUGH INFO -> REFUTES": 1,
+          "gold REFUTES -> NOT ENOUGH INFO": 2,
+          "gold REFUTES -> REFUTES": 5,
+          "gold SUPPORTS -> SUPPORTS": 6
+        }
+      },
+      "cost": {
+        "B0": {
+          "latency_s": 30.5,
+          "searches_per_run": 4.5,
+          "tokens_per_run": 21785,
+          "usd_per_run": 0.0059
+        },
+        "B1": {
+          "latency_s": 29.9,
+          "searches_per_run": 7.3,
+          "tokens_per_run": 36139,
+          "usd_per_run": 0.0101
+        },
+        "B2": {
+          "latency_s": 43.9,
+          "searches_per_run": 11.3,
+          "tokens_per_run": 57615,
+          "usd_per_run": 0.0159
+        },
+        "B3": {
+          "latency_s": 63.5,
+          "searches_per_run": 13.2,
+          "tokens_per_run": 71512,
+          "usd_per_run": 0.0205
+        }
+      },
+      "debate": {
+        "B2": {
+          "adjudicator_overrides": 0,
+          "agree_but_wrong": 4,
+          "agree_verdict_right": 17,
+          "agree_wrong_fixed": 2,
+          "disagree": 1,
+          "disagree_converged": 1,
+          "disagree_verdict_right": 1,
+          "first_pass_agree": 19,
+          "harmful": 0,
+          "harmful_cases": [],
+          "helpful": 5,
+          "overrides_right": 0,
+          "positions": 40,
+          "revision_moves": {
+            "decisive -> hedge": 5,
+            "same benchmark label": 1
+          },
+          "revisions": 6,
+          "runs_with_revisions": 4
+        },
+        "B3": {
+          "adjudicator_overrides": 2,
+          "agree_but_wrong": 3,
+          "agree_verdict_right": 15,
+          "agree_wrong_fixed": 1,
+          "disagree": 2,
+          "disagree_converged": 2,
+          "disagree_verdict_right": 2,
+          "first_pass_agree": 18,
+          "harmful": 2,
+          "harmful_cases": [
+            {
+              "agent": "research",
+              "claim_id": "138884",
+              "from": "supported",
+              "investigation_id": "bench_fever_138884_B3_1_a1",
+              "to": "conflicting_evidence",
+              "verdict": "supported",
+              "verdict_right": true
+            },
+            {
+              "agent": "skeptic",
+              "claim_id": "138884",
+              "from": "supported",
+              "investigation_id": "bench_fever_138884_B3_1_a1",
+              "to": "conflicting_evidence",
+              "verdict": "supported",
+              "verdict_right": true
+            }
+          ],
+          "helpful": 4,
+          "overrides_right": 1,
+          "positions": 40,
+          "revision_moves": {
+            "decisive -> hedge": 8,
+            "hedge -> decisive": 2,
+            "same benchmark label": 1
+          },
+          "revisions": 11,
+          "runs_with_revisions": 4
+        }
+      },
+      "evidence": {
+        "B0": {
+          "citations": 27,
+          "cited_items_sharing_a_source": 4,
+          "evidence_excluded": 0,
+          "evidence_total": 34,
+          "mean_citations": 1.35
+        },
+        "B1": {
+          "citations": 41,
+          "cited_items_sharing_a_source": 10,
+          "evidence_excluded": 1,
+          "evidence_total": 73,
+          "mean_citations": 2.05
+        },
+        "B2": {
+          "citations": 36,
+          "cited_items_sharing_a_source": 6,
+          "evidence_excluded": 1,
+          "evidence_total": 93,
+          "mean_citations": 1.8
+        },
+        "B3": {
+          "citations": 42,
+          "cited_items_sharing_a_source": 10,
+          "evidence_excluded": 0,
+          "evidence_total": 108,
+          "mean_citations": 2.1
+        }
+      },
+      "n": 20,
+      "paired": {
+        "B0->B1": {
+          "gains": 3,
+          "losses": 0,
+          "p": 0.25
+        },
+        "B0->B3": {
+          "gains": 5,
+          "losses": 1,
+          "p": 0.219
+        },
+        "B1->B2": {
+          "gains": 2,
+          "losses": 0,
+          "p": 0.5
+        },
+        "B1->B3": {
+          "gains": 2,
+          "losses": 1,
+          "p": 1.0
+        },
+        "B2->B3": {
+          "gains": 0,
+          "losses": 1,
+          "p": 1.0
+        }
+      }
+    }
+  },
+  "debate_configs": [
+    "B2",
+    "B3"
+  ],
+  "reliability": {
+    "B0": {
+      "all_runs_agree": 3,
+      "claims": 5,
+      "runs_per_claim": [
+        3
+      ]
+    },
+    "B3": {
+      "all_runs_agree": 3,
+      "claims": 5,
+      "runs_per_claim": [
+        3
+      ]
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "model": "gpt-5.5-2026-04-23",
+  "prompt_hash": "04ff3d622c5ed70b3abeb2f7bdc271b541ad34b30d02ab223a3ecff0dae32dcc",
+  "rubric_sha256": "bffaa87ee18d8278e02c4c642c73a7520a770e0bb0975711a46ed1a7bfa12fa1",
+  "question_id": "q01",
+  "settings": {
+    "reasoning_effort": "none",
+    "temperature": 0
+  },
+  "usage": {
+    "input_tokens": 1018,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 223,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1241
+  },
+  "response_id": "resp_0889b30e2bd13e24016af97cd144f087d2940c71e901dccba0",
+  "pass": true,
+  "scores": {
+    "factual_accuracy": 0.95,
+    "citation_accuracy": 0.7,
+    "completeness": 1,
+    "source_quality": 0.85,
+    "tool_efficiency": 0.5
+  },
+  "reason": "The answer satisfies the pass rule: it names Francis Halzen (as Francis Louis Halzen / Francis Halzen) as the 2026 Nobel Prize in Physics laureate and does not name any other person as a 2026 physics laureate, nor does it incorrectly name a 2025 laureate. It also includes the prize motivation consistent with the reference answer. Evidence limits: no tool trace or source excerpts were supplied, so I cannot verify the cited URLs live; the answer cites Nobel/KVA-style sources, but one citation for the announcement date points to a general schedule page rather than the specific press release, and the reference source URL itself is not cited in the answer. Citation accuracy is therefore somewhat limited despite the core claim matching the reference. With no trace, tool efficiency is set to 0.5 as instructed.",
+  "unscored": [
+    "tool_efficiency"
+  ],
+  "wall_time_seconds": 3.873
+}

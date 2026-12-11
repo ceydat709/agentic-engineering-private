@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "model": "gpt-5.5-2026-04-23",
+  "prompt_hash": "52b7417b2d8dfa660590cbc773b580a1e0670f7ec0a06378b8cfc2628c45ac8a",
+  "rubric_sha256": "bffaa87ee18d8278e02c4c642c73a7520a770e0bb0975711a46ed1a7bfa12fa1",
+  "question_id": "q03",
+  "settings": {
+    "reasoning_effort": "none",
+    "temperature": 0
+  },
+  "usage": {
+    "input_tokens": 1596,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 247,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1843
+  },
+  "response_id": "resp_0a580e642a8ac2c5016af97e02e05c87d2b164f04138c5e0bf",
+  "pass": true,
+  "scores": {
+    "factual_accuracy": 0.95,
+    "citation_accuracy": 0.75,
+    "completeness": 1,
+    "source_quality": 0.85,
+    "tool_efficiency": 0.5
+  },
+  "reason": "The answer gives the main figure as US$478,834,000,000 / US$478,834 million / US$478.834 billion, which is within the pass-rule range and matches the reference answer for Apple\u2019s fiscal 2026 total net sales for the twelve months ended September 26, 2026. It does not confuse the figure with quarterly revenue, fiscal 2025 total, or segment-only sales. Citation quality is somewhat limited because I cannot open URLs here and no source excerpts or tool trace were supplied; additionally, the answer cites a Form 10-K URL and PDF not included in the reference sources, while the reference specifically points to a Form 8-K Exhibit 99.1 and Apple newsroom page. Still, the cited Apple/SEC sources are plausibly primary sources, and the stated figure aligns with the provided reference. With no tool trace supplied, tool efficiency is set to 0.5 per instruction.",
+  "unscored": [
+    "tool_efficiency"
+  ],
+  "wall_time_seconds": 3.95
+}
