@@ -1,37 +1,19 @@
 # Reflection: Ceyda Topcu
 
-**Question:** which human correction most changed the system, and how did the harness preserve it?
+## Which human correction most changed the system?
 
-## The correction
+My role in this project involved developing the retrieval adapters, benchmark harness, scorer, and later the control plane and evaluation scripts. Since most of the code was developed using coding agents, a significant part of my role was determining whether their outputs could be trusted.
 
-Midway through the improvement round I kept asking the agent "is it improving?", and the answers were built
-on dev-claim numbers and partial runs. I told it I wanted true results, not encouraging ones. That changed
-how we worked more than any code change: from then on, every experiment had its rules written and committed
-before it ran (which claims, which configs, what counts as a win), and every number in our tables had to be
-regenerated from recorded runs.
+To ensure that our evaluation was accurate, I compared our FEVER scorer against the official scorer using 20,006 records, including six manually constructed edge cases and 20,000 randomly generated cases. There were zero disagreements, and both scorers produced an identical overall strict score of 0.1615. However, this did not necessarily mean that the entire evaluation process was accurate.
 
-It also changed what we found. Under those rules, our B4 round did not beat B3 on the test split (1 claim
-gained, 2 lost), and majority voting over three single-agent runs (B0x3) was no better than one. We report
-both. The same discipline told us where the real problem was: our agents agree with each other most of the
-time, and on AVeriTeC they are wrong together about half of the times they agree. That finding is why the
-control plane sends disagreements, failed checks and adjudicator overrides to a person instead of trusting
-agreement blindly, and why the boundary-of-trust card names correlated errors as our highest risk.
+While constructing the edge cases, I discovered that a quote could pass our citation check without being assigned a sentence ID. This occurred when quotes contained curly apostrophes, double spaces, or line breaks. Additionally, when a quote spanned multiple sentences, only the first sentence was recorded. The issue was that the citation check and sentence locator used different matching methods. Since FEVER evaluates evidence using sentence IDs, correctly identified evidence could receive no credit, artificially lowering our evidence score. Comparing the two scorers would not have caught this issue because both received the same incorrect inputs.
 
-## How the harness preserves it
+I reported this issue to Nicole, who implemented a fix on November 29 in commit `bdf709e`. The locator now uses the same normalized matching method as the citation check through `find_span` in `checks/hard.py`. Every sentence covered by a quote is recorded and counts toward FEVER's five-item evidence cap. The correction was implemented before we ran the held-out benchmark that evening, ensuring that our reported results incorporated the fix.
 
-- **Pre-registration in the repo:** experiment rules are committed before results (`plan/4`, `plan/5`
-  "Evaluation"), so the git history shows the order.
-- **Regenerate, don't edit:** `bench/analyze.py`, `bench.scorer --check` and `control_eval --check` rebuild
-  every table from `runs.jsonl` and fail if a committed table doesn't match.
-- **Frozen splits:** dev, dev2 and test claims are separate files; tuning only ever touched dev and dev2.
-- **Spend caps in code:** real-model runs refuse to start without `--budget-usd`, so "one more run to see if
-  it improves" has a visible price.
-- **Reviews become cases:** `export-reviews` turns a person's decision on an escalated claim into a labelled
-  dev case, so a human correction in the product feeds the next prompt round instead of being forgotten.
+## How did the harness preserve it?
 
-## The second one
+We incorporated regression tests into `backend/tests/test_locate.py` to ensure that quotes containing different punctuation, spacing, or line breaks receive the correct sentence IDs. These tests also verify that fabricated quotes receive no location and that quotes spanning multiple sentences receive credit for each sentence while respecting the five-item evidence cap.
 
-When I shared the final-project brief, it showed we had been optimizing the wrong target: the spec we wrote
-from the blank templates put concurrency and resume out of scope, but the brief's minimum bar is a control
-plane. That is why the control plane exists. It's preserved as a scope-change section in the spec, plan/5 and
-`docs/RUBRIC.md`, which map every requirement to code and a test.
+Additionally, the `bench.scorer --check` command fails if our committed results tables differ from what the recorded benchmark runs produce, while `docs/EVAL_SUMMARY.md` documents our comparison against the official scorer.
+
+The biggest lesson I took away from this experience was the importance of evaluating the tools we use to evaluate other systems. Comparing our scorer against the official scorer was necessary but not sufficient, as the inputs also needed to be verified. While coding agents can generate code quickly, human oversight remains valuable in constructing independent checks and questioning outputs that appear correct. Ultimately, one of my most valuable contributions was identifying where two seemingly functional pieces of code disagreed about the same piece of evidence.
