@@ -4,14 +4,15 @@
 [SELF_ASSESSMENT.md](SELF_ASSESSMENT.md); the short version of the evaluation is [EVAL_SUMMARY.md](EVAL_SUMMARY.md).*
 
 What works, what doesn't, what we measured and what we only believe. Numbers come from committed tables
-(`bench/results/…/analysis.md`, regenerated from run records); n is small everywhere, so we report counts
-and exact paired tests and claim no significance we don't have.
+in `bench/results/`, regenerated from run records. The main test has 350 claims. The others have 20 to 120, so
+we report counts and exact paired tests, and say which differences are significant.
 
 ## What the results say
 
 | Result | Evidence | Verdict |
 |---|---|---|
 | **Multi-agent Rumor Mill beats one agent (pre-registered, powered; plan/7)** | 350 fresh FEVER claims (`bench/results/power/fever/`): B4 268 (77%), B0 255 (73%), Agents SDK agent 243 (69%). B4 vs SDK 42 won / 17 lost, **p = 0.0008**; B4 vs B0 31 / 18, **p = 0.043** (one-sided exact McNemar, Holm 0.05) | **Yes, both significant.** H1 is robust; H2 is marginal and rests on the registered rule that no verdict counts as wrong (excluding B0's 4 no-verdict claims gives p = 0.092). The gain is modest (+4 to +7 points) for 3.5x–14x the cost. Earlier small-sample comparisons below pointed the same way but could not show it. |
+| **pass@5 on two models**, 20 FEVER test claims × 5 runs | `bench/results/pass5/`. gpt-5.6-luna: Rumor Mill pass@1 75%, pass@5 85%, pass^5 65%; one agent (B0) 68% / 75% / 60%. gpt-5.4-nano: Rumor Mill 68% / 90% / 40%; one agent 76% / 95% / 60% | **Rumor Mill was ahead on luna and behind on nano.** Prompts were tuned only on luna. Rumor Mill reached a verdict in all 200 of its runs; on nano the single agent gave none in 7 of 100. With 20 claims, neither gap is strong evidence. |
 | Multi-agent Rumor Mill beats one agent (earlier, small samples) | Held-out: B0 → B3 FEVER 13 → 17 / 20, AVeriTeC 8 → 12 / 20; test: AVeriTeC B0 22 / 50 → B3 27 / 50 (7 gained, 2 lost, p = 0.18), FEVER 34 / 50 → 34 / 50 (6 gained, 6 lost); pooled 13 gained, 8 lost (p = 0.38) | **Helps on AVeriTeC, not on FEVER test claims; not significant.** About 2.3–3.3× the cost per run. |
 | Our improvement round (B4: v3.1 prompts + consensus guard) helps | Test: AVeriTeC B3 27 / 50 → B4 26 / 50 (1 gained, 2 lost); FEVER 34 → 35 / 50 (2 gained, 1 lost); pooled 3 / 3 | **No.** It removed adjudicator overrides (AVeriTeC 4 → 0, FEVER 4 → 0) and cut harmful revisions (3 → 0, 7 → 4), but accuracy did not move. |
 | The gain is just "more samples" | B0x3 (majority of 3 single-agent runs) vs B3: AVeriTeC 23 vs 27 / 50, FEVER 33 vs 34 / 50; pooled 13 gained, 8 lost (p = 0.38) | **Not only that, but close.** Structure did a little better than voting at similar cost; not significant. |
@@ -82,24 +83,3 @@ sharing a model limits it.
 | Cost control | Per-run ledger, budget stop before dispatch | Mid-run cancellation by spend, per-tenant caps, provider-side usage reconciliation |
 | Live web retrieval at scale | Tavily free tier, private-address guard | Rate limits, caching, robots / terms handling |
 | Learning from reviews | `export-reviews` → labelled dev cases | Scheduled re-evaluation on those cases before any prompt change ships |
-
-## What we'd grade ourselves down on
-
-- Our one significant accuracy result (plan/7) needed 350 claims and a team member's own key after the course
-  allocation ran out; H2 (vs B0) passes only narrowly. FEVER only: AVeriTeC was too costly to power.
-
-- Our best-looking control-plane result (accepted verdicts right far more often than escalated ones) was
-  found after the fact and **failed its pre-registered confirmation** (p = 0.91 on 120 fresh claims). We
-  report the confirmation, not the exploratory number.
-
-- The FEVER half of the final test benchmark and its control eval ran a day after AVeriTeC (Dec 3), because
-  they need the machine with the FEVER index. On FEVER test claims, B3 did no better than B0 (34 / 50 each).
-- Our improvement round didn't improve accuracy; we kept it because it removed two failure modes, not
-  because it scored better.
-- The control-plane evaluation's first AVeriTeC run was broken (a missing package; all 50 SDK
-  jobs failed and the broken table was pushed before we read it; episode E8). One reliability row was added
-  after the results because the pre-registered "decision" row could never differ from the row above it
-  (plan/5 says so).
-- The original spec put concurrency and resume out of scope because it was written before we had the
-  brief; the control plane was added late (Dec 2). It is fully tested on fakes but has less real-model
-  mileage than the Rumor Mill core.
