@@ -28,7 +28,7 @@ flowchart LR
   doesn't apply. A specialist pipeline already lives *inside* worker 1.
 - *A single verdict isn't trustworthy on hard claims.* Rumor Mill B4 gets 52% of the AVeriTeC test claims
   right; a second opinion from a structurally different worker is the cheapest independent check we can add
-  while every role must use gpt-5.6-luna.
+  while every role uses one model.
 - *The arbiter must not be a model.* Our adjudicator overruling a unanimous debate was the main failure mode
   (wrong 6 of 7 times on held-out claims). The gate is code: it checks quotes against retrieved text and
   compares labels; it never "judges".

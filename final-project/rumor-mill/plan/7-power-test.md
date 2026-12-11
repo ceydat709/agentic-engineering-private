@@ -56,7 +56,7 @@ wrong, as below) and report the shortfall; no top-up.
 
 ## Reporting
 
-Whatever the result: `bench/results/power/fever/`, SELF_ASSESSMENT.md, RUBRIC.md and PLAN.md, with
+Whatever the result: `bench/results/power/fever/`, RESULTS_AND_LIMITS.md, RUBRIC.md and PLAN.md, with
 counts and p-values. A null result is reported as a null result.
 
 ## Results

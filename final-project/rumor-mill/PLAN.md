@@ -41,7 +41,7 @@ verification gate at fan-in, a cost ledger with a budget stop, and a human revie
 the app's **Two-worker check** page. Part 5: [plan/5-control-plane.md](plan/5-control-plane.md). Rubric map:
 [docs/RUBRIC.md](docs/RUBRIC.md); also [CONTROL_PLANE](docs/CONTROL_PLANE.md),
 [BOUNDARY_OF_TRUST](docs/BOUNDARY_OF_TRUST.md), [EPISODE_RECORD](docs/EPISODE_RECORD.md),
-[SELF_ASSESSMENT](docs/SELF_ASSESSMENT.md).
+[RESULTS_AND_LIMITS](docs/RESULTS_AND_LIMITS.md).
 
 Final test benchmark (AVeriTeC, 50 claims): B0 44%, B3 54%, B4 52%, B0x3 46%, ENS 52%; no difference
 significant. FEVER test half still to run on the FEVER-index machine.

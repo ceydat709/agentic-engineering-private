@@ -1,4 +1,7 @@
-# Honest self-assessment
+# Results, failures and limits
+
+*Detailed results analysis, written with a coding agent. The team's hand-written self-assessment is
+[SELF_ASSESSMENT.md](SELF_ASSESSMENT.md); the short version of the evaluation is [EVAL_SUMMARY.md](EVAL_SUMMARY.md).*
 
 What works, what doesn't, what we measured and what we only believe. Numbers come from committed tables
 (`bench/results/…/analysis.md`, regenerated from run records); n is small everywhere, so we report counts
@@ -73,7 +76,7 @@ sharing a model limits it.
 |---|---|---|
 | Many concurrent jobs across machines | One SQLite file (WAL), asyncio workers, one process dispatching | A real queue (e.g. Postgres / SQS) and leases instead of a single dispatcher |
 | Multi-user access | Localhost only, no auth | Auth, per-user budgets, an audit log of reviewer actions |
-| Independent second opinion | Two harnesses, **one model** (course rule) | A worker on a different model family |
+| Independent second opinion | Two harnesses, **one model** | A worker on a different model family |
 | Evidence that supports the verdict | Quotes verified to exist | An entailment check per quote, or human sampling of accepted verdicts |
 | Calibrated auto-accept | Accept on agreement | Measured accept precision per claim type; route low-precision types to review always |
 | Cost control | Per-run ledger, budget stop before dispatch | Mid-run cancellation by spend, per-tenant caps, provider-side usage reconciliation |

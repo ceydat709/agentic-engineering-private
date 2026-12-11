@@ -72,7 +72,7 @@ README.md
 
   - **Backup / honest-failure example:** "Napoleon Bonaparte was unusually short." Refuted (right), but two cited French
     measurement quotes are tagged *supports* although they put him at about 1.686 m (average); the rater's own warning says
-    the stance may be wrong. This is failure mode 6 in SELF_ASSESSMENT ("quote ≠ support"); use it only on purpose.
+    the stance may be wrong. This is failure mode 6 in RESULTS_AND_LIMITS ("quote ≠ support"); use it only on purpose.
   - **No live run showed disagreement:** the investigators agreed after the first pass on all four. To show escalation, use
     the **Two-worker check** page or the benchmark numbers (they disagree on about 15% of claims).
   - **Demo database:** `data/demo-live.sqlite` (gitignored), so **Past investigations** lists only these runs. Start the

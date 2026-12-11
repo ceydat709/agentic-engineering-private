@@ -1,7 +1,7 @@
 # Improvement round (Ceyda, Dec 1-3)
 
 Goal: make Rumor Mill measurably better for the Google presentation, and show it on claims nobody
-tuned on. Model and money stay within the course rules: `gpt-5.6-luna` for every role, about $19 left
+tuned on. Model and money stay within the limits we set: `gpt-5.6-luna` for every role, about $19 left
 of $25 (keep ~$3 for the demo).
 
 ## The rule
@@ -50,7 +50,7 @@ Why: published work finds that most gains credited to multi-agent debate come fr
 voting, and that debate rarely beats self-consistency at equal compute (Choi et al., NeurIPS 2025,
 "Debate or Vote"; Zhang et al. 2025, "Stop Overvaluing Multi-Agent Debate"; Smit et al., ICML 2024).
 B3 costs 2.4-3.5x B0, so "B3 beats B0" could be compute alone. Voting is also the strongest
-improvement the literature supports within our rules (one model; mixing models is not allowed).
+improvement the literature supports within our own rules (one model for every role).
 
 Disclosure: before these rules were written, partial accuracies of B0, B3 and B4 on the first 20 AVeriTeC
 test claims had been looked at (B0 10, B3 12, B4 12). No B5, B0x3 or ENS result existed.

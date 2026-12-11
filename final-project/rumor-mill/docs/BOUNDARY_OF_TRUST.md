@@ -58,7 +58,7 @@ Rumor Mill's two investigators agreed after their first pass on 41 of 50 claims 
 agreement was a good signal (B3: wrong together on 3 of 18 agreements). So on hard, real-world claims the gate can **accept a confidently wrong verdict that both
 workers share**. Measured: **13 of its 30 automatic acceptances on AVeriTeC test claims were wrong**, mostly
 "not enough evidence" or "conflicting" claims that both workers called refuted. Quote checks prove the text exists, not that it supports the label. Mitigations not built:
-a worker on a different model (not allowed in this course), sampling accepted verdicts for human audit, and
+a worker on a different model, sampling accepted verdicts for human audit, and
 a support check on each quote.
 
 ## Accountable owner

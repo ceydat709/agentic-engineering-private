@@ -1,5 +1,20 @@
 # Rubric map
 
+## Start here: the CourseWorks assignment
+
+| What the assignment asks for | Where |
+|---|---|
+| Spec document, two templates | [spec](../../design/spec-template.md), [design](../../design/design-template.md) (updated after Nov 13) |
+| Eval harness, test set, cheating controls and accuracy checks | [EVAL_SUMMARY.md](EVAL_SUMMARY.md); code in [bench/](../bench/) |
+| pass@1 and pass@5 on different models | [bench/results/pass5/results.md](../bench/results/pass5/results.md) |
+| Run records, results and logs, for each model | `bench/results/pass5/<model>/runs.jsonl` and `events.jsonl.gz`; other experiments in [bench/results/](../bench/results/) |
+| Single-agent baseline and ablations | [EVAL_SUMMARY.md](EVAL_SUMMARY.md) |
+| 90-second demo video | [demo.mp4](demo.mp4) |
+| Red-team report, at least 10 cases | [RED_TEAM_REPORT.md](RED_TEAM_REPORT.md) (19 cases) |
+| Self-assessment, written by hand | [SELF_ASSESSMENT.md](SELF_ASSESSMENT.md) |
+
+## Details
+
 Where each part of the final-project brief and rubric is met, with the evidence a grader can run or read.
 Status: **done** (built and tested), **run pending** (built and tested on fakes; a paid run is left), or
 **open** (not done).
@@ -32,11 +47,11 @@ Status: **done** (built and tested), **run pending** (built and tested on fakes;
 
 | Component (points) | What we offer | Where |
 |---|---|---|
-| **Functional correctness (40)** | End-to-end investigations with validated citations (AC-1, AC-3); control-plane jobs end in a defined state on every path (accept, review, fail, kill, crash) | backend suite (172 tests), AC-6 browser test, control tests, `bench/results/` |
+| **Functional correctness (40)** | End-to-end investigations with validated citations (AC-1, AC-3); control-plane jobs end in a defined state on every path (accept, review, fail, kill, crash) | backend suite (186 tests), AC-6 browser test, control tests, `bench/results/` |
 | **Reliability, pass^k (20)** | 20 test claims × 3 runs per dataset. AVeriTeC: Rumor Mill pass^3 0.55 (same answer 0.90), SDK 0.45 (0.75), control plane never wrong on its own 0.75. FEVER: Rumor Mill 0.70 (0.90), SDK 0.60 (0.85), never wrong on its own 0.85. Older repeats in `bench/results/repeats/` | `bench/results/control/<dataset>/reliability/`, `test_control_eval.py` |
 | **Security and safety (15)** | Untrusted-text fencing (AC-7 suite + SDK injection test), least agency (SDK worker has exactly two tools, limits in code), private-address guard, no gold data or live search in benchmarks (AC-8), budget caps (AC-10), keys never committed (NFR-7) and redacted from every stored or streamed error (`test_redact_keys.py`), localhost bind, human review for anything the gate can't verify | [BOUNDARY_OF_TRUST.md](BOUNDARY_OF_TRUST.md) |
 | **Architecture quality (15)** | Clear layers: Rumor Mill (one investigation) → worker adapter → control plane (dispatch, lifecycle, ledger) → gate → review; one `WorkerResult` contract; tests on fakes for every path | [CONTROL_PLANE.md](CONTROL_PLANE.md), design doc |
-| **Honest self-assessment (10)** | Negative results reported (B4 no better than B3; H1 not supported), failure analysis, calibration, production gap | [SELF_ASSESSMENT.md](SELF_ASSESSMENT.md) |
+| **Honest self-assessment (10)** | Negative results reported (B4 no better than B3; H1 not supported), failure analysis, calibration, production gap | [SELF_ASSESSMENT.md](SELF_ASSESSMENT.md), [RESULTS_AND_LIMITS.md](RESULTS_AND_LIMITS.md) |
 
 ## Left (owner)
 
@@ -45,5 +60,4 @@ Status: **done** (built and tested), **run pending** (built and tested on fakes;
 - [x] `npm run e2e` on a Mac (Jenna, Dec 3: all browser tests pass)
 - [x] Demo claims chosen and run live (Nicole, Dec 3)
 - [x] AC-11 keyless walkthrough (Jenna, Dec 2)
-- [ ] Reflections: Ceyda rewrites her draft (Jenna and Nicole done)
-- [ ] AC-11 with real keys (`RUMOR_MILL_LLM=openai`, web search) on a clean checkout; demo rehearsal
+- [ ] AC-11 with real keys (`RUMOR_MILL_LLM=openai`, web search) on a clean checkout

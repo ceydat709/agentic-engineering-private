@@ -74,7 +74,7 @@ top up with more claims.
 
 ## Reporting
 
-Whatever the result, it goes into `bench/results/confirm/`, SELF_ASSESSMENT.md and RUBRIC.md the
+Whatever the result, it goes into `bench/results/confirm/`, RESULTS_AND_LIMITS.md and RUBRIC.md the
 same night, with the p-value and the counts. A null result is reported as a null result.
 
 ## Results
@@ -98,7 +98,7 @@ exploratory gap on the test split (70% vs 42%) did not replicate.
 
 Descriptive (not tested, read after the result):
 - The auto-accept is still wrong on shared blind spots: 14 of FEVER's 26 wrong accepts are gold
-  *NOT ENOUGH INFO* claims both workers called *refuted* (failure mode 1 in SELF_ASSESSMENT); on
+  *NOT ENOUGH INFO* claims both workers called *refuted* (failure mode 1 in RESULTS_AND_LIMITS); on
   AVeriTeC 4 of 6 are *Conflicting* claims accepted as *refuted*.
 - Escalations here were driven by the SDK worker's errors: on FEVER it was right on only 2 of the
   14 disagreements (Rumor Mill 11), and alone it scored 52 / 90 (58%), against 36 / 50 (72%) on the
