@@ -1,7 +1,6 @@
 # Evaluation summary
 
-Every number here comes from recorded runs in [bench/results/](../bench/results/). The full analysis is in
-[RESULTS_AND_LIMITS.md](RESULTS_AND_LIMITS.md).
+Every number here comes from recorded runs in [bench/results/](../bench/results/).
 
 ## How we evaluate
 

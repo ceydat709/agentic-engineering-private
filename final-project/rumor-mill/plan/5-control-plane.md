@@ -72,7 +72,7 @@ decision consistency. Nothing else changed; the first, broken run (missing packa
 (52%), SDK alone 24 / 50 (48%) at a quarter of the cost; 20 escalated (13 disagreements, 7 failed quotes),
 Rumor Mill right on 9 of them. Reliability over 3 runs of 20 claims: pass^3 Rumor Mill 0.55, SDK 0.45, control
 plane right-and-auto-accepted 0.25, never wrong on its own 0.75. No difference is significant at this n.
-Analysis: [docs/RESULTS_AND_LIMITS.md](../docs/RESULTS_AND_LIMITS.md).
+Analysis: [docs/EVAL_SUMMARY.md](../docs/EVAL_SUMMARY.md).
 
 ## Results (FEVER, Dec 3)
 
