@@ -6,8 +6,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi import Request
 from demo_scenarios import demo_claim, make_llm, make_retrieval
+from rumor_mill.agents.prompts import PROMPT_VERSIONS
 from rumor_mill.api.app import create_app
-from rumor_mill.schemas import Limits, RunConfig
+from rumor_mill.schemas import ConfigId, Limits, RunConfig
 from live_budget import BudgetedOpenAI, BudgetedWeb, CALL_RESERVE, Ledger, MODEL, OPENAI_LIMIT, TAVILY_SEARCH_LIMIT
 from starlette.datastructures import MutableHeaders
 
@@ -25,7 +26,7 @@ def create_public_app():
             raise RuntimeError("Live mode requires both provider keys.")
         ledger = Ledger(Path(volume) / "demo-budget.sqlite")
         os.environ["RUMOR_MILL_DB"] = "sqlite:////data/investigations.sqlite"
-        config = RunConfig(model=MODEL, limits=Limits(
+        config = RunConfig(config_id=ConfigId.B4, prompt_version=PROMPT_VERSIONS[ConfigId.B4], model=MODEL, limits=Limits(
             first_pass_searches=3, first_pass_documents=3, debate_rounds=1,
             debate_followup_searches=1, rechecks=0, wall_clock_seconds=120,
             retrieval_cutoff_seconds=75, token_cap=90_000,
