@@ -7,9 +7,9 @@ Requirements: [spec-template.md](spec-template.md).
 
 Automated fact-checking has to do more than produce a label. A reader needs to see which sources were used, whether those sources are really independent, and where the evidence conflicts. Multi-agent designs could help through specialization and independent review, but agents that share a model and context can also share blind spots, and communication can spread an early mistake.
 
-Rumor Mill is a local web application and an evaluation harness built on the same agent workflow. A user submits one factual claim. Two agents investigate it independently and debate the evidence, a Source Evaluator checks that evidence, and an Adjudicator issues a qualified verdict. The user watches this happen on a live evidence graph. Separately, the harness runs four configurations on FEVER and AVeriTeC to test what communication adds or harms.
+Rumor Mill is a local web application and an evaluation harness built on the same agent workflow. A user submits one factual claim. Two agents investigate it independently and debate the evidence, a Source Evaluator checks that evidence, and an Adjudicator issues a qualified verdict. The user watches this happen on a live evidence graph. Separately, the harness runs five configurations on FEVER and AVeriTeC to test what communication adds or harms.
 
-Three constraints shape the design: a total API budget of $25, demos on December 11, 2026, and a three-person team. Proposed ownership, which the team may change:
+Three constraints shape the design: a $25 API allocation from the course, demos on December 11, 2026, and a three-person team. Proposed ownership, which the team may change:
 
 - **Nicole:** orchestration, API, state, debate protocol, and adjudication.
 - **Jenna:** React interface, live graph, activity timeline, and report view.
@@ -28,7 +28,7 @@ Three constraints shape the design: a total API budget of $25, demos on December
 **Non-goals**
 
 - Beating the single-agent baseline as a project requirement. The benchmark is meant to test that question, and a negative result is acceptable.
-- Public hosting or accounts.
+- Accounts, or public hosting of the full app (a limited public demo is the exception; see Security).
 - Concurrency and resume inside one investigation (the control plane provides both at the job level; see below).
 - Comparing models or providers as a research question. All roles in a run use one model, so that benchmark differences come from the architecture. The main experiments use `gpt-5.6-luna`; the pass@5 reliability runs repeat on `gpt-5.4-nano`.
 - Live web search in benchmark runs.
@@ -50,7 +50,7 @@ An investigation runs as follows:
 
 - **Same model across roles:** this isolates the effect of architecture, but raises the risk of correlated errors. We reduce that risk by giving Research and Skeptic different goals and separate contexts, and we measure the overlap in their errors rather than assuming it away.
 - **Simultaneous debate:** this avoids first-mover anchoring and requires no test of who speaks first, at the cost of less direct back-and-forth within a round.
-- **Hard checks in every configuration:** citation validation runs in B0 through B3, because it is a product guarantee. B3's measured gain therefore reflects the Source Evaluator's judgment and independence checks, not the citation validator. Each configuration records its rejected citations, so that the validator's own effect stays visible.
+- **Hard checks in every configuration:** citation validation runs in B0 through B4, because it is a product guarantee. B3's measured gain therefore reflects the Source Evaluator's judgment and independence checks, not the citation validator. Each configuration records its rejected citations, so that the validator's own effect stays visible.
 - **No resume after a crash:** we accept the cost of rerunning an interrupted investigation in exchange for much simpler recovery, with no risk of repeating partial work.
 - **Limited sample size:** the $25 budget means the held-out set may be as small as 40 claims. Small differences between configurations may not be meaningful, so results are reported with sample sizes and without broad claims.
 
@@ -290,7 +290,7 @@ Full design, diagrams and lifecycle: [docs/CONTROL_PLANE.md](../rumor-mill/docs/
 - Retrieved pages are untrusted data, and text in a page or peer message can't grant authority. Content is passed to models as clearly delimited data.
 - Permissions are enforced by code. Each agent gets only the tools its role needs, the Source Evaluator and Adjudicator have no search tool, and no agent has write tools or access to secrets.
 - Page fetching allows only HTTP(S) GET requests and blocks local and private network addresses, so a retrieved link can't reach services on the user's machine.
-- The backend binds to localhost, because the app has no authentication.
+- The backend binds to localhost, because the app has no authentication. The public demo is a limited exception: it serves only two routes (start an investigation, stream its events), leaves out the control plane, and keeps its budget ledger on disk so a restart can't reset it.
 - API keys come from environment variables and are never committed or sent to agents.
 
 **Privacy**

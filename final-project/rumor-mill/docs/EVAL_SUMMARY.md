@@ -42,9 +42,10 @@ Table and records: [pass5/](../bench/results/pass5/). Each model's `runs.jsonl` 
 
 ## Multi-agent vs. one agent
 
-The rules were committed before this test ran on 350 claims nobody had used, all on `gpt-5.6-luna`.
+The rules were committed before this test ran on 350 claims nobody had used, all on `gpt-5.6-luna`. Each system ran
+once per claim, so the score is its pass@1.
 
-| System | Correct |
+| System | pass@1 |
 |---|---|
 | Rumor Mill (B4) | 268/350 (77%) |
 | One agent, same model (B0) | 255/350 (73%) |

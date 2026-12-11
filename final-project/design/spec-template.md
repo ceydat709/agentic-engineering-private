@@ -100,19 +100,23 @@ We are building it for two reasons:
   - **Cost:** latency, tokens, searches, cost per run, and cost per accepted run, with failed attempts included.
 - **FR-32:** Sample sizes come from measured cost:
   1. Run a smoke test on 20 development claims in B3, and on 5 of those claims in each of B0, B1, and B2.
-  2. Use the measured cost to set the held-out size, with a minimum of 40 claims (20 FEVER, 20 AVeriTeC) across all four configurations.
+  2. Use the measured cost to set the held-out size, with a minimum of 40 claims (20 FEVER, 20 AVeriTeC) across B0 to B3.
   3. Stratify the sample by label, and keep development and held-out claims separate.
   4. If money remains, repeat 5 held-out claims 3 times each in B0 and B3 to estimate run-to-run reliability.
 - **FR-33 (added Dec 10):** The harness reports pass@1, pass@5 (right in at least one of 5 runs) and pass^5 (right in all 5 runs) for the final system (B4) and the single-agent baseline (B0) on the same test claims, on two models: `gpt-5.6-luna` and `gpt-5.4-nano`. Runs without a verdict count as wrong.
 
+**Public demo**
+
+- **FR-34 (added Dec 10):** A hosted demo lets anyone start an investigation and watch it. It exposes only those two routes, accepts browser requests only from our site, and stops at a fixed budget.
+
 ## Non-Functional Requirements
 
-- **NFR-1 (Budget):** Total API spend must not exceed $25: $7 for development and smoke testing, $13 for the held-out benchmark, and $5 reserved for demo rehearsals and the live demo. The benchmark harness stops at its cap and reports the runs it finished.
+- **NFR-1 (Budget):** Spend on the course's API allocation must not exceed $25: $7 for development and smoke testing, $13 for the held-out benchmark, and $5 reserved for demo rehearsals and the live demo. The benchmark harness stops at its cap and reports the runs it finished. Later work that isn't paid from the allocation (the 350-claim test and the public demo) has its own cap.
 - **NFR-2 (Citation integrity):** A citation can be displayed only if the backend has validated it against an existing evidence ID and retrieved passage.
 - **NFR-3 (Security):** Retrieved content is untrusted data. It cannot change system instructions, tool permissions, or secret handling. Agent permissions are enforced by code rather than by prompts.
 - **NFR-4 (Durability):** Each event is persisted before it is streamed. Sequence numbers support reconnection, replay, and deterministic graph reconstruction.
 - **NFR-5 (Reproducibility):** Benchmark samples, configurations, and settings are fixed and recorded, so another team member can rerun the evaluation and get the results table from the same inputs. Model output may still vary between runs.
-- **NFR-6 (Deployment):** The application runs locally, for one user and one active investigation at a time, with documented setup.
+- **NFR-6 (Deployment):** The full application runs locally, for one user and one active investigation at a time, with documented setup. A limited public demo (FR-34) is also hosted.
 - **NFR-7 (Repository rules):** API keys, `.env` files, raw session logs, and downloaded datasets are never committed.
 
 ## Acceptance Criteria
@@ -143,10 +147,10 @@ Each criterion needs an executable test or a recorded check. A test run against 
 - **AC-8 (FR-28, FR-29):** Benchmark runs have no answer leakage.
   - *Fails if:* a benchmark run calls live search, or gold labels or annotated evidence appear in any model input.
   - *Test:* scan recorded inputs for gold-data markers, and confirm that the live search client is never called.
-- **AC-9 (FR-26, FR-27, FR-30 to FR-32, NFR-5):** The results table for all four configurations can be regenerated from recorded runs.
-  - *Fails if:* a reported number can't be traced to recorded runs, or fewer than 40 held-out claims completed across all four configurations without that shortfall being stated next to the results.
+- **AC-9 (FR-26, FR-27, FR-30 to FR-32, NFR-5):** The results tables for B0 to B3 can be regenerated from recorded runs.
+  - *Fails if:* a reported number can't be traced to recorded runs, or fewer than 40 held-out claims completed across those four configurations without that shortfall being stated next to the results.
   - *Test:* regenerate the table from the run records and compare it with the committed table.
-- **AC-10 (NFR-1):** Spend stays within the $25 total and within each phase's cap.
+- **AC-10 (NFR-1):** Spend stays within the $25 allocation and within each phase's cap.
   - *Fails if:* the harness starts a run after its cap is reached, or recorded spend exceeds a cap.
   - *Test:* run the harness with a low cap and a fake cost meter. Check the final totals against the provider's usage records.
 - **AC-11 (NFR-6):** A teammate can follow the documented setup on a clean checkout and run an investigation.
@@ -189,10 +193,12 @@ Design: [docs/CONTROL_PLANE.md](../rumor-mill/docs/CONTROL_PLANE.md). Plan and p
   regenerate from recorded rows (`control_eval --check`). A negative result passes.
 - **AC-16 (FR-33):** the pass@k table regenerates from recorded runs (`bench.pass_at_k --check`). *Fails if* a
   table is produced while any claim lacks all five finished runs, or runs from different models are mixed.
+- **AC-17 (FR-34):** the public demo stays within its routes and budget. *Fails if* any other route answers, or a
+  model call is sent after the budget is used up. *Test:* `test_public_demo.py`.
 
 ## Out of Scope
 
-- Public hosting, user accounts, and multi-user access.
+- User accounts and multi-user access. Public hosting of the full application (the limited demo in FR-34 is the exception).
 - Concurrent investigations *inside one Rumor Mill run* (the control plane runs jobs concurrently; see the scope change above).
 - Resuming an interrupted investigation *mid-run* (the control plane resumes jobs at the worker level).
 - Downloadable reports.

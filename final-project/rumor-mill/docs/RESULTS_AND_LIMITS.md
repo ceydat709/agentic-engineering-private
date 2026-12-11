@@ -1,8 +1,5 @@
 # Results, failures and limits
 
-*Detailed results analysis, written with a coding agent. The team's hand-written self-assessment is
-[SELF_ASSESSMENT.md](SELF_ASSESSMENT.md); the short version of the evaluation is [EVAL_SUMMARY.md](EVAL_SUMMARY.md).*
-
 What works, what doesn't, what we measured and what we only believe. Numbers come from committed tables
 in `bench/results/`, regenerated from run records. The main test has 350 claims. The others have 20 to 120, so
 we report counts and exact paired tests, and say which differences are significant.
@@ -17,7 +14,7 @@ we report counts and exact paired tests, and say which differences are significa
 | Our improvement round (B4: v3.1 prompts + consensus guard) helps | Test: AVeriTeC B3 27 / 50 → B4 26 / 50 (1 gained, 2 lost); FEVER 34 → 35 / 50 (2 gained, 1 lost); pooled 3 / 3 | **No.** It removed adjudicator overrides (AVeriTeC 4 → 0, FEVER 4 → 0) and cut harmful revisions (3 → 0, 7 → 4), but accuracy did not move. |
 | The gain is just "more samples" | B0x3 (majority of 3 single-agent runs) vs B3: AVeriTeC 23 vs 27 / 50, FEVER 33 vs 34 / 50; pooled 13 gained, 8 lost (p = 0.38) | **Not only that, but close.** Structure did a little better than voting at similar cost; not significant. |
 | H1: source evaluation reduces duplicated sources | Cited items sharing a source rose (B3 68, B4 92 on AVeriTeC test) | **Not supported** as measured. |
-| H2: debate amplifies correlated errors | Investigators agree on 80–95% of claims; when they agree and are wrong, debate almost never fixes it (2 of 19, 1 of 22) | **Supported**: the main failure is shared blind spots, not debate spreading them. |
+| H2: debate amplifies correlated errors | Investigators agree on 80–95% of claims; when they agree and are wrong, debate almost never fixes it (2 of 19, 1 of 22) | **Partly**: debate rarely fixes shared mistakes, but the main failure is shared blind spots, not debate spreading them. |
 | Control plane: does a second, different worker plus a code gate beat one agent? | AVeriTeC test, 50 claims: auto-accepted right 17 / 30 (57%) vs Rumor Mill alone 26 / 50 (52%); escalated claims are harder (Rumor Mill right on 9 / 20). FEVER test, 50 claims: auto-accepted right 30 / 37 (81%) vs Rumor Mill alone 35 / 50 (70%); Rumor Mill right on 5 / 13 escalated (`bench/results/control/<dataset>/`) | **In the expected direction on both datasets, larger on FEVER; not tested for significance.** The gate accepts 13 (AVeriTeC) and 7 (FEVER) wrong verdicts that both workers shared. |
 | A single SDK agent is a much cheaper worker | AVeriTeC: Agents SDK alone 24 / 50 (48%) at $0.008 per claim vs Rumor Mill 26 / 50 at $0.035. FEVER: SDK 36 / 50 (72%) at $0.0014 vs Rumor Mill 35 / 50 at $0.022 | **Close accuracy at a quarter (AVeriTeC) to a fifteenth (FEVER) of the cost**: the multi-agent harness buys little on these splits. |
 | Is the control plane's auto-accept a confidence signal? (pre-registered, plan/6) | Exploratory on the 100 test claims: Rumor Mill right on 47 / 67 accepted vs 14 / 33 escalated (p = 0.014, stratified). **Confirmation on 120 fresh claims** (90 FEVER + 30 AVeriTeC, `bench/results/confirm/`): 56 / 88 accepted (64%) vs 22 / 32 escalated (69%), **p = 0.91** | **No: did not replicate.** On fresh claims the SDK worker was weaker (FEVER 58% vs 72% before), so disagreements flagged its errors rather than Rumor Mill's. We also searched six rules (voting, a refutation audit) for one that beats Rumor Mill alone without a person; none did (plan/6). |

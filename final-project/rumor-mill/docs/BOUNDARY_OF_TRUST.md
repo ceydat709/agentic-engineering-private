@@ -61,6 +61,13 @@ workers share**. Measured: **13 of its 30 automatic acceptances on AVeriTeC test
 a worker on a different model, sampling accepted verdicts for human audit, and
 a support check on each quote.
 
+## Public demo
+
+The public site is the one exception to localhost-only. It has no login, but it exposes only two routes (start an
+investigation, read its events), runs without the control plane, and stops at a fixed budget: $9 of model calls and
+400 searches. *(`test_public_demo.py`, fake)* The risk that remains: with no per-visitor limit, one person could use
+up the budget.
+
 ## Accountable owner
 
 Team gigglers-jnc. Control plane and evaluation: **Ceyda Topcu**. Rumor Mill worker and orchestrator:
