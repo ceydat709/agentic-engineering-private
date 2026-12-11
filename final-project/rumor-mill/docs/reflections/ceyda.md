@@ -1,8 +1,5 @@
 # Reflection: Ceyda Topcu
 
-> DRAFT written with the coding agent from our session notes. Ceyda: rewrite this in your own words before
-> submitting; keep only what you agree with.
-
 **Question:** which human correction most changed the system, and how did the harness preserve it?
 
 ## The correction
