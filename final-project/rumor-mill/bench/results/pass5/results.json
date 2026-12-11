@@ -1,0 +1,54 @@
+[
+  {
+    "model": "gpt-5.4-nano",
+    "config": "B0",
+    "claims": 20,
+    "claims_missing": 0,
+    "k": 5,
+    "pass_at_1": 0.76,
+    "pass_at_k": 0.95,
+    "pass_hat_k": 0.6,
+    "no_verdict_runs": 7,
+    "usd_per_run": 0.0030888185000000003,
+    "seconds_per_run": 4.999820000000001
+  },
+  {
+    "model": "gpt-5.4-nano",
+    "config": "B4",
+    "claims": 20,
+    "claims_missing": 0,
+    "k": 5,
+    "pass_at_1": 0.68,
+    "pass_at_k": 0.9,
+    "pass_hat_k": 0.4,
+    "no_verdict_runs": 0,
+    "usd_per_run": 0.014302419500000002,
+    "seconds_per_run": 18.999670000000002
+  },
+  {
+    "model": "gpt-5.6-luna",
+    "config": "B0",
+    "claims": 20,
+    "claims_missing": 0,
+    "k": 5,
+    "pass_at_1": 0.68,
+    "pass_at_k": 0.75,
+    "pass_hat_k": 0.6,
+    "no_verdict_runs": 0,
+    "usd_per_run": 0.00670217,
+    "seconds_per_run": 34.45293
+  },
+  {
+    "model": "gpt-5.6-luna",
+    "config": "B4",
+    "claims": 20,
+    "claims_missing": 0,
+    "k": 5,
+    "pass_at_1": 0.75,
+    "pass_at_k": 0.85,
+    "pass_hat_k": 0.65,
+    "no_verdict_runs": 0,
+    "usd_per_run": 0.022967902000000002,
+    "seconds_per_run": 69.26221
+  }
+]

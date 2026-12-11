@@ -2,6 +2,8 @@
 
 Multi-agent fact-checking with a live, inspectable evidence graph. Plan: [PLAN.md](PLAN.md).
 
+**Grading this project?** Start at [docs/RUBRIC.md](docs/RUBRIC.md), which links each part of the assignment.
+
 ## Requirements
 
 Python 3.11+, [uv](https://docs.astral.sh/uv/), Node 20+ (frontend), and Google Chrome (the browser test uses the installed Chrome; Playwright downloads no browser).
