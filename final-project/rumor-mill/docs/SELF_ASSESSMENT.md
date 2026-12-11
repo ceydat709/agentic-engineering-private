@@ -6,9 +6,11 @@ We started with the idea that having agents search independently and challenge e
 
 ## What worked, and what didn't?
 
-We're proud that we set the scoring rules before the larger experiment and built an interface where people can inspect the evidence behind a verdict. During projector testing, Jenna found that fitting a dense evidence graph on screen made the labels too small to read. She changed the fit behavior so viewers could read the passages at full size and pan through the graph. That made a research limitation feel concrete. If people need to judge whether the evidence supports a verdict, they first need to be able to read it.
+Our evaluation process worked well. We set the scoring rules before the larger FEVER run, saved the run records, and compared both systems on the same claims. That made it possible to see how a scoring decision affected the result. The advantage over the same-model single agent no longer met the significance threshold when we excluded its four runs that returned no verdict.
 
-Our red-team checks showed that the citation validator caught fabricated quotes. The harder problem was deciding what an accurate quote actually proves. On AVeriTeC, B4 marked 6 of 13 claims labeled *Not Enough Evidence* as *Refuted*. B4 removed some problematic adjudicator overrides, but B3 and B4 each got 61 of 100 claims right across the two test sets. We'd use Rumour Mill to find and inspect evidence, with extra scrutiny when a verdict depends on evidence the agents couldn't find or when the sources address only part of the claim.
+The verification gate gave us a way to catch fabricated quotes and send disagreements for human review. The evidence graph and verdict inspector let a reviewer see the passages behind a decision. During projector testing, we found that fitting a dense graph on screen shrank the labels enough to make those passages hard to read. We adjusted the zoom so reviewers could read the evidence and pan through the graph.
+
+The main failure was judging what a passage proves. Citation validation checks that the words appear in a retrieved source. It cannot tell whether the passage refutes the claim or simply leaves it unresolved. On AVeriTeC, B4 called 6 of 13 *Not Enough Evidence* claims *Refuted*. B4 prevented adjudicator overrides seen in B3, but both versions still got 61 of 100 claims right across the two test sets. Worker agreement also failed as a confidence signal in our follow-up study. We'd use Rumour Mill to surface evidence for review and check the underlying passages before relying on an accepted verdict.
 
 ## What would we improve next?
 
